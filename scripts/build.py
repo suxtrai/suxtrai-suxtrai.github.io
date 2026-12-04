@@ -126,6 +126,11 @@ SERVICIOS = [
             ("¿Podemos revisar todo antes de enviarlo?", "Sí, siempre. El sistema prepara el borrador y una persona decide. Podéis automatizar más pasos cuando tengáis confianza en él."),
             ("¿Sirve si cada presupuesto es distinto?", "Sí. Precisamente la IA permite partir de descripciones libres o notas de una visita y convertirlas en partidas con vuestras tarifas."),
         ],
+        "secciones": [
+            ("Un ejemplo", "Un ejemplo práctico", [
+                'Para ver cómo se plantea, hemos montado una demostración para una empresa de grúas y asistencia: del audio del conductor a las líneas listas para facturar, con una persona que valida siempre. Está en el <a href="/caso-practico/facturar-servicios-de-grua/">caso práctico de facturación de servicios de grúa</a>.',
+            ]),
+        ],
         "relacionado": "automatizacion-facturas-albaranes",
     },
     {
@@ -193,11 +198,11 @@ SERVICIOS = [
     },
     {
         "slug": "asesoramiento-ia",
-        "nav": "Asesoramiento",
-        "title": "Consultoría de IA para empresas en Bilbao",
-        "meta": "Consultoría de IA para pymes de Bilbao y Bizkaia: qué automatizar primero en el back office, cuánto cuesta y qué riesgos. Diagnóstico inicial sin coste.",
-        "h1": "Consultoría de IA para empresas en Bilbao y Bizkaia",
-        "lead": "Os ayudamos a decidir qué automatizar primero con IA en vuestra empresa de Bilbao, Bizkaia o el País Vasco: qué coste tiene, qué se puede hacer con los datos que ya tenéis y qué riesgos implica. Un plan priorizado antes de escribir una línea de código.",
+        "nav": "Plan de automatización",
+        "title": "Plan de automatización con IA para pymes",
+        "meta": "Plan de automatización con IA para pymes: qué automatizar primero en el back office, cuánto cuesta y qué riesgos tiene, antes de programar nada.",
+        "h1": "Plan de automatización con IA: qué automatizar primero",
+        "lead": "Qué automatizar primero en vuestro back office (facturas, albaranes, presupuestos, documentación), qué coste tiene, qué se puede hacer con los datos que ya tenéis y qué riesgos implica. Un plan priorizado antes de escribir una línea de código, y con nosotros para construirlo después si queréis.",
         "card": "Un plan priorizado de qué automatizar, con coste y riesgos, antes de invertir.",
         "problema": [
             "Todo el mundo habla de IA, pero es difícil saber qué tiene sentido para vuestra empresa, cuánto cuesta y por dónde empezar.",
@@ -211,7 +216,7 @@ SERVICIOS = [
             "Acompañamiento en la elección de proveedores y herramientas, aunque no trabajéis con nosotros.",
         ],
         "pasos": [
-            ("Diagnóstico", "Una sesión con vosotros para entender procesos y datos. Sin coste."),
+            ("Diagnóstico", "Una sesión con vosotros para entender procesos y datos."),
             ("Análisis", "Revisamos dónde se va el tiempo y qué datos hay disponibles."),
             ("Plan", "Os entregamos los casos priorizados con coste, plazo y riesgos."),
             ("Decisión", "Decidís qué hacer, con nosotros o con quien queráis."),
@@ -219,13 +224,13 @@ SERVICIOS = [
         "para": "Direcciones y gerencias de pymes que quieren aprovechar la IA sin tirar dinero.",
         "faq": [
             ("¿Y si no hay nada que compense automatizar?", "Os lo decimos. Preferimos eso a vender un proyecto que no se va a amortizar."),
-            ("¿Qué incluye una consultoría de IA para una pyme?", "Una sesión de diagnóstico para entender cómo trabajáis y qué datos tenéis, y un plan con los casos ordenados por impacto y esfuerzo, con estimación de coste, plazo y riesgos. Con eso decidís qué hacer, con nosotros o con quien queráis."),
-            ("¿Trabajáis solo con empresas de Bilbao y Bizkaia?", "Estamos en Bizkaia y nos reunimos en persona con empresas de Bilbao y alrededores, pero también trabajamos en remoto con pymes del resto del País Vasco y de toda España."),
+            ("¿Qué incluye el plan de automatización?", "Una sesión de diagnóstico para entender cómo trabajáis y qué datos tenéis, y un plan con los casos ordenados por impacto y esfuerzo, con estimación de coste, plazo y riesgos. Con eso decidís qué hacer, con nosotros o con quien queráis."),
+            ("¿Trabajáis solo con empresas de Bizkaia?", "Trabajamos desde Bizkaia y podemos reunirnos en persona con empresas de la zona, pero también en remoto con pymes del resto del País Vasco y de toda España."),
         ],
         "secciones": [
-            ("En Bilbao y Bizkaia", "Consultoría de IA en Bilbao y Bizkaia", [
-                "Trabajamos desde Bizkaia con pymes de Bilbao, de la margen derecha e izquierda y del resto del País Vasco. Podemos hacer el diagnóstico en vuestras oficinas o en remoto, como os venga mejor.",
-                "Nuestro foco es el back office: facturas, albaranes, presupuestos y documentación interna. La consultoría sirve para decidir por cuál de esas tareas empezar, qué retorno puede tener y qué hace falta preparar antes, para que no automaticéis lo que menos os compensa.",
+            ("Cómo lo hacemos", "Primero el plan, después el proyecto", [
+                "Nuestro foco es el back office: facturas, albaranes, presupuestos y documentación interna. El plan sirve para decidir por cuál de esas tareas empezar, qué retorno puede tener y qué hace falta preparar antes, para no automatizar lo que menos os compensa.",
+                "Y no os quedáis solo con un documento: si queréis llevarlo adelante, el equipo que hace el plan es el que desarrolla la solución y la pone en producción. Trabajamos desde Bizkaia con empresas de toda España, en remoto o presencial cuando el proyecto lo pide.",
             ]),
         ],
         "relacionado": "desarrollo-ia-a-medida",
@@ -324,7 +329,7 @@ def pagina(path, title, meta, cuerpo, schema=None, indexar=True, og_type="websit
 </main>
 <footer class="site-footer">
 <div class="cols">
-<div>{LOGO}<p style="margin:14px 0 0;max-width:34ch">Automatización del back office con IA: facturas, albaranes y presupuestos sin teclear. Desde Bilbao para toda España.</p></div>
+<div>{LOGO}<p style="margin:14px 0 0;max-width:34ch">Automatización del back office con IA: facturas, albaranes y presupuestos sin teclear. Desde Bizkaia para toda España.</p></div>
 <div><p class="fh">Servicios</p>{footer_svc}</div>
 <div><p class="fh">Back office</p><a href="/automatizacion-back-office/">Back office con IA</a>{footer_sec}<a href="/blog/">Blog</a></div>
 <div><p class="fh">Empresa</p><a href="/#metodo">Cómo trabajamos</a><a href="/#equipo">Equipo</a><a href="/#faq">Preguntas frecuentes</a></div>
@@ -337,7 +342,7 @@ def pagina(path, title, meta, cuerpo, schema=None, indexar=True, og_type="websit
 """
 
 
-def cta(titulo="¿Lo vemos con vuestro caso?", texto="Treinta minutos bastan para saber si hay algo que merezca la pena automatizar. Si no lo hay, os lo diremos. La primera sesión no tiene coste."):
+def cta(titulo="¿Lo vemos con vuestro caso?", texto="Una conversación basta para saber si hay algo que merezca la pena automatizar. Si no lo hay, os lo diremos."):
     return f"""<section class="cta-band"><div class="inner">
 <h2>{E(titulo)}</h2>
 <p>{E(texto)}</p>
@@ -376,7 +381,7 @@ def pagina_servicio(s):
 <div class="crumbs"><a href="/">Inicio</a> / <a href="/servicios/">Servicios</a> / {E(s['nav'])}</div>
 <h1>{E(s['h1'])}</h1>
 <p class="lead">{E(s['lead'])}</p>
-<div class="actions"><a class="btn btn-light" href="/#contacto" data-umami-event="cta-servicio">Diagnóstico gratuito</a><a class="btn btn-ghost" href="#como">Cómo funciona</a></div>
+<div class="actions"><a class="btn btn-light" href="/#contacto" data-umami-event="cta-servicio">Hablemos de vuestro caso</a><a class="btn btn-ghost" href="#como">Cómo funciona</a></div>
 </div></div>
 <section><div class="inner">
 <p class="eyebrow">El problema</p>
@@ -426,6 +431,84 @@ def pagina_servicio(s):
     ]
     return path, pagina(path, f"{s['title']} | SuxtrAI", s["meta"], cuerpo, schema)
 
+CASO_PATH = "/caso-practico/facturar-servicios-de-grua/"
+
+
+def pagina_caso():
+    path = CASO_PATH
+    h1 = "Caso práctico: facturar servicios de grúa y asistencia con IA"
+    meta = "Demostración con datos de ejemplo de cómo la IA convierte el cierre de un servicio de grúa en líneas facturables, con una persona que valida siempre."
+    faq = [
+        ("¿Es un cliente real?", "No. Es una demostración con datos de ejemplo, montada para un tipo de empresa concreto: grúas y asistencia en carretera. Las cifras de esta página no son de ninguna empresa."),
+        ("¿Sustituye a nuestro ERP o a nuestro programa de contabilidad?", "No. No tocamos vuestros sistemas: la herramienta prepara los servicios valorados y los exporta (por ejemplo en CSV o Excel) para que vuestro programa emita la factura como hasta ahora."),
+        ("¿Y si el conductor no avisa de un extra?", "Entonces no hay nada que facturar, y es el riesgo principal de este caso. Por eso la captura tiene que costarle al conductor lo mínimo: un audio o un mensaje, no un formulario."),
+    ]
+    pasos = [
+        ("El encargo entra con el precio abierto", "Un servicio llega asignado a un precio base (en el ejemplo, 58 € sin IVA). Hasta que no se sabe qué ha pasado en el sitio, no se puede facturar."),
+        ("El conductor lo cuenta con una nota de voz", "Patines y cabrestante, una hora y cuarto de espera y 23 km. Sin rellenar nada más: lo que ya diría por teléfono a la oficina."),
+        ("La IA lo convierte en líneas facturables", "Cada línea indica el baremo que aplica y cita las palabras del conductor de las que sale. En el ejemplo, el servicio pasa de 58,00 € a 161,30 €, 103,30 € de extras que hay que poder justificar."),
+        ("Si hay un dato dudoso, pregunta", "En un parte en papel con un número manchado, la IA no adivina si son 18 o 16 km: lo marca y pregunta a una persona."),
+        ("Una persona valida y se exporta", "Quien lleva la facturación revisa las líneas con el audio o el parte al lado, y exporta los servicios valorados para su programa de contabilidad y un informe en Excel."),
+    ]
+    pasos_html = "".join(
+        f'<div class="card"><span class="num">{i + 1:02d}</span><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i, (t, d) in enumerate(pasos))
+    faq_html = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in faq)
+    cuerpo = f"""<div class="page-hero"><div class="inner">
+<div class="crumbs"><a href="/">Inicio</a> / Caso práctico</div>
+<h1>{E(h1)}</h1>
+<p class="lead">Una demostración con datos de ejemplo para una empresa de grúas y asistencia en carretera: del aviso del conductor a las líneas listas para facturar. No es un cliente real; es el tipo de problema que sabemos resolver.</p>
+<div class="actions"><a class="btn btn-light" href="/#contacto" data-umami-event="cta-caso">Hablemos de vuestro caso</a><a class="btn btn-ghost" href="#como">Ver el recorrido</a></div>
+</div></div>
+<section><div class="inner">
+<p class="eyebrow">El problema</p>
+<h2>El precio se decide cuando llega la grúa</h2>
+<p>En muchos servicios de asistencia nadie sabe lo que va a costar hasta que el conductor llega: depende de las esperas, los kilómetros, el material que haga falta o los días que el vehículo se queda en un pabellón.</p>
+<p>Esos datos viven en notas, llamadas y partes en papel. Convertirlos en factura lleva horas a la oficina, y cuando no da tiempo se acumulan servicios sin emitir y se pierden extras que nadie llegó a cobrar.</p>
+</div></section>
+<section id="como"><div class="inner">
+<p class="eyebrow">El recorrido</p>
+<h2>Así funciona en la demostración</h2>
+<div class="grid">{pasos_html}</div>
+</div></section>
+<section><div class="inner">
+<p class="eyebrow">Con datos de ejemplo</p>
+<h2>Qué pasa cuando hay un atraso</h2>
+<p>La demostración incluye un atraso de 48 servicios sin facturar. La IA lee las notas libres de los conductores y encuentra 6 extras que nadie había cobrado.</p>
+<ul class="checks">
+<li>4.198,37 € de servicios pendientes de facturar.</li>
+<li>De ellos, 457,47 € son extras que se habrían perdido.</li>
+<li>Avisos de servicios duplicados, sin expediente o con kilómetros fuera de lo normal.</li>
+</ul>
+<p>Son cifras de un ejemplo, no un resultado de ningún cliente. Con vuestros datos reales, el primer paso sería medirlo.</p>
+</div></section>
+<section><div class="inner">
+<p class="eyebrow">Control</p>
+<h2>La IA lee, el código calcula, una persona valida</h2>
+<p>La IA interpreta el audio o el parte; los importes los calcula el programa con vuestros baremos, no la IA; y una persona revisa siempre antes de emitir. Cada euro se puede comprobar contra la frase o el documento de donde sale.</p>
+<p>Es una demostración: para llevarla a producción hace falta partir de vuestros baremos y de ejemplos reales, y conectarla con los sistemas que ya usáis. Lo razonable es empezar con un piloto pequeño sobre una parte de vuestros servicios.</p>
+</div></section>
+<section><div class="inner">
+<p class="eyebrow">Preguntas frecuentes</p>
+<h2>Dudas habituales</h2>
+{faq_html}
+</div></section>
+{cta("¿Os pasa algo parecido?", "Contadnos cómo se factura hoy en vuestra empresa y os enseñamos cómo funcionaría con vuestros propios datos.")}
+<section><div class="inner">
+<p class="eyebrow">Más información</p>
+<div class="grid">
+<a class="card" href="/sectores/transporte-gruas/"><span class="num">Sector</span><h3>IA para empresas de transporte y grúas</h3><p>Partes, kilómetros y esperas convertidos en facturas sin teclear.</p><span class="more">Ver sector →</span></a>
+<a class="card" href="/servicios/presupuestos-facturas-automaticos/"><span class="num">Servicio</span><h3>{E(POR_SLUG["presupuestos-facturas-automaticos"]["h1"])}</h3><p>{E(POR_SLUG["presupuestos-facturas-automaticos"]["card"])}</p><span class="more">Ver servicio →</span></a>
+</div>
+</div></section>"""
+    schema = [
+        breadcrumbs([("Inicio", "/"), ("Caso práctico", path)]),
+        {
+            "@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq],
+        },
+    ]
+    return path, pagina(path, "Caso práctico: facturar servicios de grúa con IA | SuxtrAI", meta, cuerpo, schema)
+
 
 def pagina_servicios():
     path = "/servicios/"
@@ -440,7 +523,7 @@ def pagina_servicios():
 <section><div class="inner">
 <p class="eyebrow">Qué hacemos</p>
 <h2>Seis formas de ayudaros</h2>
-<p>Se combinan según el caso. Si no tenéis claro cuál encaja, empezad por el diagnóstico gratuito.</p>
+<p>Se combinan según el caso. Si no tenéis claro cuál encaja, empezad por una sesión de diagnóstico. Y si queréis ver cómo se plantea uno, tenéis un <a href="/caso-practico/facturar-servicios-de-grua/">caso práctico de facturación para una empresa de grúas</a>.</p>
 <div class="grid">{cards}</div>
 </div></section>
 {cta()}"""
@@ -576,7 +659,7 @@ def bloque_guias(arts, titulo="Guías relacionadas"):
 
 def hero(crumbs, h1, lead, acciones=True):
     migas = " / ".join(f'<a href="{u}">{E(n)}</a>' if u else E(n) for n, u in crumbs)
-    botones = ('<div class="actions"><a class="btn btn-light" href="/#contacto" data-umami-event="cta-servicio">Diagnóstico gratuito</a></div>' if acciones else "")
+    botones = ('<div class="actions"><a class="btn btn-light" href="/#contacto" data-umami-event="cta-servicio">Hablemos de vuestro caso</a></div>' if acciones else "")
     return f"""<div class="page-hero"><div class="inner">
 <div class="crumbs">{migas}</div>
 <h1>{E(h1)}</h1>
@@ -698,7 +781,7 @@ def pagina_articulo(a):
 {cuerpo_con_figuras(a['slug'], a['cuerpo'])}
 </div></section>
 {bloque_rel}
-{cta("¿Queréis automatizarlo?", "Os enseñamos cómo funcionaría con vuestros propios documentos. La primera sesión, de 30 minutos, no tiene coste.")}
+{cta("¿Queréis automatizarlo?", "Os enseñamos cómo funcionaría con vuestros propios documentos.")}
 <section><div class="inner"><p class="eyebrow">Sigue leyendo</p><div class="grid">{otros}</div></div></section>"""
     schema = [
         {"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["h1"], "description": a["meta"],
@@ -714,7 +797,7 @@ def llms_txt():
     lineas = [
         "# SuxtrAI",
         "",
-        "> Automatización del back office de pymes con inteligencia artificial: lectura de facturas y albaranes de proveedor, cruce con pedidos, presupuestos y facturación sin teclear, asistentes sobre documentación interna y formación. Con sede en Bizkaia (Bilbao) y clientes en toda España. Contacto: contact@suxtrai.es. Diagnóstico inicial de 30 minutos sin coste.",
+        "> Automatización del back office de pymes con inteligencia artificial: lectura de facturas y albaranes de proveedor, cruce con pedidos, presupuestos y facturación sin teclear, asistentes sobre documentación interna y formación. Con base en Bizkaia y clientes en toda España. Contacto: contact@suxtrai.es.",
         "",
         "## Páginas principales",
         f"- [Back office con IA]({SITE}{BACKOFFICE['path']}): qué tareas administrativas automatizamos y cómo",
@@ -875,7 +958,7 @@ def main():
     print("Generando páginas…")
     paths = ["/"]
     generadores = ([pagina_backoffice, pagina_servicios] + [partial(pagina_servicio, s) for s in SERVICIOS]
-                   + [pagina_sectores] + [partial(pagina_sector, s) for s in SECTORES]
+                   + [pagina_caso] + [pagina_sectores] + [partial(pagina_sector, s) for s in SECTORES]
                    + [pagina_blog] + [partial(pagina_articulo, a) for a in ARTICULOS]
                    + [pagina_aviso_legal, pagina_privacidad])
     for fn in generadores:
