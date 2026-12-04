@@ -1,106 +1,110 @@
 {
  "/": {
-  "huella": "cad4dae2cfe7b1a0",
-  "lastmod": "2026-11-27"
+  "huella": "d489edade8d29ac7",
+  "lastmod": "2026-12-04"
  },
  "/automatizacion-back-office/": {
-  "huella": "99a9f3308c752f03",
-  "lastmod": "2026-11-23"
+  "huella": "0c42cecec0c95b9c",
+  "lastmod": "2026-12-04"
  },
  "/servicios/": {
-  "huella": "6052a2c2d933771d",
+  "huella": "a7ce611593466181",
   "lastmod": "2026-12-04"
  },
  "/servicios/automatizacion-facturas-albaranes/": {
-  "huella": "07434627e774b6dd",
+  "huella": "1aca1b63b8aaaa53",
   "lastmod": "2026-12-04"
  },
  "/servicios/presupuestos-facturas-automaticos/": {
-  "huella": "39dffdabe168b556",
+  "huella": "37c0218b90bf6878",
   "lastmod": "2026-12-04"
  },
  "/servicios/asistente-ia-documentacion/": {
-  "huella": "59bbbd339823c4da",
+  "huella": "ba0224d7b6b28f7a",
   "lastmod": "2026-12-04"
  },
  "/servicios/formacion-ia-empresas/": {
-  "huella": "2aa85981ba8a4bce",
+  "huella": "78f79a493f9dbdfa",
   "lastmod": "2026-12-04"
  },
  "/servicios/asesoramiento-ia/": {
-  "huella": "9b6ff7de7572a187",
+  "huella": "aad2b82a8885ac7b",
   "lastmod": "2026-12-04"
  },
  "/servicios/desarrollo-ia-a-medida/": {
-  "huella": "bb0756cd67bceebb",
+  "huella": "ad9573a18c6502e6",
+  "lastmod": "2026-12-04"
+ },
+ "/caso-practico/facturar-servicios-de-grua/": {
+  "huella": "0eb3146ebe486f49",
   "lastmod": "2026-12-04"
  },
  "/sectores/": {
-  "huella": "4e4bca2be6a00195",
-  "lastmod": "2026-11-23"
+  "huella": "e69000e53311860f",
+  "lastmod": "2026-12-04"
  },
  "/sectores/construccion-reformas/": {
-  "huella": "10bc8082c9db3470",
+  "huella": "d36107378c39dee6",
   "lastmod": "2026-12-04"
  },
  "/sectores/transporte-gruas/": {
-  "huella": "ef113970b97686b3",
-  "lastmod": "2026-11-23"
+  "huella": "8076d0992bd2da7f",
+  "lastmod": "2026-12-04"
  },
  "/sectores/talleres-mantenimiento/": {
-  "huella": "b8161b7c4fef22e5",
-  "lastmod": "2026-11-27"
+  "huella": "11ed920dfd5505a7",
+  "lastmod": "2026-12-04"
  },
  "/sectores/distribucion-mayoristas/": {
-  "huella": "623fb8783e583d9c",
-  "lastmod": "2026-11-27"
+  "huella": "ca844573a1daf250",
+  "lastmod": "2026-12-04"
  },
  "/blog/": {
-  "huella": "7c0c0c531f946663",
-  "lastmod": "2026-11-27"
+  "huella": "64c85eccddb27fe6",
+  "lastmod": "2026-12-04"
  },
  "/blog/cruzar-albaranes-con-facturas/": {
-  "huella": "5c6ad99ee94d639a",
+  "huella": "ca6acbdf3aed03f8",
   "lastmod": "2026-12-04"
  },
  "/blog/ocr-o-ia-para-leer-facturas/": {
-  "huella": "46dc52bf108b9dde",
+  "huella": "c0d8b83b22273a8c",
   "lastmod": "2026-12-04"
  },
  "/blog/tareas-administrativas-automatizar-pyme/": {
-  "huella": "022ad197d8790602",
+  "huella": "4f76470de10eecef",
   "lastmod": "2026-12-04"
  },
  "/blog/control-costes-por-obra/": {
-  "huella": "19f738698c557c19",
+  "huella": "252aa48d5b4c1b22",
   "lastmod": "2026-12-04"
  },
  "/blog/imputar-albaranes-a-obra/": {
-  "huella": "ec72540e96cb85ae",
+  "huella": "500f55d5953c4b00",
   "lastmod": "2026-12-04"
  },
  "/blog/presupuesto-reforma-desde-visita/": {
-  "huella": "7b9f6438b14f3582",
-  "lastmod": "2026-11-27"
+  "huella": "cbb4cdca2a8808c4",
+  "lastmod": "2026-12-04"
  },
  "/blog/software-albaranes-constructoras/": {
-  "huella": "8cade25b691d5ed1",
+  "huella": "e53f43a192b81989",
   "lastmod": "2026-12-04"
  },
  "/blog/plantilla-excel-cruce-albaranes-facturas/": {
-  "huella": "c08d32573cf38b92",
+  "huella": "f9ff373405f32f82",
   "lastmod": "2026-12-04"
  },
  "/blog/comprobar-factura-proveedor-antes-de-pagar/": {
-  "huella": "3b2aadc2d61d2c7c",
+  "huella": "dc1be4d0f88907a8",
   "lastmod": "2026-12-04"
  },
  "/aviso-legal/": {
-  "huella": "247819e9909822a7",
-  "lastmod": "2026-11-23"
+  "huella": "c07c1c98e5b6ec2c",
+  "lastmod": "2026-12-04"
  },
  "/privacidad/": {
-  "huella": "81ea99ccc37b1e4f",
-  "lastmod": "2026-11-23"
+  "huella": "3bba57faebc299d1",
+  "lastmod": "2026-12-04"
  }
 }

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso práctico: facturar servicios de grúa con IA | SuxtrAI</title>
+<meta name="description" content="Demostración con datos de ejemplo de cómo la IA convierte el cierre de un servicio de grúa en líneas facturables, con una persona que valida siempre.">
+<link rel="canonical" href="https://suxtrai.es/caso-practico/facturar-servicios-de-grua/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#14171a">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SuxtrAI">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://suxtrai.es/caso-practico/facturar-servicios-de-grua/">
+<meta property="og:title" content="Caso práctico: facturar servicios de grúa con IA | SuxtrAI">
+<meta property="og:description" content="Demostración con datos de ejemplo de cómo la IA convierte el cierre de un servicio de grúa en líneas facturables, con una persona que valida siempre.">
+<meta property="og:image" content="https://suxtrai.es/assets/og-suxtrai.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://suxtrai.es/"}, {"@type": "ListItem", "position": 2, "name": "Caso práctico", "item": "https://suxtrai.es/caso-practico/facturar-servicios-de-grua/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es un cliente real?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es una demostración con datos de ejemplo, montada para un tipo de empresa concreto: grúas y asistencia en carretera. Las cifras de esta página no son de ninguna empresa."}}, {"@type": "Question", "name": "¿Sustituye a nuestro ERP o a nuestro programa de contabilidad?", "acceptedAnswer": {"@type": "Answer", "text": "No. No tocamos vuestros sistemas: la herramienta prepara los servicios valorados y los exporta (por ejemplo en CSV o Excel) para que vuestro programa emita la factura como hasta ahora."}}, {"@type": "Question", "name": "¿Y si el conductor no avisa de un extra?", "acceptedAnswer": {"@type": "Answer", "text": "Entonces no hay nada que facturar, y es el riesgo principal de este caso. Por eso la captura tiene que costarle al conductor lo mínimo: un audio o un mensaje, no un formulario."}}]}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="adb6b538-9ae7-48ce-9cd4-6067065a8fb9" data-domains="suxtrai.es,www.suxtrai.es"></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header"><div class="bar">
+<a class="logo" href="/" aria-label="SuxtrAI, inicio"><img src="/assets/isotipo.svg" alt="" width="30" height="32"><span>suxtr<span>AI</span></span></a>
+<nav class="site-nav" aria-label="Principal">
+<a href="/automatizacion-back-office/" class="hide-sm">Back office con IA</a>
+<a href="/servicios/" class="hide-sm">Servicios</a>
+<a href="/sectores/" class="hide-sm">Sectores</a>
+<a href="/blog/" class="hide-sm">Blog</a>
+<a href="/#contacto" class="cta" data-umami-event="cta-hablemos">Hablemos</a>
+</nav>
+</div></header>
+<main id="contenido">
+<div class="page-hero"><div class="inner">
+<div class="crumbs"><a href="/">Inicio</a> / Caso práctico</div>
+<h1>Caso práctico: facturar servicios de grúa y asistencia con IA</h1>
+<p class="lead">Una demostración con datos de ejemplo para una empresa de grúas y asistencia en carretera: del aviso del conductor a las líneas listas para facturar. No es un cliente real; es el tipo de problema que sabemos resolver.</p>
+<div class="actions"><a class="btn btn-light" href="/#contacto" data-umami-event="cta-caso">Hablemos de vuestro caso</a><a class="btn btn-ghost" href="#como">Ver el recorrido</a></div>
+</div></div>
+<section><div class="inner">
+<p class="eyebrow">El problema</p>
+<h2>El precio se decide cuando llega la grúa</h2>
+<p>En muchos servicios de asistencia nadie sabe lo que va a costar hasta que el conductor llega: depende de las esperas, los kilómetros, el material que haga falta o los días que el vehículo se queda en un pabellón.</p>
+<p>Esos datos viven en notas, llamadas y partes en papel. Convertirlos en factura lleva horas a la oficina, y cuando no da tiempo se acumulan servicios sin emitir y se pierden extras que nadie llegó a cobrar.</p>
+</div></section>
+<section id="como"><div class="inner">
+<p class="eyebrow">El recorrido</p>
+<h2>Así funciona en la demostración</h2>
+<div class="grid"><div class="card"><span class="num">01</span><h3>El encargo entra con el precio abierto</h3><p>Un servicio llega asignado a un precio base (en el ejemplo, 58 € sin IVA). Hasta que no se sabe qué ha pasado en el sitio, no se puede facturar.</p></div><div class="card"><span class="num">02</span><h3>El conductor lo cuenta con una nota de voz</h3><p>Patines y cabrestante, una hora y cuarto de espera y 23 km. Sin rellenar nada más: lo que ya diría por teléfono a la oficina.</p></div><div class="card"><span class="num">03</span><h3>La IA lo convierte en líneas facturables</h3><p>Cada línea indica el baremo que aplica y cita las palabras del conductor de las que sale. En el ejemplo, el servicio pasa de 58,00 € a 161,30 €, 103,30 € de extras que hay que poder justificar.</p></div><div class="card"><span class="num">04</span><h3>Si hay un dato dudoso, pregunta</h3><p>En un parte en papel con un número manchado, la IA no adivina si son 18 o 16 km: lo marca y pregunta a una persona.</p></div><div class="card"><span class="num">05</span><h3>Una persona valida y se exporta</h3><p>Quien lleva la facturación revisa las líneas con el audio o el parte al lado, y exporta los servicios valorados para su programa de contabilidad y un informe en Excel.</p></div></div>
+</div></section>
+<section><div class="inner">
+<p class="eyebrow">Con datos de ejemplo</p>
+<h2>Qué pasa cuando hay un atraso</h2>
+<p>La demostración incluye un atraso de 48 servicios sin facturar. La IA lee las notas libres de los conductores y encuentra 6 extras que nadie había cobrado.</p>
+<ul class="checks">
+<li>4.198,37 € de servicios pendientes de facturar.</li>
+<li>De ellos, 457,47 € son extras que se habrían perdido.</li>
+<li>Avisos de servicios duplicados, sin expediente o con kilómetros fuera de lo normal.</li>
+</ul>
+<p>Son cifras de un ejemplo, no un resultado de ningún cliente. Con vuestros datos reales, el primer paso sería medirlo.</p>
+</div></section>
+<section><div class="inner">
+<p class="eyebrow">Control</p>
+<h2>La IA lee, el código calcula, una persona valida</h2>
+<p>La IA interpreta el audio o el parte; los importes los calcula el programa con vuestros baremos, no la IA; y una persona revisa siempre antes de emitir. Cada euro se puede comprobar contra la frase o el documento de donde sale.</p>
+<p>Es una demostración: para llevarla a producción hace falta partir de vuestros baremos y de ejemplos reales, y conectarla con los sistemas que ya usáis. Lo razonable es empezar con un piloto pequeño sobre una parte de vuestros servicios.</p>
+</div></section>
+<section><div class="inner">
+<p class="eyebrow">Preguntas frecuentes</p>
+<h2>Dudas habituales</h2>
+<details><summary>¿Es un cliente real?</summary><p>No. Es una demostración con datos de ejemplo, montada para un tipo de empresa concreto: grúas y asistencia en carretera. Las cifras de esta página no son de ninguna empresa.</p></details><details><summary>¿Sustituye a nuestro ERP o a nuestro programa de contabilidad?</summary><p>No. No tocamos vuestros sistemas: la herramienta prepara los servicios valorados y los exporta (por ejemplo en CSV o Excel) para que vuestro programa emita la factura como hasta ahora.</p></details><details><summary>¿Y si el conductor no avisa de un extra?</summary><p>Entonces no hay nada que facturar, y es el riesgo principal de este caso. Por eso la captura tiene que costarle al conductor lo mínimo: un audio o un mensaje, no un formulario.</p></details>
+</div></section>
+<section class="cta-band"><div class="inner">
+<h2>¿Os pasa algo parecido?</h2>
+<p>Contadnos cómo se factura hoy en vuestra empresa y os enseñamos cómo funcionaría con vuestros propios datos.</p>
+<p><a class="btn btn-light" href="/#contacto" data-umami-event="cta-servicio">Contadnos vuestro caso</a></p>
+</div></section>
+<section><div class="inner">
+<p class="eyebrow">Más información</p>
+<div class="grid">
+<a class="card" href="/sectores/transporte-gruas/"><span class="num">Sector</span><h3>IA para empresas de transporte y grúas</h3><p>Partes, kilómetros y esperas convertidos en facturas sin teclear.</p><span class="more">Ver sector →</span></a>
+<a class="card" href="/servicios/presupuestos-facturas-automaticos/"><span class="num">Servicio</span><h3>Presupuestos y facturas automáticos</h3><p>Presupuestos y facturas creados a partir de los datos de vuestro trabajo, sin pasarlos a mano.</p><span class="more">Ver servicio →</span></a>
+</div>
+</div></section>
+</main>
+<footer class="site-footer">
+<div class="cols">
+<div><a class="logo" href="/" aria-label="SuxtrAI, inicio"><img src="/assets/isotipo.svg" alt="" width="30" height="32"><span>suxtr<span>AI</span></span></a><p style="margin:14px 0 0;max-width:34ch">Automatización del back office con IA: facturas, albaranes y presupuestos sin teclear. Desde Bizkaia para toda España.</p></div>
+<div><p class="fh">Servicios</p><a href="/servicios/automatizacion-facturas-albaranes/">Facturas y albaranes</a><a href="/servicios/presupuestos-facturas-automaticos/">Presupuestos y facturación</a><a href="/servicios/asistente-ia-documentacion/">Asistente sobre documentación</a><a href="/servicios/formacion-ia-empresas/">Formación en IA</a><a href="/servicios/asesoramiento-ia/">Plan de automatización</a><a href="/servicios/desarrollo-ia-a-medida/">Desarrollo a medida</a></div>
+<div><p class="fh">Back office</p><a href="/automatizacion-back-office/">Back office con IA</a><a href="/sectores/construccion-reformas/">Construcción y reformas</a><a href="/sectores/transporte-gruas/">Transporte y grúas</a><a href="/sectores/talleres-mantenimiento/">Talleres y mantenimiento</a><a href="/sectores/distribucion-mayoristas/">Distribución y mayoristas</a><a href="/blog/">Blog</a></div>
+<div><p class="fh">Empresa</p><a href="/#metodo">Cómo trabajamos</a><a href="/#equipo">Equipo</a><a href="/#faq">Preguntas frecuentes</a></div>
+<div><p class="fh">Contacto</p><a href="mailto:contact@suxtrai.es">contact@suxtrai.es</a><a href="/#contacto">Formulario</a><a href="https://www.linkedin.com/company/suxtrai/" rel="noopener" target="_blank">LinkedIn</a><span>Bizkaia · España</span></div>
+</div>
+<div class="legal-bar"><span>© 2026 SuxtrAI</span><span><a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a></span></div>
+</footer>
+</body>
+</html>

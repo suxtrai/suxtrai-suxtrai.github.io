@@ -17,7 +17,7 @@ BACKOFFICE = {
         ("¿Qué es exactamente el back office?", "Es todo el trabajo administrativo que sostiene la empresa sin estar de cara al cliente: compras, facturación, revisión de albaranes, presupuestos, archivo de documentos, conciliaciones e informes."),
         ("¿Hace falta cambiar de ERP o de programa de contabilidad?", "No. La IA se coloca delante de vuestras herramientas: lee, ordena y prepara los datos, y se los pasa a vuestro ERP, a contabilidad o a una hoja de cálculo."),
         ("¿La IA lo hace todo sola?", "Hace el trabajo repetitivo y marca lo dudoso. Las decisiones y las excepciones las sigue viendo una persona, pero solo esas, no todos los documentos."),
-        ("¿Por dónde se empieza?", "Por un diagnóstico gratuito de 30 minutos: vemos qué tareas os quitan más tiempo y cuál conviene automatizar primero."),
+        ("¿Por dónde se empieza?", "Por un diagnóstico: vemos qué tareas os quitan más tiempo y cuál conviene automatizar primero."),
     ],
     "cuerpo": """
 <section><div class="inner">
@@ -173,7 +173,7 @@ SECTORES = [
 <li>Avisos de servicios realizados que aún no se han facturado.</li>
 <li>Lectura de facturas de proveedores (combustible, talleres, peajes) y cruce con lo esperado.</li>
 </ul>
-<p>Más detalle en <a href="/servicios/presupuestos-facturas-automaticos/">presupuestos y facturas automáticos</a>.</p>
+<p>Más detalle en <a href="/servicios/presupuestos-facturas-automaticos/">presupuestos y facturas automáticos</a>. Y tenéis un <a href="/caso-practico/facturar-servicios-de-grua/">caso práctico con datos de ejemplo</a> de cómo se convierte el aviso de un conductor en líneas facturables.</p>
 </div></section>
 """,
     },
@@ -338,7 +338,7 @@ ARTICULOS = [
 <h2>7. Informes semanales</h2>
 <p>Compras del mes, coste por obra, trabajos pendientes de facturar o presupuestos sin respuesta, generados solos cada lunes en lugar de montarlos a mano. Para obras, mirad <a href="/blog/control-costes-por-obra/">control de costes por obra</a>.</p>
 <h2>Por dónde empezar</h2>
-<p>Elegid la tarea que más horas os quita y que siga siempre los mismos pasos. Automatizad solo esa, medid el resultado y después pasad a la siguiente. En el <a href="/automatizacion-back-office/">back office con IA</a> explicamos cómo lo planteamos, y el diagnóstico inicial es gratuito.</p>
+<p>Elegid la tarea que más horas os quita y que siga siempre los mismos pasos. Automatizad solo esa, medid el resultado y después pasad a la siguiente. En el <a href="/automatizacion-back-office/">back office con IA</a> explicamos cómo lo planteamos. Y lo normal es empezar por un diagnóstico.</p>
 """,
     },
     {
