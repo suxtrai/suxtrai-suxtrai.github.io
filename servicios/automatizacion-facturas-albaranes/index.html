@@ -27,6 +27,34 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://suxtrai.es/"}, {"@type": "ListItem", "position": 2, "name": "Servicios", "item": "https://suxtrai.es/servicios/"}, {"@type": "ListItem", "position": 3, "name": "Facturas y albaranes", "item": "https://suxtrai.es/servicios/automatizacion-facturas-albaranes/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Tenemos que cambiar de programa de contabilidad?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nos adaptamos a lo que ya usáis y le pasamos los datos revisados: por integración directa, por importación o en una hoja de cálculo."}}, {"@type": "Question", "name": "¿Y si un documento está mal escaneado o es una foto torcida?", "acceptedAnswer": {"@type": "Answer", "text": "Se lee igualmente en la mayoría de casos. Cuando la lectura no es fiable, el documento se marca para que lo revise una persona en lugar de darlo por bueno."}}, {"@type": "Question", "name": "¿Funciona con facturas electrónicas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Si un proveedor ya os envía la factura en formato electrónico, se leen directamente sus datos y el cruce es todavía más fiable."}}, {"@type": "Question", "name": "¿Cuánto tarda en estar funcionando?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente en dos a cuatro semanas hay un prototipo funcionando con vuestros documentos reales. La puesta en producción depende de las integraciones que haga falta."}}, {"@type": "Question", "name": "¿Hay un programa de albaranes y facturas que se conecte con nuestro ERP?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, es justo el planteamiento. El programa se conecta con el ERP o la contabilidad que ya usáis, o exporta los datos revisados a Excel, y no hace falta que el equipo cambie de herramienta."}}, {"@type": "Question", "name": "¿En qué se diferencia de un software de albaranes de los que ya existen?", "acceptedAnswer": {"@type": "Answer", "text": "Muchos programas piden una plantilla por proveedor o que cambiéis vuestra forma de trabajar. Aquí la IA lee cada formato tal cual llega y lo adaptamos a vuestro caso. Aun así, con pocos albaranes al mes no siempre hace falta IA: una hoja de cálculo bien montada puede bastar."}}]}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="adb6b538-9ae7-48ce-9cd4-6067065a8fb9" data-domains="suxtrai.es,www.suxtrai.es"></script>
+<script>
+/* Eventos de Umami: dónde está el botón (zona) y clics en el correo y las redes. */
+(function () {
+  function zona(el) {
+    if (el.closest('.site-header')) return 'cabecera';
+    if (el.closest('.site-footer')) return 'pie';
+    if (el.closest('.cta-band')) return 'banda-final';
+    if (el.closest('.page-hero')) return 'inicio-pagina';
+    return 'contenido';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-umami-event]').forEach(function (a) {
+      a.setAttribute('data-umami-event-zona', zona(a));
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !window.umami) return;
+    var h = (a.getAttribute('href') || '').toLowerCase(), ev = null;
+    if (h.indexOf('mailto:') === 0) ev = 'clic-correo';
+    else if (h.indexOf('linkedin.com') > -1) ev = 'clic-red-linkedin';
+    else if (h.indexOf('instagram.com') > -1) ev = 'clic-red-instagram';
+    else if (h.indexOf('tiktok.com') > -1) ev = 'clic-red-tiktok';
+    else if (/\/\/(www\.)?(x|twitter)\.com/.test(h)) ev = 'clic-red-x';
+    if (ev) window.umami.track(ev, { zona: zona(a) });
+  }, true);
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>

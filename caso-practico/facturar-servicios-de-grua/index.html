@@ -26,6 +26,34 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://suxtrai.es/"}, {"@type": "ListItem", "position": 2, "name": "Caso práctico", "item": "https://suxtrai.es/caso-practico/facturar-servicios-de-grua/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es un cliente real?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es una demostración con datos de ejemplo, montada para un tipo de empresa concreto: grúas y asistencia en carretera. Las cifras de esta página no son de ninguna empresa."}}, {"@type": "Question", "name": "¿Sustituye a nuestro ERP o a nuestro programa de contabilidad?", "acceptedAnswer": {"@type": "Answer", "text": "No. No tocamos vuestros sistemas: la herramienta prepara los servicios valorados y los exporta (por ejemplo en CSV o Excel) para que vuestro programa emita la factura como hasta ahora."}}, {"@type": "Question", "name": "¿Y si el conductor no avisa de un extra?", "acceptedAnswer": {"@type": "Answer", "text": "Entonces no hay nada que facturar, y es el riesgo principal de este caso. Por eso la captura tiene que costarle al conductor lo mínimo: un audio o un mensaje, no un formulario."}}]}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="adb6b538-9ae7-48ce-9cd4-6067065a8fb9" data-domains="suxtrai.es,www.suxtrai.es"></script>
+<script>
+/* Eventos de Umami: dónde está el botón (zona) y clics en el correo y las redes. */
+(function () {
+  function zona(el) {
+    if (el.closest('.site-header')) return 'cabecera';
+    if (el.closest('.site-footer')) return 'pie';
+    if (el.closest('.cta-band')) return 'banda-final';
+    if (el.closest('.page-hero')) return 'inicio-pagina';
+    return 'contenido';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-umami-event]').forEach(function (a) {
+      a.setAttribute('data-umami-event-zona', zona(a));
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !window.umami) return;
+    var h = (a.getAttribute('href') || '').toLowerCase(), ev = null;
+    if (h.indexOf('mailto:') === 0) ev = 'clic-correo';
+    else if (h.indexOf('linkedin.com') > -1) ev = 'clic-red-linkedin';
+    else if (h.indexOf('instagram.com') > -1) ev = 'clic-red-instagram';
+    else if (h.indexOf('tiktok.com') > -1) ev = 'clic-red-tiktok';
+    else if (/\/\/(www\.)?(x|twitter)\.com/.test(h)) ev = 'clic-red-x';
+    if (ev) window.umami.track(ev, { zona: zona(a) });
+  }, true);
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>

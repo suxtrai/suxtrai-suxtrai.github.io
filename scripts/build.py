@@ -276,6 +276,37 @@ LOGO = ('<a class="logo" href="/" aria-label="SuxtrAI, inicio">'
         '<span>suxtr<span>AI</span></span></a>')
 
 
+UMAMI_JS = r'''<script>
+/* Eventos de Umami: dónde está el botón (zona) y clics en el correo y las redes. */
+(function () {
+  function zona(el) {
+    if (el.closest('.site-header')) return 'cabecera';
+    if (el.closest('.site-footer')) return 'pie';
+    if (el.closest('.cta-band')) return 'banda-final';
+    if (el.closest('.page-hero')) return 'inicio-pagina';
+    return 'contenido';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-umami-event]').forEach(function (a) {
+      a.setAttribute('data-umami-event-zona', zona(a));
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !window.umami) return;
+    var h = (a.getAttribute('href') || '').toLowerCase(), ev = null;
+    if (h.indexOf('mailto:') === 0) ev = 'clic-correo';
+    else if (h.indexOf('linkedin.com') > -1) ev = 'clic-red-linkedin';
+    else if (h.indexOf('instagram.com') > -1) ev = 'clic-red-instagram';
+    else if (h.indexOf('tiktok.com') > -1) ev = 'clic-red-tiktok';
+    else if (/\/\/(www\.)?(x|twitter)\.com/.test(h)) ev = 'clic-red-x';
+    if (ev) window.umami.track(ev, { zona: zona(a) });
+  }, true);
+})();
+</script>
+'''
+
+
 def pagina(path, title, meta, cuerpo, schema=None, indexar=True, og_type="website", og_image=None):
     canonical = SITE + path
     if len(title) > 60 and title.endswith(" | SuxtrAI"):
@@ -311,7 +342,7 @@ def pagina(path, title, meta, cuerpo, schema=None, indexar=True, og_type="websit
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=3">
 {ld}<script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}" data-domains="suxtrai.es,www.suxtrai.es"></script>
-</head>
+{UMAMI_JS}</head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header"><div class="bar">
@@ -819,6 +850,7 @@ def huella(texto):
     """Resumen del contenido sin los datos que cambian solos (fecha de actualización, año del pie)."""
     texto = re.sub(r"Última actualización: \d{4}-\d{2}-\d{2}", "", texto)
     texto = re.sub(r"© \d{4}", "", texto)
+    texto = texto.replace(UMAMI_JS, "")  # los eventos de analítica no cuentan como cambio de contenido
     texto = re.sub(r"site\.css\?v=\d+", "site.css?v=2", texto)  # subir la versión del CSS no cuenta como cambio de contenido
     return hashlib.sha1(texto.encode("utf-8")).hexdigest()[:16]
 
