@@ -27,6 +27,34 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://suxtrai.es/"}, {"@type": "ListItem", "position": 2, "name": "Back office con IA", "item": "https://suxtrai.es/automatizacion-back-office/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es exactamente el back office?", "acceptedAnswer": {"@type": "Answer", "text": "Es todo el trabajo administrativo que sostiene la empresa sin estar de cara al cliente: compras, facturación, revisión de albaranes, presupuestos, archivo de documentos, conciliaciones e informes."}}, {"@type": "Question", "name": "¿Hace falta cambiar de ERP o de programa de contabilidad?", "acceptedAnswer": {"@type": "Answer", "text": "No. La IA se coloca delante de vuestras herramientas: lee, ordena y prepara los datos, y se los pasa a vuestro ERP, a contabilidad o a una hoja de cálculo."}}, {"@type": "Question", "name": "¿La IA lo hace todo sola?", "acceptedAnswer": {"@type": "Answer", "text": "Hace el trabajo repetitivo y marca lo dudoso. Las decisiones y las excepciones las sigue viendo una persona, pero solo esas, no todos los documentos."}}, {"@type": "Question", "name": "¿Por dónde se empieza?", "acceptedAnswer": {"@type": "Answer", "text": "Por un diagnóstico: vemos qué tareas os quitan más tiempo y cuál conviene automatizar primero."}}]}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="adb6b538-9ae7-48ce-9cd4-6067065a8fb9" data-domains="suxtrai.es,www.suxtrai.es"></script>
+<script>
+/* Eventos de Umami: dónde está el botón (zona) y clics en el correo y las redes. */
+(function () {
+  function zona(el) {
+    if (el.closest('.site-header')) return 'cabecera';
+    if (el.closest('.site-footer')) return 'pie';
+    if (el.closest('.cta-band')) return 'banda-final';
+    if (el.closest('.page-hero')) return 'inicio-pagina';
+    return 'contenido';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-umami-event]').forEach(function (a) {
+      a.setAttribute('data-umami-event-zona', zona(a));
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !window.umami) return;
+    var h = (a.getAttribute('href') || '').toLowerCase(), ev = null;
+    if (h.indexOf('mailto:') === 0) ev = 'clic-correo';
+    else if (h.indexOf('linkedin.com') > -1) ev = 'clic-red-linkedin';
+    else if (h.indexOf('instagram.com') > -1) ev = 'clic-red-instagram';
+    else if (h.indexOf('tiktok.com') > -1) ev = 'clic-red-tiktok';
+    else if (/\/\/(www\.)?(x|twitter)\.com/.test(h)) ev = 'clic-red-x';
+    if (ev) window.umami.track(ev, { zona: zona(a) });
+  }, true);
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>

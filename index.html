@@ -199,7 +199,14 @@ window.__resources = {
 <!-- Analítica sin cookies (Umami Cloud). Solo cuenta visitas en suxtrai.es, no en local ni en github.io -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="adb6b538-9ae7-48ce-9cd4-6067065a8fb9" data-domains="suxtrai.es,www.suxtrai.es"></script>
 <script>
-// Eventos de Umami: clics en los botones de contacto, el formulario y el correo.
+// Eventos de Umami: clics en los botones de contacto, el formulario, el correo y las redes.
+// Cada evento lleva la propiedad "zona" para saber qué botón de la página convierte.
+function zonaClic(el) {
+  if (el.closest('header, nav')) return 'cabecera';
+  if (el.closest('footer')) return 'pie';
+  var sec = el.closest('section[id], [id]');
+  return sec && sec.id && sec.id !== 'top' && sec.id !== 'dc-root' ? sec.id : 'inicio';
+}
 document.addEventListener('click', function (e) {
   var el = e.target.closest && e.target.closest('a, button, [role="button"]');
   if (!el || !window.umami) return;
@@ -207,12 +214,16 @@ document.addEventListener('click', function (e) {
   var txt = (el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
   var ev = null;
   if (href.indexOf('mailto:') === 0) ev = 'clic-correo';
+  else if (href.indexOf('linkedin.com') > -1) ev = 'clic-red-linkedin';
+  else if (href.indexOf('instagram.com') > -1) ev = 'clic-red-instagram';
+  else if (href.indexOf('tiktok.com') > -1) ev = 'clic-red-tiktok';
+  else if (/\/\/(www\.)?(x|twitter)\.com/.test(href)) ev = 'clic-red-x';
   else if (txt.indexOf('enviar') === 0) ev = 'formulario-enviar';
   else if (txt.indexOf('hablemos') === 0) ev = 'cta-hablemos';
   else if (txt.indexOf('cuéntanos tu caso') !== -1 || txt.indexOf('cuentanos tu caso') !== -1) ev = 'cta-cuentanos-caso';
   else if (txt.indexOf('ver servicios') === 0) ev = 'cta-ver-servicios';
   else if (txt.indexOf('dudas') !== -1) ev = 'chat-abrir';
-  if (ev) window.umami.track(ev);
+  if (ev) window.umami.track(ev, { zona: zonaClic(el) });
 }, true);
 </script>
 </head>
@@ -433,7 +444,7 @@ chk()})();
               <span data-dc-tpl="80">suxtrai · pipeline</span>
             </div>
             <div data-dc-tpl="81" style="padding: 18px 16px 22px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 13px; line-height: 1.85; min-height: 236px;">
-              <div data-dc-tpl="82" style="display: flex; flex-direction: column; gap: 0px;"><div style="display:flex;gap:10px;color:#a8b0ba"><span style="color:#5fb6ea">›</span><span>Construyendo índice vectorial... listo</span></div><div style="display:flex;gap:10px;color:#a8b0ba"><span style="color:#5fb6ea">›</span><span>Evaluando respuestas con preguntas reales</span></div><div style="display:flex;gap:10px;color:#a8b0ba"><span style="color:#5fb6ea">›</span><span>Citando la fuente en cada respuesta</span></div><div style="display:flex;gap:10px;color:#a8b0ba"><span style="color:#5fb6ea">›</span><span>Conectando con ERP y correo corporativo</span></div><div style="display:flex;gap:10px;color:#f4f6f8"><span style="color:#5fb6ea">›</span><span>Desplegando en infraestructura del<span style="display:inline-block;width:8px;height:15px;background:#5fb6ea;vertical-align:-2px;animation:suxtr-blink 1s step-end infinite"></span></span></div></div>
+              <div data-dc-tpl="82" style="display: flex; flex-direction: column; gap: 0px;"><div style="display:flex;gap:10px;color:#a8b0ba"><span style="color:#5fb6ea">›</span><span>Construyendo índice vectorial... listo</span></div><div style="display:flex;gap:10px;color:#a8b0ba"><span style="color:#5fb6ea">›</span><span>Evaluando respuestas con preguntas reales</span></div><div style="display:flex;gap:10px;color:#a8b0ba"><span style="color:#5fb6ea">›</span><span>Citando la fuente en cada respuesta</span></div><div style="display:flex;gap:10px;color:#a8b0ba"><span style="color:#5fb6ea">›</span><span>Conectando con ERP y correo corporativo</span></div><div style="display:flex;gap:10px;color:#f4f6f8"><span style="color:#5fb6ea">›</span><span>Desplegando en infraestructura <span style="display:inline-block;width:8px;height:15px;background:#5fb6ea;vertical-align:-2px;animation:suxtr-blink 1s step-end infinite"></span></span></div></div>
             </div>
           </div>
         </div>
