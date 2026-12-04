@@ -53,10 +53,10 @@ SERVICIOS = [
     {
         "slug": "automatizacion-facturas-albaranes",
         "nav": "Facturas y albaranes",
-        "title": "Automatización de facturas y albaranes con IA",
-        "meta": "Leemos automáticamente las facturas y albaranes de proveedores, los cruzamos y os avisamos solo de lo que no cuadra. Para pymes de Bizkaia y toda España.",
-        "h1": "Automatización de facturas y albaranes",
-        "lead": "Leemos automáticamente las facturas y albaranes de vuestros proveedores, los cruzamos entre sí y os avisamos solo de lo que no cuadra. Dejáis de revisar papeles uno a uno.",
+        "title": "Programa para cruzar albaranes y facturas con IA",
+        "meta": "Programa con IA que lee los albaranes y facturas de vuestros proveedores, los cruza y os avisa solo de lo que no cuadra. Para pymes de Bizkaia y España.",
+        "h1": "Programa para cruzar albaranes y facturas con IA",
+        "lead": "Un programa que lee los albaranes y las facturas de vuestros proveedores, los cruza entre sí y os avisa solo de lo que no cuadra. Es un software de albaranes y facturas con IA, conectado a vuestro ERP o a vuestra contabilidad, que montamos y mantenemos nosotros.",
         "card": "Lectura automática de facturas y albaranes de proveedor y cruce entre ambos para detectar diferencias.",
         "problema": [
             "En muchas empresas alguien comprueba a mano que lo que factura cada proveedor coincide con lo que realmente se entregó. Albarán por albarán, línea por línea.",
@@ -82,6 +82,15 @@ SERVICIOS = [
             ("¿Y si un documento está mal escaneado o es una foto torcida?", "Se lee igualmente en la mayoría de casos. Cuando la lectura no es fiable, el documento se marca para que lo revise una persona en lugar de darlo por bueno."),
             ("¿Funciona con facturas electrónicas?", "Sí. Si un proveedor ya os envía la factura en formato electrónico, se leen directamente sus datos y el cruce es todavía más fiable."),
             ("¿Cuánto tarda en estar funcionando?", "Normalmente en dos a cuatro semanas hay un prototipo funcionando con vuestros documentos reales. La puesta en producción depende de las integraciones que haga falta."),
+            ("¿Hay un programa de albaranes y facturas que se conecte con nuestro ERP?", "Sí, es justo el planteamiento. El programa se conecta con el ERP o la contabilidad que ya usáis, o exporta los datos revisados a Excel, y no hace falta que el equipo cambie de herramienta."),
+            ("¿En qué se diferencia de un software de albaranes de los que ya existen?", "Muchos programas piden una plantilla por proveedor o que cambiéis vuestra forma de trabajar. Aquí la IA lee cada formato tal cual llega y lo adaptamos a vuestro caso. Aun así, con pocos albaranes al mes no siempre hace falta IA: una hoja de cálculo bien montada puede bastar."),
+        ],
+        "secciones": [
+            ("¿Programa o servicio?", "¿Es un programa o un servicio?", [
+                "Las dos cosas. Lo que recibís es una herramienta que funciona cada día: lee los albaranes y las facturas, los cruza y deja en un panel solo las diferencias, con el documento original al lado. Se conecta con vuestro ERP o con vuestro programa de contabilidad, o exporta a Excel si es lo que usáis.",
+                "No es un producto de caja que os instalan y os dejan solos. Lo montamos con vuestros documentos reales, lo conectamos con lo que ya tenéis y lo mantenemos: cuando entra un proveedor nuevo o cambia un formato, lo ajustamos nosotros.",
+                'Si estáis comparando opciones antes de decidir, tenéis los <a href="/blog/software-albaranes-constructoras/">criterios para elegir un software de albaranes</a> y la <a href="/blog/plantilla-excel-cruce-albaranes-facturas/">plantilla de Excel</a> para empezar sin programa.',
+            ]),
         ],
         "relacionado": "presupuestos-facturas-automaticos",
     },
@@ -122,10 +131,10 @@ SERVICIOS = [
     {
         "slug": "asistente-ia-documentacion",
         "nav": "Asistente sobre documentación",
-        "title": "Asistente de IA sobre vuestra documentación (RAG)",
-        "meta": "Un asistente que responde con vuestros contratos, manuales y procedimientos, citando siempre el documento de origen y respetando permisos.",
-        "h1": "Asistente de IA sobre vuestra documentación",
-        "lead": "Un buscador inteligente que responde a las preguntas del equipo usando vuestros contratos, manuales, procedimientos y normativa interna. Citando siempre de dónde sale cada respuesta.",
+        "title": "RAG para empresas: asistente de IA sobre documentos",
+        "meta": "RAG para empresas: un asistente que responde con vuestros documentos (contratos, manuales, procedimientos), citando la fuente y respetando permisos.",
+        "h1": "RAG para empresas: asistente de IA sobre vuestros documentos",
+        "lead": "Un asistente de IA que responde a las preguntas del equipo usando vuestros documentos: contratos, manuales, procedimientos y normativa interna. Es lo que se conoce como RAG para empresas, y cita siempre de dónde sale cada respuesta.",
         "card": "Un buscador inteligente que responde con vuestros manuales, contratos y procedimientos, citando la fuente.",
         "problema": [
             "La información existe, pero está repartida entre carpetas, correos y documentos que nadie encuentra. Las mismas preguntas se repiten y siempre se las hacen a las mismas personas.",
@@ -185,10 +194,10 @@ SERVICIOS = [
     {
         "slug": "asesoramiento-ia",
         "nav": "Asesoramiento",
-        "title": "Asesoramiento en inteligencia artificial para empresas",
-        "meta": "Qué automatizar primero, cuánto cuesta y qué riesgos tiene. Un plan priorizado antes de escribir una línea de código. Diagnóstico inicial sin coste.",
-        "h1": "Asesoramiento en IA",
-        "lead": "Qué automatizar primero, qué coste tiene, qué se puede hacer con los datos que ya tenéis y qué riesgos implica. Un plan priorizado antes de escribir una línea de código.",
+        "title": "Consultoría de IA para empresas en Bilbao",
+        "meta": "Consultoría de IA para pymes de Bilbao y Bizkaia: qué automatizar primero en el back office, cuánto cuesta y qué riesgos. Diagnóstico inicial sin coste.",
+        "h1": "Consultoría de IA para empresas en Bilbao y Bizkaia",
+        "lead": "Os ayudamos a decidir qué automatizar primero con IA en vuestra empresa de Bilbao, Bizkaia o el País Vasco: qué coste tiene, qué se puede hacer con los datos que ya tenéis y qué riesgos implica. Un plan priorizado antes de escribir una línea de código.",
         "card": "Un plan priorizado de qué automatizar, con coste y riesgos, antes de invertir.",
         "problema": [
             "Todo el mundo habla de IA, pero es difícil saber qué tiene sentido para vuestra empresa, cuánto cuesta y por dónde empezar.",
@@ -210,6 +219,14 @@ SERVICIOS = [
         "para": "Direcciones y gerencias de pymes que quieren aprovechar la IA sin tirar dinero.",
         "faq": [
             ("¿Y si no hay nada que compense automatizar?", "Os lo decimos. Preferimos eso a vender un proyecto que no se va a amortizar."),
+            ("¿Qué incluye una consultoría de IA para una pyme?", "Una sesión de diagnóstico para entender cómo trabajáis y qué datos tenéis, y un plan con los casos ordenados por impacto y esfuerzo, con estimación de coste, plazo y riesgos. Con eso decidís qué hacer, con nosotros o con quien queráis."),
+            ("¿Trabajáis solo con empresas de Bilbao y Bizkaia?", "Estamos en Bizkaia y nos reunimos en persona con empresas de Bilbao y alrededores, pero también trabajamos en remoto con pymes del resto del País Vasco y de toda España."),
+        ],
+        "secciones": [
+            ("En Bilbao y Bizkaia", "Consultoría de IA en Bilbao y Bizkaia", [
+                "Trabajamos desde Bizkaia con pymes de Bilbao, de la margen derecha e izquierda y del resto del País Vasco. Podemos hacer el diagnóstico en vuestras oficinas o en remoto, como os venga mejor.",
+                "Nuestro foco es el back office: facturas, albaranes, presupuestos y documentación interna. La consultoría sirve para decidir por cuál de esas tareas empezar, qué retorno puede tener y qué hace falta preparar antes, para que no automaticéis lo que menos os compensa.",
+            ]),
         ],
         "relacionado": "desarrollo-ia-a-medida",
     },
@@ -348,6 +365,10 @@ def pagina_servicio(s):
         f'<div class="card"><span class="num">{i + 1:02d}</span><h3>{E(t)}</h3><p>{E(d)}</p></div>'
         for i, (t, d) in enumerate(s["pasos"]))
     faq = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in s["faq"])
+    # secciones extra opcionales: (etiqueta, h2, [párrafos en HTML propio])
+    extra = "".join(
+        f'<section><div class="inner"><p class="eyebrow">{E(eb)}</p><h2>{E(h2)}</h2>' + "".join(f"<p>{p}</p>" for p in ps) + "</div></section>\n"
+        for eb, h2, ps in s.get("secciones", []))
     relacionados = "".join(
         f'<a class="card" href="/servicios/{x["slug"]}/"><h3>{E(x["h1"])}</h3><p>{E(x["card"])}</p><span class="more">Ver servicio →</span></a>'
         for x in [rel] + otros)
@@ -378,7 +399,7 @@ def pagina_servicio(s):
 <p>{E(s['para'])}</p>
 <p>Trabajamos desde Bizkaia con empresas de toda España, en remoto y presencial cuando el proyecto lo pide.</p>
 </div></section>
-<section><div class="inner">
+{extra}<section><div class="inner">
 <p class="eyebrow">Preguntas frecuentes</p>
 <h2>Dudas habituales</h2>
 {faq}

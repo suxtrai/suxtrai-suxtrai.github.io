@@ -114,7 +114,7 @@ SECTORES = [
 <li>Coste acumulado por obra actualizado cada día, no a fin de mes.</li>
 <li>Presupuestos de reforma a partir de las notas de la visita o de una medición, con vuestras partidas y tarifas.</li>
 </ul>
-<p>Más detalle en <a href="/servicios/automatizacion-facturas-albaranes/">automatización de facturas y albaranes</a> y <a href="/servicios/presupuestos-facturas-automaticos/">presupuestos y facturas automáticos</a>.</p>
+<p>Más detalle en el <a href="/servicios/automatizacion-facturas-albaranes/">programa de albaranes y facturas con IA</a> y en <a href="/servicios/presupuestos-facturas-automaticos/">presupuestos y facturas automáticos</a>.</p>
 </div></section>
 <section><div class="inner">
 <p class="eyebrow">Cómo funciona</p>
@@ -281,7 +281,7 @@ ARTICULOS = [
 <h2>Cuándo compensa automatizarlo</h2>
 <p>Compensa cuando recibís muchos albaranes al mes, de varios proveedores y en formatos distintos (PDF, papel, foto), o cuando necesitáis saber el coste real de cada obra o trabajo sin esperar al cierre.</p>
 <p>Con IA el proceso es el mismo de la lista anterior, pero sin teclear: los albaranes y las facturas se leen al llegar, sea cual sea el formato; se cruzan entre sí y con los precios pactados, y solo se os enseñan las diferencias, con el documento original al lado para decidir. Lo que cuadra pasa directamente a contabilidad.</p>
-<p>Si trabajáis en obra o reformas, el siguiente paso es <a href="/blog/imputar-albaranes-a-obra/">imputar cada albarán a su obra</a> y <a href="/blog/control-costes-por-obra/">controlar el coste de cada obra</a>. Y si queréis ver cómo funcionaría con vuestros documentos, lo explicamos en <a href="/servicios/automatizacion-facturas-albaranes/">automatización de facturas y albaranes</a>.</p>
+<p>Si trabajáis en obra o reformas, el siguiente paso es <a href="/blog/imputar-albaranes-a-obra/">imputar cada albarán a su obra</a> y <a href="/blog/control-costes-por-obra/">controlar el coste de cada obra</a>. Y si queréis ver cómo funcionaría con vuestros documentos, lo explicamos en la página del <a href="/servicios/automatizacion-facturas-albaranes/">programa para cruzar albaranes y facturas</a>.</p>
 """,
     },
     {
@@ -487,7 +487,7 @@ ARTICULOS = [
 <li><strong>Hoja de cálculo.</strong> Suficiente con pocos proveedores y poco volumen. Barata, pero depende de que alguien teclee todo. Tenéis una <a href="/blog/plantilla-excel-cruce-albaranes-facturas/">plantilla de Excel para cruzar albaranes con facturas</a> para empezar.</li>
 <li><strong>Programa de gestión de obra o ERP con módulo de compras.</strong> Buena opción si ya lo tenéis y lo usáis bien; el reto suele ser alimentarlo con los datos de los albaranes.</li>
 <li><strong>Herramientas de OCR con plantillas.</strong> Funcionan cuando los formatos son pocos y estables.</li>
-<li><strong>Lectura con IA a medida.</strong> Encaja cuando hay muchos proveedores, formatos variados o fotos desde la obra, y cuando se quiere el cruce con facturas y la imputación a obra. Requiere un proyecto, pero se adapta a vuestro caso.</li>
+<li><strong>Lectura con IA a medida.</strong> Es el <a href="/servicios/automatizacion-facturas-albaranes/">software de albaranes con IA</a> que montamos nosotros. Encaja cuando hay muchos proveedores, formatos variados o fotos desde la obra, y cuando se quiere el cruce con facturas y la imputación a obra. Requiere un proyecto, pero se adapta a vuestro caso.</li>
 </ul>
 <p>No siempre hace falta IA. Si recibís veinte albaranes al mes de tres proveedores, una buena hoja de cálculo os puede bastar.</p>
 <h2>Preguntas para hacer antes de contratar</h2>
