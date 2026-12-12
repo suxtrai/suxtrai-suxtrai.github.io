@@ -12,11 +12,6 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest">
-<style>
-#suxtr-splash{position:fixed;inset:0;z-index:9999;background:#06080b;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease,visibility .5s}
-#suxtr-splash.off{opacity:0;visibility:hidden;pointer-events:none}
-#suxtr-splash svg{width:clamp(72px,11vw,120px);height:auto;overflow:visible}
-</style>
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
 
 <meta property="og:type" content="website">
@@ -228,39 +223,6 @@ document.addEventListener('click', function (e) {
 </script>
 </head>
 <body>
-<div id="suxtr-splash" aria-hidden="true">
-  <svg viewBox="278 266 699 748"><g fill="none" stroke="#1d99df" stroke-width="19" stroke-linejoin="round" stroke-linecap="butt">
-<path d="M629 330 L629 600" class="suxtr-edge2" pathLength="1" style="animation-delay:0.00s"/>
-<path d="M441 413 L600 596" class="suxtr-edge2" pathLength="1" style="animation-delay:0.05s"/>
-<path d="M337 573 L580 630" class="suxtr-edge2" pathLength="1" style="animation-delay:0.10s"/>
-<path d="M776 411 L695 600" class="suxtr-edge2" pathLength="1" style="animation-delay:0.15s"/>
-<path d="M901 461 L700 596" class="suxtr-edge2" pathLength="1" style="animation-delay:0.20s"/>
-<path d="M633 634 L746 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.25s"/>
-<path d="M927 643 L746 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.30s"/>
-<path d="M895 852 L746 741" class="suxtr-edge2" pathLength="1" style="animation-delay:0.35s"/>
-<path d="M752 923 L738 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.40s"/>
-<path d="M593 953 L638 781 L746 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.45s"/>
-</g>
-<circle cx="629" cy="328" r="50" fill="#1d99df" class="suxtr-node" style="animation-delay:0.00s"/>
-<circle cx="441" cy="413" r="36" fill="#1d99df" class="suxtr-node" style="animation-delay:0.04s"/>
-<circle cx="773" cy="411" r="39" fill="#ffffff" class="suxtr-node" style="animation-delay:0.08s"/>
-<circle cx="901" cy="461" r="41" fill="#1d99df" class="suxtr-node" style="animation-delay:0.12s"/>
-<circle cx="337" cy="575" r="47" fill="#ffffff" class="suxtr-node" style="animation-delay:0.16s"/>
-<circle cx="633" cy="634" r="83" fill="#1d99df" class="suxtr-node" style="animation-delay:0.20s"/>
-<circle cx="746" cy="742" r="58" fill="#1d99df" class="suxtr-node" style="animation-delay:0.24s"/>
-<circle cx="927" cy="643" r="38" fill="#1d99df" class="suxtr-node" style="animation-delay:0.28s"/>
-<circle cx="895" cy="845" r="48" fill="#1d99df" class="suxtr-node" style="animation-delay:0.32s"/>
-<circle cx="760" cy="923" r="38" fill="#ffffff" class="suxtr-node" style="animation-delay:0.36s"/>
-<circle cx="590" cy="953" r="49" fill="#1d99df" class="suxtr-node" style="animation-delay:0.40s"/></svg>
-</div>
-<noscript><style>#suxtr-splash{display:none}</style></noscript>
-<script>
-(function(){var t0=Date.now(),el=document.getElementById('suxtr-splash');if(!el)return;
-function off(){el.classList.add('off');setTimeout(function(){el.remove()},600)}
-function chk(){var ready=document.getElementById('suxtr-hero-type');
- if((ready&&Date.now()-t0>1000)||Date.now()-t0>7000)off();else setTimeout(chk,80)}
-chk()})();
-</script>
 <!-- PRERENDER:INICIO (generado por scripts/build.py, no editar a mano) -->
 <style>x-dc{display:none!important}</style>
 <div id="suxtr-prerender">
