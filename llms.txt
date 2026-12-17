@@ -27,6 +27,7 @@
 - [Software para gestionar albaranes en una constructora: qué mirar antes de elegir](https://suxtrai.es/blog/software-albaranes-constructoras/): Hay muchas herramientas y no todas resuelven el mismo problema. Los criterios para comparar y las preguntas que conviene hacer antes de contratar.
 - [Plantilla de Excel para cruzar albaranes con facturas de proveedor](https://suxtrai.es/blog/plantilla-excel-cruce-albaranes-facturas/): Una hoja de cálculo lista para registrar albaranes, compararlos con las facturas y ver qué no cuadra. Cómo usarla y cuándo se queda corta.
 - [Qué comprobar en una factura de proveedor antes de pagarla: lista de verificación](https://suxtrai.es/blog/comprobar-factura-proveedor-antes-de-pagar/): Diez comprobaciones, de los datos formales al cruce con el albarán, para no pagar de más. Y cuáles se pueden automatizar.
+- [Factura electrónica obligatoria entre empresas: qué cambia para una pyme de Bizkaia y cómo prepararse](https://suxtrai.es/blog/factura-electronica-obligatoria-pymes-bizkaia/): Las fechas de la factura electrónica entre empresas, qué cambia al recibir facturas de proveedor y cinco pasos para prepararse, con lo que se sabe del encaje con TicketBAI.
 
 ## Opcional
 - [Aviso legal](https://suxtrai.es/aviso-legal/)

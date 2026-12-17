@@ -643,4 +643,56 @@ ARTICULOS = [
 <p>Si queréis empezar con una hoja de cálculo, tenéis la <a href="/blog/plantilla-excel-cruce-albaranes-facturas/">plantilla de Excel para cruzar albaranes con facturas</a>. Y para ver el método completo, <a href="/blog/cruzar-albaranes-con-facturas/">cómo cruzar albaranes con facturas sin hacerlo a mano</a>. Si lo queréis automatizado, está en <a href="/servicios/automatizacion-facturas-albaranes/">automatización de facturas y albaranes</a>.</p>
 """,
     },
+    {
+        "slug": "factura-electronica-obligatoria-pymes-bizkaia",
+        "fecha": "2026-12-17",
+        "title": "Factura electrónica obligatoria 2027-2028: guía para pymes de Bizkaia",
+        "meta": "Fechas de la factura electrónica entre empresas, qué tendréis que hacer al recibirlas y cómo prepararos si trabajáis en obra, mantenimiento o logística.",
+        "h1": "Factura electrónica obligatoria entre empresas: qué cambia para una pyme de Bizkaia y cómo prepararse",
+        "resumen": "Las fechas de la factura electrónica entre empresas, qué cambia al recibir facturas de proveedor y cinco pasos para prepararse, con lo que se sabe del encaje con TicketBAI.",
+        "relacion": {"servicios": ["automatizacion-facturas-albaranes", "correos-y-documentos"], "sectores": ["construccion-reformas", "talleres-mantenimiento", "distribucion-mayoristas"]},
+        "cuerpo": """
+<p>Hasta ahora, en la mayoría de pymes la factura de un proveedor llega como un PDF adjunto en un correo, o en papel junto a la mercancía. Alguien la abre, la revisa por encima, la pasa a la gestoría y se paga. Eso va a cambiar. La Ley Crea y Crece (Ley 18/2022) obliga a que las facturas entre empresas y profesionales sean electrónicas, y en 2026 el Gobierno aprobó el reglamento y la orden que ponen las fechas.</p>
+<h2>Las fechas</h2>
+<p>Según la Orden HAC/1028/2026, en vigor desde el 6 de octubre de 2026:</p>
+<ul>
+<li><strong>6 de octubre de 2027:</strong> empresas y profesionales con más de 8 millones de euros de volumen de operaciones. Tendrán que emitir, enviar y recibir facturas electrónicas, e informar de su estado y de los pagos.</li>
+<li><strong>6 de octubre de 2028:</strong> el resto de empresas y profesionales. Las sociedades de hasta 8 millones también tendrán que informar del estado y de los pagos.</li>
+<li><strong>6 de octubre de 2029:</strong> los autónomos (personas físicas) empiezan a informar del estado y de los pagos.</li>
+</ul>
+<p>Para una pyme de obra, grúas o mantenimiento, la fecha que cuenta para emitir es octubre de 2028. Pero a la hora de recibir, los proveedores grandes empezarán a mandar facturas electrónicas desde octubre de 2027.</p>
+<h2>Qué es exactamente una factura electrónica</h2>
+<p>Un PDF no es una factura electrónica a estos efectos. La factura tiene que ir en un formato estructurado que un programa pueda leer sin interpretar nada: UBL, CII, EDIFACT o Facturae. Se envía a través de una plataforma privada de facturación o de la solución pública y gratuita de la Agencia Tributaria.</p>
+<p>La novedad que más trabajo va a dar no es el formato, sino lo que pasa después de recibirla:</p>
+<ul>
+<li><strong>Aceptar o rechazar la factura</strong>, con fecha. Si no la rechazáis, se da por aceptada.</li>
+<li><strong>Comunicar cuándo la pagáis</strong>, también con fecha.</li>
+<li><strong>Hacerlo en un plazo corto:</strong> las guías publicadas hablan de cuatro días, sin contar fines de semana ni festivos nacionales.</li>
+</ul>
+<p>Dicho de otro modo: si una factura viene con un precio que no es el pactado o con material que no llegó, habrá que darse cuenta en días, no cuando alguien la revise a final de mes.</p>
+<h2>¿Y en Bizkaia, con TicketBAI?</h2>
+<p>Si vuestra empresa tiene el domicilio fiscal en Bizkaia, ya trabajáis con TicketBAI y Batuz, que sirven para que la Hacienda Foral reciba la información de cada factura que emitís. Verifactu, el sistema equivalente del Estado, no os afecta.</p>
+<p>La factura electrónica entre empresas es otra cosa: regula cómo se envía la factura de una empresa a otra, no cómo se informa a Hacienda. Las guías especializadas indican que en el País Vasco se aplicará adaptada mediante acuerdos con las Haciendas Forales, y el reglamento prevé que los sistemas sean compatibles. Todavía no hay mucho detalle publicado, así que lo sensato es preguntar a vuestra gestoría y a quien os da el programa de facturación cómo lo van a resolver.</p>
+<h2>Qué cambia en el día a día</h2>
+<p>Pensad en una empresa de rehabilitación con veinte obras abiertas. Cada semana llegan albaranes de varios proveedores, muchos en papel o en foto desde la obra, y a final de mes llegan las facturas. Alguien tiene que comprobar que lo facturado coincide con lo entregado y con el precio pactado, y apuntar cada gasto a su obra.</p>
+<p>Con la factura electrónica:</p>
+<ul>
+<li><strong>Lo bueno:</strong> las facturas llegarán con los datos ya ordenados (cantidades, precios, referencias de albarán), así que leerlas deja de ser un problema.</li>
+<li><strong>Lo que no cambia:</strong> los albaranes seguirán llegando en papel o por foto, y el <a href="/blog/cruzar-albaranes-con-facturas/">cruce entre albarán y factura</a> habrá que seguir haciéndolo.</li>
+<li><strong>Lo que se complica:</strong> con un plazo de días para aceptar o rechazar, revisar las facturas «cuando haya tiempo» deja de funcionar.</li>
+</ul>
+<h2>Cómo prepararse en cinco pasos</h2>
+<ol>
+<li><strong>Haced una lista de vuestros proveedores grandes.</strong> Los que facturan más de 8 millones al año serán los primeros en mandaros facturas electrónicas, desde octubre de 2027.</li>
+<li><strong>Preguntad a vuestro programa de facturación y a la gestoría</strong> cómo vais a emitir y recibir, si a través de su plataforma o de la solución de la Agencia Tributaria, y cómo encaja con TicketBAI.</li>
+<li><strong>Centralizad la recepción.</strong> Un único buzón o una única carpeta para todas las facturas de proveedor, en lugar de correos repartidos entre varias personas.</li>
+<li><strong>Digitalizad los albaranes al recibirlos</strong> y <a href="/blog/imputar-albaranes-a-obra/">apuntadlos a su obra</a> o servicio desde el primer día. Sin albaranes ordenados no hay forma de revisar una factura en cuatro días.</li>
+<li><strong>Decidid quién acepta y quién rechaza.</strong> Una persona responsable y una regla clara: qué diferencias se aceptan y cuáles obligan a hablar con el proveedor. La <a href="/blog/comprobar-factura-proveedor-antes-de-pagar/">lista de comprobaciones de una factura de proveedor</a> os sirve de punto de partida.</li>
+</ol>
+<h2>Dónde puede ayudar la automatización</h2>
+<p>La parte mecánica de este proceso (leer albaranes y facturas, cruzarlos, detectar diferencias de cantidades o precios y avisar de duplicados) se puede automatizar con IA. Así la persona que revisa solo mira las facturas que no cuadran, con el albarán al lado, y puede aceptar o rechazar a tiempo. En SuxtrAI montamos este tipo de sistemas para pymes de obra, mantenimiento, grúas o logística, sobre los documentos y programas que ya usáis: lo tenéis en <a href="/servicios/automatizacion-facturas-albaranes/">facturas y albaranes de proveedor</a> y en <a href="/servicios/correos-y-documentos/">correos y documentos</a>.</p>
+<p>Si queréis ver cómo quedaría con vuestras facturas y albaranes, <a href="/#contacto">hablamos</a>.</p>
+<p><em>Este artículo es informativo. Para cualquier duda sobre vuestras obligaciones fiscales, consultad con vuestra gestoría.</em></p>
+""",
+    },
 ]
