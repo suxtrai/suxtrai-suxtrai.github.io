@@ -1,6 +1,6 @@
 # suxtrai.es
 
-Landing page oficial de **SuxtrAI** — soluciones de IA a medida (RAG, automatización, formación). Bilbao.
+Web oficial de **SuxtrAI**: automatización del back office de pymes con IA (facturas, albaranes, presupuestos, correos y documentos). Bizkaia.
 
 Publicada con GitHub Pages en https://suxtrai.es
 

@@ -208,3 +208,6 @@ a.card .thumb { display: block; width: calc(100% + 52px); max-width: none; margi
 .article .cmp tfoot td { font-size: 14px; color: var(--ink-2); }
 .article .cmp td span.si, .article .cmp td span.med, .article .cmp td span.no { display: inline-block; }
 .article .tiles, .article .sino, .article .flow, .article .kpis { max-width: none; }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 14px 0 0; }
+.tags li { color: var(--ink-2); font-size: 13px; line-height: 1.3; padding: 5px 10px; border: 1px solid var(--line); background: rgba(47,155,224,.06); }
+.card .tags { margin-bottom: 14px; }

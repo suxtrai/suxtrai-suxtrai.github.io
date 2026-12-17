@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clasificar correos y documentos con IA | SuxtrAI</title>
+<meta name="description" content="El correo de la oficina, ordenado solo: cada mensaje y cada adjunto (facturas, albaranes, pedidos, partes) se lee, se clasifica y se archiva donde toca.">
+<link rel="canonical" href="https://suxtrai.es/servicios/correos-y-documentos/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#14171a">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SuxtrAI">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://suxtrai.es/servicios/correos-y-documentos/">
+<meta property="og:title" content="Clasificar correos y documentos con IA | SuxtrAI">
+<meta property="og:description" content="El correo de la oficina, ordenado solo: cada mensaje y cada adjunto (facturas, albaranes, pedidos, partes) se lee, se clasifica y se archiva donde toca.">
+<meta property="og:image" content="https://suxtrai.es/assets/og-suxtrai.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=4">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Clasificar correos y documentos con IA", "description": "El correo de la oficina, ordenado solo: cada mensaje y cada adjunto (facturas, albaranes, pedidos, partes) se lee, se clasifica y se archiva donde toca.", "url": "https://suxtrai.es/servicios/correos-y-documentos/", "serviceType": "Correos y documentos que se clasifican solos", "provider": {"@type": "Organization", "name": "SuxtrAI", "url": "https://suxtrai.es/"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Bizkaia"}, {"@type": "Country", "name": "España"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://suxtrai.es/"}, {"@type": "ListItem", "position": 2, "name": "Servicios", "item": "https://suxtrai.es/servicios/"}, {"@type": "ListItem", "position": 3, "name": "Correos y documentos", "item": "https://suxtrai.es/servicios/correos-y-documentos/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Tenemos que cambiar de correo o de dirección?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nos conectamos al buzón que ya usáis (Outlook, Gmail u otro) y los proveedores y clientes siguen escribiendo donde siempre."}}, {"@type": "Question", "name": "¿Qué pasa con los correos personales o que no son documentos?", "acceptedAnswer": {"@type": "Answer", "text": "Se quedan como están. Solo se procesan los correos que encajan con los tipos que definamos con vosotros; el resto no se toca."}}, {"@type": "Question", "name": "¿Dónde se guardan los documentos?", "acceptedAnswer": {"@type": "Answer", "text": "Donde los guardáis hoy: servidor de la oficina, Google Drive, SharePoint o vuestro ERP. Nosotros nos adaptamos a vuestra estructura de carpetas."}}, {"@type": "Question", "name": "¿Se puede combinar con el cruce de albaranes y facturas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, y es lo habitual: el correo es la puerta de entrada y, una vez clasificadas, las facturas y los albaranes pasan directamente al cruce."}}]}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="adb6b538-9ae7-48ce-9cd4-6067065a8fb9" data-domains="suxtrai.es,www.suxtrai.es"></script>
+<script>
+/* Eventos de Umami: dónde está el botón (zona) y clics en el correo y las redes. */
+(function () {
+  function zona(el) {
+    if (el.closest('.site-header')) return 'cabecera';
+    if (el.closest('.site-footer')) return 'pie';
+    if (el.closest('.cta-band')) return 'banda-final';
+    if (el.closest('.page-hero')) return 'inicio-pagina';
+    return 'contenido';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-umami-event]').forEach(function (a) {
+      a.setAttribute('data-umami-event-zona', zona(a));
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !window.umami) return;
+    var h = (a.getAttribute('href') || '').toLowerCase(), ev = null;
+    if (h.indexOf('mailto:') === 0) ev = 'clic-correo';
+    else if (h.indexOf('linkedin.com') > -1) ev = 'clic-red-linkedin';
+    else if (h.indexOf('instagram.com') > -1) ev = 'clic-red-instagram';
+    else if (h.indexOf('tiktok.com') > -1) ev = 'clic-red-tiktok';
+    else if (/\/\/(www\.)?(x|twitter)\.com/.test(h)) ev = 'clic-red-x';
+    if (ev) window.umami.track(ev, { zona: zona(a) });
+  }, true);
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header"><div class="bar">
+<a class="logo" href="/" aria-label="SuxtrAI, inicio"><img src="/assets/isotipo.svg" alt="" width="30" height="32"><span>suxtr<span>AI</span></span></a>
+<nav class="site-nav" aria-label="Principal">
+<a href="/automatizacion-back-office/" class="hide-sm">Back office con IA</a>
+<a href="/servicios/" class="hide-sm">Servicios</a>
+<a href="/sectores/" class="hide-sm">Sectores</a>
+<a href="/blog/" class="hide-sm">Blog</a>
+<a href="/#contacto" class="cta" data-umami-event="cta-hablemos">Hablemos</a>
+</nav>
+</div></header>
+<main id="contenido">
+<div class="page-hero"><div class="inner">
+<div class="crumbs"><a href="/">Inicio</a> / <a href="/servicios/">Servicios</a> / Correos y documentos</div>
+<h1>Correos y documentos que se clasifican solos</h1>
+<p class="lead">Facturas, albaranes, pedidos, partes de trabajo, certificados y avisos llegan mezclados en el mismo buzón. Los leemos al llegar, sacamos los datos, archivamos cada documento donde toca y avisamos a quien tiene que actuar. La oficina deja de hacer de cartero.</p>
+<div class="actions"><a class="btn btn-light" href="/#contacto" data-umami-event="cta-servicio">Hablemos de vuestro caso</a><a class="btn btn-ghost" href="#como">Cómo funciona</a></div>
+</div></div>
+<section><div class="inner">
+<p class="eyebrow">El problema</p>
+<h2>Lo que pasa hoy</h2>
+<p>En la mayoría de pymes hay un buzón (administración@, info@, facturas@) por el que entra casi todo: facturas de proveedor, albaranes, pedidos de clientes, partes firmados, certificados, reclamaciones. Alguien tiene que abrir cada correo, descargar el adjunto, renombrarlo, guardarlo en su carpeta y reenviarlo a quien corresponda.</p><p>Es un trabajo que no se ve, pero se come horas cada día. Y cuando hay prisa, un correo se queda sin leer, una factura vence sin que nadie la haya visto o un pedido se sirve tarde.</p>
+</div></section>
+<section><div class="inner">
+<p class="eyebrow">Qué hacemos</p>
+<h2>Qué incluye</h2>
+<ul class="checks"><li>Lectura de cada correo entrante y de sus adjuntos: PDF, fotos, escaneos, Excel o el texto del propio correo.</li><li>Clasificación por tipo: factura, albarán, pedido, presupuesto, parte de trabajo, certificado, reclamación u otro.</li><li>Extracción de los datos clave: proveedor o cliente, obra o expediente, número, fecha, importe y vencimiento.</li><li>Archivo automático con un nombre claro en la carpeta que toca (por proveedor, por obra, por mes), en vuestro servidor, Drive o SharePoint.</li><li>Aviso o reenvío a la persona responsable, y alta directa en vuestro ERP o contabilidad cuando aplica.</li><li>Bandeja de dudosos: lo que no se puede clasificar con seguridad lo revisa una persona.</li></ul>
+</div></section>
+<section id="como"><div class="inner">
+<p class="eyebrow">Cómo funciona</p>
+<h2>En cuatro pasos</h2>
+<div class="grid"><div class="card"><span class="num">01</span><h3>Conexión</h3><p>Conectamos el buzón o buzones que usáis hoy. No cambia la dirección a la que os escriben.</p></div><div class="card"><span class="num">02</span><h3>Lectura</h3><p>Cada correo y cada adjunto se lee al llegar y se identifica qué es y de quién.</p></div><div class="card"><span class="num">03</span><h3>Archivo y aviso</h3><p>El documento se guarda con su nombre y en su carpeta, y se avisa a quien tiene que actuar.</p></div><div class="card"><span class="num">04</span><h3>Revisión</h3><p>Solo veis lo dudoso. Lo demás ya está donde tiene que estar, y se puede buscar en segundos.</p></div></div>
+</div></section>
+<section><div class="inner">
+<p class="eyebrow">Para quién</p>
+<h2>Para qué empresas es</h2>
+<p>Empresas con un buzón de administración que recibe muchos documentos al día: obra y rehabilitación, mantenimiento, grúas y transporte, logística, estudios de arquitectura e ingeniería, limpieza y servicios.</p>
+<p>Trabajamos desde Bizkaia con empresas de toda España, en remoto y presencial cuando el proyecto lo pide.</p>
+</div></section>
+<section><div class="inner">
+<p class="eyebrow">Preguntas frecuentes</p>
+<h2>Dudas habituales</h2>
+<details><summary>¿Tenemos que cambiar de correo o de dirección?</summary><p>No. Nos conectamos al buzón que ya usáis (Outlook, Gmail u otro) y los proveedores y clientes siguen escribiendo donde siempre.</p></details><details><summary>¿Qué pasa con los correos personales o que no son documentos?</summary><p>Se quedan como están. Solo se procesan los correos que encajan con los tipos que definamos con vosotros; el resto no se toca.</p></details><details><summary>¿Dónde se guardan los documentos?</summary><p>Donde los guardáis hoy: servidor de la oficina, Google Drive, SharePoint o vuestro ERP. Nosotros nos adaptamos a vuestra estructura de carpetas.</p></details><details><summary>¿Se puede combinar con el cruce de albaranes y facturas?</summary><p>Sí, y es lo habitual: el correo es la puerta de entrada y, una vez clasificadas, las facturas y los albaranes pasan directamente al cruce.</p></details>
+</div></section>
+<section class="cta-band"><div class="inner">
+<h2>¿Lo vemos con vuestro caso?</h2>
+<p>Una conversación basta para saber si hay algo que merezca la pena automatizar. Si no lo hay, os lo diremos.</p>
+<p><a class="btn btn-light" href="/#contacto" data-umami-event="cta-servicio">Contadnos vuestro caso</a></p>
+</div></section>
+
+<section><div class="inner">
+<p class="eyebrow">También os puede interesar</p>
+<div class="grid"><a class="card" href="/servicios/automatizacion-facturas-albaranes/"><h3>Programa para cruzar albaranes y facturas con IA</h3><p>Lectura automática de facturas y albaranes de proveedor y cruce entre ambos para detectar diferencias.</p><span class="more">Ver servicio →</span></a><a class="card" href="/servicios/presupuestos-facturas-automaticos/"><h3>Presupuestos y facturas automáticos</h3><p>Presupuestos y facturas creados a partir de los datos de vuestro trabajo, sin pasarlos a mano.</p><span class="more">Ver servicio →</span></a></div>
+</div></section>
+</main>
+<footer class="site-footer">
+<div class="cols">
+<div><a class="logo" href="/" aria-label="SuxtrAI, inicio"><img src="/assets/isotipo.svg" alt="" width="30" height="32"><span>suxtr<span>AI</span></span></a><p style="margin:14px 0 0;max-width:34ch">Automatización del back office con IA: facturas, albaranes y presupuestos sin teclear. Desde Bizkaia para toda España.</p></div>
+<div><p class="fh">Servicios</p><a href="/servicios/automatizacion-facturas-albaranes/">Facturas y albaranes</a><a href="/servicios/presupuestos-facturas-automaticos/">Presupuestos y facturación</a><a href="/servicios/correos-y-documentos/">Correos y documentos</a></div>
+<div><p class="fh">Back office</p><a href="/automatizacion-back-office/">Back office con IA</a><a href="/sectores/construccion-reformas/">Obra y construcción</a><a href="/sectores/talleres-mantenimiento/">Mantenimiento</a><a href="/sectores/transporte-gruas/">Grúas y transporte</a><a href="/sectores/distribucion-mayoristas/">Logística y distribución</a><a href="/sectores/arquitectura-ingenieria/">Arquitectura e ingeniería</a><a href="/sectores/limpieza-servicios/">Limpieza y servicios</a><a href="/blog/">Blog</a></div>
+<div><p class="fh">Empresa</p><a href="/#metodo">Cómo trabajamos</a><a href="/#equipo">Equipo</a><a href="/#faq">Preguntas frecuentes</a></div>
+<div><p class="fh">Contacto</p><a href="mailto:contact@suxtrai.es">contact@suxtrai.es</a><a href="/#contacto">Formulario</a><a href="https://www.linkedin.com/company/suxtrai/" rel="noopener" target="_blank">LinkedIn</a><span>Bizkaia · España</span></div>
+</div>
+<div class="legal-bar"><span>© 2026 SuxtrAI</span><span><a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a></span></div>
+</footer>
+</body>
+</html>

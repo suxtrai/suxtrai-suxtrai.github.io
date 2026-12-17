@@ -10,9 +10,9 @@ strong y enlaces internos. build.py se encarga de la cabecera, el pie y los dato
 BACKOFFICE = {
     "path": "/automatizacion-back-office/",
     "title": "Automatización del back office con IA para pymes",
-    "meta": "Facturas, albaranes, presupuestos, pedidos y documentación: automatizamos el trabajo administrativo de las pymes con IA, conectada a vuestras herramientas.",
+    "meta": "Facturas, albaranes, presupuestos, correos y documentos: automatizamos el trabajo administrativo de las pymes con IA, conectada a vuestras herramientas.",
     "h1": "Automatización del back office con IA para pymes",
-    "lead": "Facturas de proveedor, albaranes, presupuestos, pedidos que llegan por correo, documentación que nadie encuentra. El trabajo administrativo que no se ve pero se come horas cada semana. Lo automatizamos con IA y lo conectamos con las herramientas que ya usáis.",
+    "lead": "Facturas de proveedor, albaranes, presupuestos, partes de trabajo, correos y documentos que nadie encuentra. El trabajo administrativo que no se ve pero se come horas cada semana. Lo automatizamos con IA y lo conectamos con las herramientas que ya usáis.",
     "faq": [
         ("¿Qué es exactamente el back office?", "Es todo el trabajo administrativo que sostiene la empresa sin estar de cara al cliente: compras, facturación, revisión de albaranes, presupuestos, archivo de documentos, conciliaciones e informes."),
         ("¿Hace falta cambiar de ERP o de programa de contabilidad?", "No. La IA se coloca delante de vuestras herramientas: lee, ordena y prepara los datos, y se los pasa a vuestro ERP, a contabilidad o a una hoja de cálculo."),
@@ -33,9 +33,9 @@ BACKOFFICE = {
 <a class="card" href="/servicios/automatizacion-facturas-albaranes/"><h3>Facturas y albaranes de proveedor</h3><p>Lectura automática y cruce entre albarán, factura y pedido. Solo revisáis lo que no cuadra.</p><span class="more">Ver servicio →</span></a>
 <a class="card" href="/servicios/presupuestos-facturas-automaticos/"><h3>Presupuestos y facturación</h3><p>Presupuestos y facturas a partir de partes, mediciones y servicios realizados, con vuestras tarifas.</p><span class="more">Ver servicio →</span></a>
 <div class="card"><h3>Pedidos que llegan por correo</h3><p>Pedidos de clientes en PDF, Excel o texto del correo que pasan solos a vuestro ERP, listos para servir.</p></div>
-<div class="card"><h3>Clasificación de correos y documentos</h3><p>Cada documento a su carpeta, a su responsable o a su flujo, sin que nadie lo tenga que leer primero.</p></div>
+<a class="card" href="/servicios/correos-y-documentos/"><h3>Correos y documentos</h3><p>Cada correo y cada adjunto a su carpeta, a su responsable o a su flujo, sin que nadie lo tenga que leer primero.</p><span class="more">Ver servicio →</span></a>
 <div class="card"><h3>Informes que se hacen solos</h3><p>Resúmenes de compras, márgenes por obra o trabajos pendientes de facturar, generados cada semana.</p></div>
-<a class="card" href="/servicios/asistente-ia-documentacion/"><h3>Documentación interna</h3><p>Un asistente que responde con vuestros procedimientos, contratos y manuales, citando la fuente.</p><span class="more">Ver servicio →</span></a>
+<div class="card"><h3>Partes y certificaciones</h3><p>Partes de trabajo, de máquina o de servicio convertidos en certificaciones y facturas, sin que se quede nada sin cobrar.</p></div>
 </div>
 </div></section>
 <section><div class="inner">
@@ -52,12 +52,7 @@ BACKOFFICE = {
 <section><div class="inner">
 <p class="eyebrow">Por sectores</p>
 <h2>Cómo se aplica en vuestro sector</h2>
-<div class="grid">
-<a class="card" href="/sectores/construccion-reformas/"><h3>Construcción y reformas</h3><p>Albaranes de materiales por obra, costes imputados y presupuestos desde mediciones.</p><span class="more">Ver sector →</span></a>
-<a class="card" href="/sectores/transporte-gruas/"><h3>Transporte y grúas</h3><p>Partes de servicio, kilómetros y esperas convertidos en facturas sin teclear.</p><span class="more">Ver sector →</span></a>
-<a class="card" href="/sectores/talleres-mantenimiento/"><h3>Talleres y mantenimiento</h3><p>Órdenes de trabajo, recambios y presupuestos de reparación al día.</p><span class="more">Ver sector →</span></a>
-<a class="card" href="/sectores/distribucion-mayoristas/"><h3>Distribución y mayoristas</h3><p>Pedidos por correo al ERP y facturas de proveedor cruzadas con lo recibido.</p><span class="more">Ver sector →</span></a>
-</div>
+{{SECTORES}}
 </div></section>
 """,
 }
@@ -68,12 +63,13 @@ BACKOFFICE = {
 SECTORES = [
     {
         "slug": "construccion-reformas",
-        "nav": "Construcción y reformas",
-        "title": "Albaranes y facturas con IA para constructoras y reformas",
+        "nav": "Obra y construcción",
+        "tipos": ["Rehabilitación de edificios", "Fachadas y cubiertas", "Excavaciones y movimiento de tierras", "Reformas", "Obra civil", "Demoliciones", "Instalaciones (electricidad, fontanería, climatización)", "Pintura e impermeabilización"],
+        "title": "Albaranes y facturas con IA para obra, reformas y rehabilitación",
         "meta": "Automatizamos albaranes y facturas de proveedor en constructoras y reformas: coste real por obra, cruce con lo pactado y presupuestos desde la visita.",
         "h1": "Automatización de albaranes y facturas para constructoras y reformas",
         "lead": "Albaranes que se pierden entre obras, facturas de proveedor que nadie cruza y presupuestos que salen tarde. Automatizamos esa parte para que la oficina vaya al ritmo de las obras y sepáis cuánto cuesta cada una mientras se hace.",
-        "card": "Albaranes por obra, cruce con facturas y presupuestos desde mediciones.",
+        "card": "Albaranes por obra, cruce con facturas, certificaciones y presupuestos desde mediciones.",
         "faq": [
             ("¿Se pueden imputar los albaranes a cada obra?", "Sí. Al leer el albarán se identifica la obra (por referencia, dirección de entrega o pedido) y el coste queda asignado. Si el albarán no trae datos suficientes, el sistema no adivina: lo deja en una bandeja para que alguien lo asigne."),
             ("¿Sirve para presupuestos de reforma muy distintos entre sí?", "Sí. Se parte de las notas de la visita o de una medición y se generan las partidas con vuestras tarifas. Siempre lo revisa alguien antes de enviarlo."),
@@ -113,6 +109,8 @@ SECTORES = [
 <li>Avisos de diferencias: cantidades, precios, portes, albaranes sin facturar o facturas duplicadas.</li>
 <li>Coste acumulado por obra actualizado cada día, no a fin de mes.</li>
 <li>Presupuestos de reforma a partir de las notas de la visita o de una medición, con vuestras partidas y tarifas.</li>
+<li>Partes de máquina y de cuadrilla (horas, viajes, toneladas) convertidos en certificaciones y facturas, útil en excavaciones y movimiento de tierras.</li>
+<li>Certificaciones de subcontratas comprobadas contra lo contratado y contra la certificación anterior.</li>
 </ul>
 <p>Más detalle en el <a href="/servicios/automatizacion-facturas-albaranes/">programa de albaranes y facturas con IA</a> y en <a href="/servicios/presupuestos-facturas-automaticos/">presupuestos y facturas automáticos</a>.</p>
 </div></section>
@@ -145,8 +143,43 @@ SECTORES = [
 """,
     },
     {
+        "slug": "talleres-mantenimiento",
+        "nav": "Mantenimiento",
+        "tipos": ["Mantenimiento de edificios y comunidades", "Climatización y calefacción", "Ascensores", "Protección contra incendios", "Mantenimiento industrial", "Talleres de vehículos y maquinaria"],
+        "title": "IA para empresas de mantenimiento: partes, órdenes y facturas",
+        "meta": "Automatizamos el back office de empresas de mantenimiento y talleres: partes y órdenes de trabajo, contratos, recambios y presupuestos sin teclear.",
+        "h1": "IA para empresas de mantenimiento y talleres",
+        "lead": "Partes de trabajo, órdenes de reparación, contratos de mantenimiento, recambios que llegan con su albarán y facturas al cliente. Automatizamos la parte administrativa para que los técnicos no dependan de la oficina ni la oficina de los técnicos.",
+        "card": "Partes, órdenes de trabajo, contratos y recambios al día.",
+        "faq": [
+            ("¿Se integra con nuestro programa de gestión del taller?", "En la mayoría de casos sí, por integración directa o por importación. Lo vemos en el diagnóstico con vuestro programa concreto."),
+            ("¿Y si un recambio llega sin pedido?", "Se marca como incidencia para que alguien decida si se acepta, se devuelve o se asigna a una orden de trabajo."),
+        ],
+        "cuerpo": """
+<section><div class="inner">
+<p class="eyebrow">Lo que pasa hoy</p>
+<h2>Los técnicos trabajan, la oficina se atasca</h2>
+<p>En una empresa de mantenimiento o un taller cada intervención mueve papel: el aviso, el parte o la orden de trabajo, los recambios pedidos a varios proveedores con sus albaranes, las horas de cada técnico, el presupuesto que hay que aprobar y la factura final. Y encima, los contratos de mantenimiento con sus revisiones periódicas y su facturación recurrente.</p>
+<p>Cuando todo eso se pasa a mano, las facturas de recambios no se comprueban contra lo pedido, hay horas que no se cargan a la orden y los presupuestos tardan en salir.</p>
+</div></section>
+<section><div class="inner">
+<p class="eyebrow">Qué automatizamos</p>
+<h2>Qué cambia con IA</h2>
+<ul class="checks">
+<li>Lectura de albaranes y facturas de recambios y cruce con los pedidos y las órdenes de trabajo.</li>
+<li>Presupuestos de reparación a partir del diagnóstico del técnico, con vuestros precios de mano de obra y recambios.</li>
+<li>Facturas al cliente preparadas a partir de la orden de trabajo cerrada.</li>
+<li>Avisos de órdenes terminadas pendientes de facturar.</li>
+<li>Facturación periódica de los contratos de mantenimiento, con las intervenciones fuera de contrato añadidas aparte.</li>
+</ul>
+<p>Más detalle en <a href="/servicios/automatizacion-facturas-albaranes/">automatización de facturas y albaranes</a>.</p>
+</div></section>
+""",
+    },
+    {
         "slug": "transporte-gruas",
-        "nav": "Transporte y grúas",
+        "nav": "Grúas y transporte",
+        "tipos": ["Grúas de asistencia en carretera", "Grúas autopropulsadas", "Grúas torre", "Plataformas elevadoras", "Transporte especial", "Alquiler de maquinaria con operador"],
         "title": "IA para transporte y grúas: facturación automática",
         "meta": "Facturación automática para transporte y grúas de asistencia: partes, kilómetros, esperas y peajes convertidos en facturas sin teclear.",
         "h1": "IA para empresas de transporte y grúas",
@@ -178,45 +211,14 @@ SECTORES = [
 """,
     },
     {
-        "slug": "talleres-mantenimiento",
-        "nav": "Talleres y mantenimiento",
-        "title": "IA para talleres: órdenes de trabajo y facturas",
-        "meta": "Automatizamos el back office de talleres y empresas de mantenimiento: órdenes de trabajo, facturas de recambios y presupuestos de reparación sin teclear.",
-        "h1": "IA para talleres y empresas de mantenimiento",
-        "lead": "Órdenes de trabajo, recambios que llegan con su albarán, presupuestos de reparación y facturas al cliente. Automatizamos la parte administrativa para que el taller no dependa de la oficina.",
-        "card": "Órdenes de trabajo, recambios y presupuestos de reparación al día.",
-        "faq": [
-            ("¿Se integra con nuestro programa de gestión del taller?", "En la mayoría de casos sí, por integración directa o por importación. Lo vemos en el diagnóstico con vuestro programa concreto."),
-            ("¿Y si un recambio llega sin pedido?", "Se marca como incidencia para que alguien decida si se acepta, se devuelve o se asigna a una orden de trabajo."),
-        ],
-        "cuerpo": """
-<section><div class="inner">
-<p class="eyebrow">Lo que pasa hoy</p>
-<h2>El taller trabaja, la oficina se atasca</h2>
-<p>En un taller o una empresa de mantenimiento cada reparación mueve papel: la orden de trabajo, los recambios pedidos a varios proveedores con sus albaranes, las horas de cada técnico, el presupuesto que hay que aprobar y la factura final.</p>
-<p>Cuando todo eso se pasa a mano, las facturas de recambios no se comprueban contra lo pedido, hay horas que no se cargan a la orden y los presupuestos tardan en salir.</p>
-</div></section>
-<section><div class="inner">
-<p class="eyebrow">Qué automatizamos</p>
-<h2>Qué cambia con IA</h2>
-<ul class="checks">
-<li>Lectura de albaranes y facturas de recambios y cruce con los pedidos y las órdenes de trabajo.</li>
-<li>Presupuestos de reparación a partir del diagnóstico del técnico, con vuestros precios de mano de obra y recambios.</li>
-<li>Facturas al cliente preparadas a partir de la orden de trabajo cerrada.</li>
-<li>Avisos de órdenes terminadas pendientes de facturar.</li>
-</ul>
-<p>Más detalle en <a href="/servicios/automatizacion-facturas-albaranes/">automatización de facturas y albaranes</a>.</p>
-</div></section>
-""",
-    },
-    {
         "slug": "distribucion-mayoristas",
-        "nav": "Distribución y mayoristas",
-        "title": "IA para distribuidores: pedidos y facturas automáticos",
-        "meta": "Para distribuidores y mayoristas: pedidos que llegan por correo pasan solos al ERP y las facturas de proveedor se cruzan con lo recibido.",
-        "h1": "IA para distribuidores y mayoristas",
-        "lead": "Pedidos de clientes en PDF, Excel o en el cuerpo del correo, y facturas de proveedores que hay que cruzar con lo recibido. Automatizamos las dos puntas para que el almacén no espere a la oficina.",
-        "card": "Pedidos por correo al ERP y facturas de proveedor cruzadas con lo recibido.",
+        "nav": "Logística y distribución",
+        "tipos": ["Transporte de mercancías", "Almacenes y operadores logísticos", "Paquetería y última milla", "Distribuidores y mayoristas", "Almacenes de materiales de construcción"],
+        "title": "IA para logística y distribución: pedidos, albaranes y facturas",
+        "meta": "Para empresas de logística, transporte de mercancías y distribución: pedidos por correo al ERP, albaranes de entrega firmados y facturas cruzadas con lo recibido.",
+        "h1": "IA para logística, transporte de mercancías y distribución",
+        "lead": "Pedidos de clientes en PDF, Excel o en el cuerpo del correo, albaranes de entrega y CMR firmados, y facturas de proveedores y transportistas que hay que cruzar con lo recibido. Automatizamos las puntas del proceso para que el almacén y los camiones no esperen a la oficina.",
+        "card": "Pedidos por correo al ERP, albaranes de entrega y facturas cruzadas con lo recibido.",
         "faq": [
             ("¿Entiende pedidos escritos de forma libre?", "Sí. La IA reconoce los productos aunque el cliente use su propia descripción o su referencia, y pregunta cuando no está segura."),
             ("¿Qué pasa con los precios especiales de cada cliente?", "Se aplican las tarifas que tengáis en el ERP para cada cliente; si un pedido trae un precio distinto, se marca para revisar."),
@@ -236,8 +238,80 @@ SECTORES = [
 <li>Reconocimiento de productos por descripción o referencia del cliente.</li>
 <li>Facturas de proveedor cruzadas con pedidos de compra y entradas de almacén.</li>
 <li>Avisos de precios distintos a la tarifa, faltas y duplicados.</li>
+<li>Albaranes de entrega y CMR firmados leídos y archivados con su pedido, para facturar en cuanto se entrega.</li>
+<li>Facturas de transportistas subcontratados comprobadas contra los portes realizados.</li>
 </ul>
 <p>Más detalle en <a href="/servicios/automatizacion-facturas-albaranes/">automatización de facturas y albaranes</a>.</p>
+</div></section>
+""",
+    },
+    {
+        "slug": "arquitectura-ingenieria",
+        "nav": "Arquitectura e ingeniería",
+        "tipos": ["Estudios de arquitectura", "Ingenierías", "Aparejadores y arquitectos técnicos", "Dirección de obra y project management", "Topografía", "Coordinación de seguridad y salud"],
+        "title": "IA para estudios de arquitectura e ingenierías: facturas y documentos",
+        "meta": "Automatizamos el back office de estudios de arquitectura e ingenierías: honorarios por hitos, certificaciones, facturas de colaboradores y correos de obra.",
+        "h1": "Back office con IA para estudios de arquitectura e ingenierías",
+        "lead": "Honorarios por fases, certificaciones de obra, facturas de colaboradores y cientos de correos con contratistas y clientes. Automatizamos esa parte para que el equipo técnico dedique sus horas a los proyectos y no al papeleo.",
+        "card": "Honorarios por hitos, certificaciones y correos de obra ordenados y facturados a tiempo.",
+        "faq": [
+            ("¿Sirve para facturar honorarios por fases o hitos?", "Sí. Se parte del contrato o de la propuesta de honorarios de cada proyecto y, cuando una fase se marca como terminada, se prepara la factura con su porcentaje. Siempre la revisa alguien antes de emitirla."),
+            ("¿Podéis ayudarnos con las certificaciones de obra?", "Sí. Se leen las mediciones y la certificación del contratista, se comparan con el presupuesto contratado y con la certificación anterior, y se marcan las partidas que no cuadran para que la dirección facultativa las revise."),
+            ("¿Qué hacéis con los correos de cada proyecto?", "Se clasifican por proyecto y por tipo (planos, facturas, actas, requerimientos) y los adjuntos se guardan en la carpeta del proyecto con un nombre claro. Así no depende de que cada uno archive lo suyo."),
+        ],
+        "cuerpo": """
+<section><div class="inner">
+<p class="eyebrow">Lo que pasa hoy</p>
+<h2>Técnicos haciendo de administrativos</h2>
+<p>En un estudio de arquitectura o una ingeniería pequeña, el papeleo lo acaban haciendo las mismas personas que llevan los proyectos: preparar la factura de honorarios cuando se entrega una fase, revisar certificaciones de obra, pagar a colaboradores e ingenierías externas y archivar los correos de cada proyecto.</p>
+<p>Como no es su trabajo principal, se hace tarde: hay fases entregadas que se facturan semanas después, certificaciones que se revisan por encima y documentos que nadie encuentra cuando hacen falta.</p>
+</div></section>
+<section><div class="inner">
+<p class="eyebrow">Qué automatizamos</p>
+<h2>Qué cambia con IA</h2>
+<ul class="checks">
+<li>Facturas de honorarios preparadas por hito o por fase, según el contrato de cada proyecto.</li>
+<li>Comprobación de certificaciones de obra contra el presupuesto contratado y la certificación anterior.</li>
+<li>Facturas de colaboradores y proveedores leídas, imputadas a su proyecto y comprobadas contra lo acordado.</li>
+<li>Correos y adjuntos de cada proyecto clasificados y archivados en su carpeta.</li>
+<li>Presupuestos de honorarios a partir de la descripción del encargo, con vuestras tarifas.</li>
+</ul>
+<p>Más detalle en <a href="/servicios/correos-y-documentos/">correos y documentos que se clasifican solos</a> y en <a href="/servicios/presupuestos-facturas-automaticos/">presupuestos y facturas automáticos</a>.</p>
+</div></section>
+""",
+    },
+    {
+        "slug": "limpieza-servicios",
+        "nav": "Limpieza y servicios",
+        "tipos": ["Limpieza de oficinas y comunidades", "Limpieza industrial", "Jardinería", "Control de plagas", "Facility services", "Conserjería y mantenimiento ligero"],
+        "title": "IA para empresas de limpieza y servicios: partes y facturas",
+        "meta": "Automatizamos la facturación de empresas de limpieza y servicios: partes por centro, servicios extra, facturas recurrentes y albaranes de productos.",
+        "h1": "Back office con IA para empresas de limpieza y servicios",
+        "lead": "Decenas de centros, servicios recurrentes, extras que se piden por teléfono y partes firmados por el cliente. Automatizamos la facturación y el papeleo para que cada servicio hecho se cobre y la oficina no viva a fin de mes.",
+        "card": "Partes por centro, extras y facturación recurrente sin teclear.",
+        "faq": [
+            ("¿Sirve para facturación recurrente con extras?", "Sí. La cuota fija de cada centro se prepara sola cada mes y los servicios extra (limpiezas puntuales, cristales, abrillantados) se añaden a partir de los partes, para que no se quede ninguno sin facturar."),
+            ("¿Qué pasa con los partes en papel firmados por el cliente?", "Se leen a partir de una foto o un escaneo: centro, fecha, horas, servicio y firma. Si falta algo o no se lee bien, se marca para revisarlo."),
+            ("¿Puede controlar el gasto en productos por centro?", "Sí. Los albaranes y facturas de productos y material se leen y se imputan al centro, y se comparan con los precios pactados con el proveedor."),
+        ],
+        "cuerpo": """
+<section><div class="inner">
+<p class="eyebrow">Lo que pasa hoy</p>
+<h2>Muchos centros, muchos partes, muchas facturas pequeñas</h2>
+<p>Una empresa de limpieza, jardinería o servicios trabaja con muchos clientes a la vez, cada uno con su contrato, sus horas y sus extras. Los partes llegan en papel, por WhatsApp o en una hoja de cálculo, y a fin de mes alguien tiene que juntarlo todo para facturar.</p>
+<p>En ese paso se escapan los servicios extra que se pidieron de palabra, las horas de más y los centros con condiciones especiales. Y el gasto en productos y material por centro casi nunca se llega a conocer.</p>
+</div></section>
+<section><div class="inner">
+<p class="eyebrow">Qué automatizamos</p>
+<h2>Qué cambia con IA</h2>
+<ul class="checks">
+<li>Lectura de partes de trabajo, aunque sean una foto del papel firmado.</li>
+<li>Facturas mensuales por centro preparadas solas, con la cuota fija y los extras realizados.</li>
+<li>Avisos de servicios hechos que no se han facturado y de centros por encima de las horas pactadas.</li>
+<li>Albaranes y facturas de productos imputados a cada centro y comprobados contra lo pactado.</li>
+<li>Presupuestos de nuevos servicios a partir de la visita, con vuestras tarifas.</li>
+</ul>
+<p>Más detalle en <a href="/servicios/presupuestos-facturas-automaticos/">presupuestos y facturas automáticos</a> y en <a href="/servicios/automatizacion-facturas-albaranes/">facturas y albaranes de proveedor</a>.</p>
 </div></section>
 """,
     },
