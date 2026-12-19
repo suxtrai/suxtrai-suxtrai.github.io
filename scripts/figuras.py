@@ -287,6 +287,13 @@ def flujo_presupuesto():
     return '<ol class="flow">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in pasos) + "</ol>"
 
 
+def calendario_efactura():
+    pasos = [("Oct. 2027", "Empresas de más de 8 M€: emiten, reciben e informan del estado y del pago"),
+             ("Oct. 2028", "Resto de empresas y profesionales: la fecha de la mayoría de pymes"),
+             ("Oct. 2029", "Autónomos: empiezan a informar del estado y de los pagos")]
+    return '<ol class="flow">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in pasos) + "</ol>"
+
+
 # ───────────────────────── software-albaranes-constructoras ─────────────────────────
 
 def tabla_opciones():
@@ -377,5 +384,5 @@ FIGURAS = {
     "siete_tareas": siete_tareas, "esfuerzo_impacto": esfuerzo_impacto, "presupuesto_vs_real": presupuesto_vs_real,
     "albaran_antes_que_factura": albaran_antes_que_factura, "albaran_anotado": albaran_anotado, "decision_imputacion": decision_imputacion,
     "tabla_presupuesto": tabla_presupuesto, "flujo_presupuesto": flujo_presupuesto, "tabla_opciones": tabla_opciones, "si_entonces": si_entonces,
-    "hoja_albaranes": hoja_albaranes, "kpis_plantilla": kpis_plantilla, "factura_hotspots": factura_hotspots,
+    "hoja_albaranes": hoja_albaranes, "kpis_plantilla": kpis_plantilla, "factura_hotspots": factura_hotspots, "calendario_efactura": calendario_efactura,
 }

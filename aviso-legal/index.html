@@ -22,8 +22,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="adb6b538-9ae7-48ce-9cd4-6067065a8fb9" data-domains="suxtrai.es,www.suxtrai.es"></script>
+<script>
+/* Eventos de Umami: dónde está el botón (zona) y clics en el correo y las redes. */
+(function () {
+  function zona(el) {
+    if (el.closest('.site-header')) return 'cabecera';
+    if (el.closest('.site-footer')) return 'pie';
+    if (el.closest('.cta-band')) return 'banda-final';
+    if (el.closest('.page-hero')) return 'inicio-pagina';
+    return 'contenido';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-umami-event]').forEach(function (a) {
+      a.setAttribute('data-umami-event-zona', zona(a));
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !window.umami) return;
+    var h = (a.getAttribute('href') || '').toLowerCase(), ev = null;
+    if (h.indexOf('mailto:') === 0) ev = 'clic-correo';
+    else if (h.indexOf('linkedin.com') > -1) ev = 'clic-red-linkedin';
+    else if (h.indexOf('instagram.com') > -1) ev = 'clic-red-instagram';
+    else if (h.indexOf('tiktok.com') > -1) ev = 'clic-red-tiktok';
+    else if (/\/\/(www\.)?(x|twitter)\.com/.test(h)) ev = 'clic-red-x';
+    if (ev) window.umami.track(ev, { zona: zona(a) });
+  }, true);
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -40,7 +68,7 @@
 <main id="contenido">
 <div class="page-hero"><div class="inner"><div class="crumbs"><a href="/">Inicio</a> / Aviso legal</div><h1>Aviso legal</h1></div></div>
 <section class="legal"><div class="inner">
-<p class="updated">Última actualización: 2026-11-23</p>
+<p class="updated">Última actualización: 2026-12-17</p>
 <h2>1. Datos identificativos</h2>
 <p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de los datos del titular de este sitio web:</p>
 <table>
@@ -52,7 +80,7 @@
 </table>
 <p>SuxtrAI es el nombre comercial del proyecto. Mientras se completa su constitución como sociedad, el titular del sitio es la persona indicada arriba.</p>
 <h2>2. Objeto</h2>
-<p>Este sitio web informa sobre los servicios de inteligencia artificial que ofrece SuxtrAI y permite contactar con nosotros. Acceder y navegar por él implica aceptar las condiciones de este aviso legal.</p>
+<p>Este sitio web informa sobre los servicios de automatización del back office con inteligencia artificial que ofrece SuxtrAI y permite contactar con nosotros. Acceder y navegar por él implica aceptar las condiciones de este aviso legal.</p>
 <h2>3. Condiciones de uso</h2>
 <p>Quien utiliza el sitio se compromete a hacerlo de forma lícita y a no emplearlo para actividades que dañen los derechos de terceros o el funcionamiento del sitio.</p>
 <h2>4. Propiedad intelectual e industrial</h2>
@@ -70,8 +98,8 @@
 <footer class="site-footer">
 <div class="cols">
 <div><a class="logo" href="/" aria-label="SuxtrAI, inicio"><img src="/assets/isotipo.svg" alt="" width="30" height="32"><span>suxtr<span>AI</span></span></a><p style="margin:14px 0 0;max-width:34ch">Automatización del back office con IA: facturas, albaranes y presupuestos sin teclear. Desde Bizkaia para toda España.</p></div>
-<div><p class="fh">Servicios</p><a href="/servicios/automatizacion-facturas-albaranes/">Facturas y albaranes</a><a href="/servicios/presupuestos-facturas-automaticos/">Presupuestos y facturación</a><a href="/servicios/asistente-ia-documentacion/">Asistente sobre documentación</a><a href="/servicios/formacion-ia-empresas/">Formación en IA</a><a href="/servicios/asesoramiento-ia/">Plan de automatización</a><a href="/servicios/desarrollo-ia-a-medida/">Desarrollo a medida</a></div>
-<div><p class="fh">Back office</p><a href="/automatizacion-back-office/">Back office con IA</a><a href="/sectores/construccion-reformas/">Construcción y reformas</a><a href="/sectores/transporte-gruas/">Transporte y grúas</a><a href="/sectores/talleres-mantenimiento/">Talleres y mantenimiento</a><a href="/sectores/distribucion-mayoristas/">Distribución y mayoristas</a><a href="/blog/">Blog</a></div>
+<div><p class="fh">Servicios</p><a href="/servicios/automatizacion-facturas-albaranes/">Facturas y albaranes</a><a href="/servicios/presupuestos-facturas-automaticos/">Presupuestos y facturación</a><a href="/servicios/correos-y-documentos/">Correos y documentos</a></div>
+<div><p class="fh">Back office</p><a href="/automatizacion-back-office/">Back office con IA</a><a href="/sectores/construccion-reformas/">Obra y construcción</a><a href="/sectores/talleres-mantenimiento/">Mantenimiento</a><a href="/sectores/transporte-gruas/">Grúas y transporte</a><a href="/sectores/distribucion-mayoristas/">Logística y distribución</a><a href="/sectores/arquitectura-ingenieria/">Arquitectura e ingeniería</a><a href="/sectores/limpieza-servicios/">Limpieza y servicios</a><a href="/blog/">Blog</a></div>
 <div><p class="fh">Empresa</p><a href="/#metodo">Cómo trabajamos</a><a href="/#equipo">Equipo</a><a href="/#faq">Preguntas frecuentes</a></div>
 <div><p class="fh">Contacto</p><a href="mailto:contact@suxtrai.es">contact@suxtrai.es</a><a href="/#contacto">Formulario</a><a href="https://www.linkedin.com/company/suxtrai/" rel="noopener" target="_blank">LinkedIn</a><span>Bizkaia · España</span></div>
 </div>

@@ -23,6 +23,7 @@ META = {
     "software-albaranes-constructoras": ("CONSTRUCCIÓN Y REFORMAS", "matriz"),
     "plantilla-excel-cruce-albaranes-facturas": ("PLANTILLA GRATUITA", "hoja"),
     "comprobar-factura-proveedor-antes-de-pagar": ("FACTURAS DE PROVEEDOR", "check"),
+    "factura-electronica-obligatoria-pymes-bizkaia": ("FACTURA ELECTRÓNICA", "calendario"),
 }
 C = "#5fb6ea"
 DOC = f'<rect x="40" y="20" width="200" height="260" rx="6" fill="none" stroke="{C}" stroke-width="5"/>'
@@ -36,6 +37,8 @@ MOTIVOS = {
     "presupuesto": f'<g fill="none" stroke="{C}" stroke-width="5" stroke-linecap="round"><rect x="30" y="20" width="220" height="260" rx="6"/><path d="M60 70h100M60 110h160M60 150h160M60 190h160M180 240h40"/></g>',
     "matriz": f'<g fill="none" stroke="{C}" stroke-width="5" stroke-linecap="round"><rect x="20" y="30" width="250" height="230" rx="6"/><path d="M20 88h250M20 146h250M20 204h250M100 30v230M185 30v230"/><circle cx="60" cy="117" r="8" fill="{C}"/><circle cx="142" cy="175" r="8" fill="{C}"/><circle cx="228" cy="233" r="8" fill="{C}"/></g>',
     "hoja": f'<g fill="none" stroke="{C}" stroke-width="5" stroke-linecap="round"><rect x="20" y="30" width="250" height="230" rx="6"/><path d="M20 80h250M20 130h250M20 180h250M110 30v230"/><rect x="116" y="136" width="148" height="38" fill="{C}" opacity=".35" stroke="none"/></g>',
+    "calendario": f'<g fill="none" stroke="{C}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="50" width="250" height="220" rx="8"/><path d="M20 105h250M80 30v40M210 30v40"/>'
+                  f'<path d="M60 150h30M125 150h30M190 150h30M60 200h30M125 200h30"/><rect x="186" y="186" width="40" height="30" fill="{C}" opacity=".5" stroke="none"/></g>',
     "check": f'<g fill="none" stroke="{C}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="20" width="200" height="260" rx="6"/><path d="M70 90l16 16 30-34M70 160l16 16 30-34M70 230l16 16 30-34M140 92h70M140 162h70M140 232h70"/></g>',
 }
 

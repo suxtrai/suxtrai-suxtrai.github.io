@@ -76,7 +76,7 @@ SERVICIOS = [
             ("Cruce", "Se comparan albaranes, facturas y pedidos, y se marcan las diferencias."),
             ("Revisión", "Veis en un panel solo lo que no cuadra y decidís. Lo correcto pasa directamente a contabilidad."),
         ],
-        "para": "Empresas que reciben muchos albaranes de proveedores: obra y reforma, rehabilitación, instaladores, transporte y logística, talleres, distribución y hostelería.",
+        "para": "Empresas que reciben muchos albaranes de proveedores: obra y rehabilitación (fachadas, excavaciones, reformas, instalaciones), mantenimiento, grúas y transporte, logística y distribución, y limpieza y servicios.",
         "faq": [
             ("¿Tenemos que cambiar de programa de contabilidad?", "No. Nos adaptamos a lo que ya usáis y le pasamos los datos revisados: por integración directa, por importación o en una hoja de cálculo."),
             ("¿Y si un documento está mal escaneado o es una foto torcida?", "Se lee igualmente en la mayoría de casos. Cuando la lectura no es fiable, el documento se marca para que lo revise una persona en lugar de darlo por bueno."),
@@ -92,7 +92,7 @@ SERVICIOS = [
                 'Si estáis comparando opciones antes de decidir, tenéis los <a href="/blog/software-albaranes-constructoras/">criterios para elegir un software de albaranes</a> y la <a href="/blog/plantilla-excel-cruce-albaranes-facturas/">plantilla de Excel</a> para empezar sin programa.',
             ]),
         ],
-        "relacionado": "presupuestos-facturas-automaticos",
+        "relacionado": "correos-y-documentos",
     },
     {
         "slug": "presupuestos-facturas-automaticos",
@@ -120,7 +120,7 @@ SERVICIOS = [
             ("Revisión", "Alguien de la oficina lo revisa y lo ajusta si hace falta. Un minuto en lugar de media hora."),
             ("Envío y seguimiento", "Se emite desde vuestro programa y queda registrado para el seguimiento."),
         ],
-        "para": "Empresas que facturan muchos trabajos o servicios distintos: reformas, instaladores, servicios técnicos, grúas y transporte, talleres y mantenimiento.",
+        "para": "Empresas que facturan muchos trabajos o servicios distintos: obra y reformas, mantenimiento y servicios técnicos, grúas y transporte, estudios de arquitectura e ingeniería, y limpieza y servicios.",
         "faq": [
             ("¿Sustituye a nuestro programa de facturación?", "No. Lo alimenta. Las facturas se siguen emitiendo desde vuestro programa, que es el que debe cumplir los requisitos legales; nosotros preparamos los datos para que no tengáis que teclearlos."),
             ("¿Podemos revisar todo antes de enviarlo?", "Sí, siempre. El sistema prepara el borrador y una persona decide. Podéis automatizar más pasos cuando tengáis confianza en él."),
@@ -134,135 +134,37 @@ SERVICIOS = [
         "relacionado": "automatizacion-facturas-albaranes",
     },
     {
-        "slug": "asistente-ia-documentacion",
-        "nav": "Asistente sobre documentación",
-        "title": "RAG para empresas: asistente de IA sobre documentos",
-        "meta": "RAG para empresas: un asistente que responde con vuestros documentos (contratos, manuales, procedimientos), citando la fuente y respetando permisos.",
-        "h1": "RAG para empresas: asistente de IA sobre vuestros documentos",
-        "lead": "Un asistente de IA que responde a las preguntas del equipo usando vuestros documentos: contratos, manuales, procedimientos y normativa interna. Es lo que se conoce como RAG para empresas, y cita siempre de dónde sale cada respuesta.",
-        "card": "Un buscador inteligente que responde con vuestros manuales, contratos y procedimientos, citando la fuente.",
+        "slug": "correos-y-documentos",
+        "nav": "Correos y documentos",
+        "title": "Clasificar correos y documentos con IA",
+        "meta": "El correo de la oficina, ordenado solo: cada mensaje y cada adjunto (facturas, albaranes, pedidos, partes) se lee, se clasifica y se archiva donde toca.",
+        "h1": "Correos y documentos que se clasifican solos",
+        "lead": "Facturas, albaranes, pedidos, partes de trabajo, certificados y avisos llegan mezclados en el mismo buzón. Los leemos al llegar, sacamos los datos, archivamos cada documento donde toca y avisamos a quien tiene que actuar. La oficina deja de hacer de cartero.",
+        "card": "Cada correo y cada adjunto leído, clasificado y archivado en su sitio, con aviso a quien le toca.",
         "problema": [
-            "La información existe, pero está repartida entre carpetas, correos y documentos que nadie encuentra. Las mismas preguntas se repiten y siempre se las hacen a las mismas personas.",
-            "Los chats de IA genéricos no conocen vuestra documentación y, cuando no saben algo, a veces se lo inventan.",
+            "En la mayoría de pymes hay un buzón (administración@, info@, facturas@) por el que entra casi todo: facturas de proveedor, albaranes, pedidos de clientes, partes firmados, certificados, reclamaciones. Alguien tiene que abrir cada correo, descargar el adjunto, renombrarlo, guardarlo en su carpeta y reenviarlo a quien corresponda.",
+            "Es un trabajo que no se ve, pero se come horas cada día. Y cuando hay prisa, un correo se queda sin leer, una factura vence sin que nadie la haya visto o un pedido se sirve tarde.",
         ],
         "hacemos": [
-            "Ingesta de PDF, Office, correo, wikis y bases de datos.",
-            "Respuestas con cita al documento y apartado de origen.",
-            "Permisos por usuario y departamento: cada persona solo recupera lo que ya puede ver.",
-            "Evaluación de precisión con preguntas reales antes de abrirlo a todo el equipo.",
-            "Despliegue en vuestra infraestructura si los datos no pueden salir de ella.",
+            "Lectura de cada correo entrante y de sus adjuntos: PDF, fotos, escaneos, Excel o el texto del propio correo.",
+            "Clasificación por tipo: factura, albarán, pedido, presupuesto, parte de trabajo, certificado, reclamación u otro.",
+            "Extracción de los datos clave: proveedor o cliente, obra o expediente, número, fecha, importe y vencimiento.",
+            "Archivo automático con un nombre claro en la carpeta que toca (por proveedor, por obra, por mes), en vuestro servidor, Drive o SharePoint.",
+            "Aviso o reenvío a la persona responsable, y alta directa en vuestro ERP o contabilidad cuando aplica.",
+            "Bandeja de dudosos: lo que no se puede clasificar con seguridad lo revisa una persona.",
         ],
         "pasos": [
-            ("Selección", "Elegimos con vosotros qué documentación entra y quién puede consultarla."),
-            ("Indexado", "Preparamos los documentos para que el asistente los encuentre por significado, no solo por palabras."),
-            ("Evaluación", "Lo probamos con preguntas reales del equipo y medimos cuántas responde bien."),
-            ("Puesta en marcha", "Lo integramos donde trabajáis (web interna, Teams, correo) y lo vamos mejorando."),
+            ("Conexión", "Conectamos el buzón o buzones que usáis hoy. No cambia la dirección a la que os escriben."),
+            ("Lectura", "Cada correo y cada adjunto se lee al llegar y se identifica qué es y de quién."),
+            ("Archivo y aviso", "El documento se guarda con su nombre y en su carpeta, y se avisa a quien tiene que actuar."),
+            ("Revisión", "Solo veis lo dudoso. Lo demás ya está donde tiene que estar, y se puede buscar en segundos."),
         ],
-        "para": "Despachos, ingenierías, departamentos de calidad, atención al cliente y cualquier equipo que consulte mucha documentación interna.",
+        "para": "Empresas con un buzón de administración que recibe muchos documentos al día: obra y rehabilitación, mantenimiento, grúas y transporte, logística, estudios de arquitectura e ingeniería, limpieza y servicios.",
         "faq": [
-            ("¿Se usan nuestros documentos para entrenar modelos?", "No. Trabajamos con proveedores que no usan vuestros datos para entrenar, y si hace falta se despliega todo dentro de vuestra red."),
-            ("¿Qué pasa si no encuentra la respuesta?", "Lo dice. Está configurado para responder solo con lo que hay en vuestra documentación y señalar cuándo no lo encuentra."),
-        ],
-        "relacionado": "desarrollo-ia-a-medida",
-    },
-    {
-        "slug": "formacion-ia-empresas",
-        "nav": "Formación en IA",
-        "title": "Formación en inteligencia artificial para empresas",
-        "meta": "Talleres prácticos de IA con los casos reales de vuestro equipo, para usarla con criterio y saber dónde no usarla. En Bizkaia, presencial o en remoto.",
-        "h1": "Formación en IA para equipos",
-        "lead": "Sesiones prácticas con los casos de vuestro día a día, para que el equipo use la IA con criterio, gane tiempo de verdad y sepa dónde no usarla.",
-        "card": "Talleres prácticos con vuestros propios casos para que el equipo use la IA en su día a día.",
-        "problema": [
-            "Casi todo el mundo ha probado ChatGPT, pero pocos equipos lo usan de forma sistemática y segura. Unos no se atreven, otros pegan datos de clientes donde no deberían.",
-            "Los cursos genéricos enseñan ejemplos que no tienen nada que ver con vuestro trabajo.",
-        ],
-        "hacemos": [
-            "Taller inicial de 4 horas, presencial o en remoto.",
-            "Ejercicios con vuestros propios documentos y tareas, no con ejemplos genéricos.",
-            "Guía interna de uso: qué herramientas, para qué y qué datos no se pueden meter.",
-            "Seguimiento unas semanas después para resolver dudas y medir el uso.",
-        ],
-        "pasos": [
-            ("Preparación", "Hablamos con el equipo para conocer sus tareas y elegir los casos del taller."),
-            ("Taller", "Práctica guiada con esos casos y con las herramientas que vais a usar."),
-            ("Guía", "Os dejamos por escrito las reglas de uso y los ejemplos que mejor han funcionado."),
-            ("Seguimiento", "Revisamos al cabo de unas semanas qué se está usando y qué ajustar."),
-        ],
-        "para": "Equipos de administración, comerciales, dirección y oficina técnica de cualquier sector.",
-        "faq": [
-            ("¿Hace falta saber programar?", "No. La formación está pensada para personas que no son técnicas."),
-            ("¿Se puede bonificar?", "Depende de cómo se organice. Si os interesa, lo vemos con vuestra gestoría antes de cerrar fechas."),
-        ],
-        "relacionado": "asesoramiento-ia",
-    },
-    {
-        "slug": "asesoramiento-ia",
-        "nav": "Plan de automatización",
-        "title": "Plan de automatización con IA para pymes",
-        "meta": "Plan de automatización con IA para pymes: qué automatizar primero en el back office, cuánto cuesta y qué riesgos tiene, antes de programar nada.",
-        "h1": "Plan de automatización con IA: qué automatizar primero",
-        "lead": "Qué automatizar primero en vuestro back office (facturas, albaranes, presupuestos, documentación), qué coste tiene, qué se puede hacer con los datos que ya tenéis y qué riesgos implica. Un plan priorizado antes de escribir una línea de código, y con nosotros para construirlo después si queréis.",
-        "card": "Un plan priorizado de qué automatizar, con coste y riesgos, antes de invertir.",
-        "problema": [
-            "Todo el mundo habla de IA, pero es difícil saber qué tiene sentido para vuestra empresa, cuánto cuesta y por dónde empezar.",
-            "Empezar por el proyecto equivocado sale caro y quema la confianza del equipo.",
-        ],
-        "hacemos": [
-            "Auditoría de procesos y datos.",
-            "Lista de casos ordenada por impacto y esfuerzo.",
-            "Estimación de coste y ahorro por caso.",
-            "Revisión de riesgos, protección de datos y cumplimiento.",
-            "Acompañamiento en la elección de proveedores y herramientas, aunque no trabajéis con nosotros.",
-        ],
-        "pasos": [
-            ("Diagnóstico", "Una sesión con vosotros para entender procesos y datos."),
-            ("Análisis", "Revisamos dónde se va el tiempo y qué datos hay disponibles."),
-            ("Plan", "Os entregamos los casos priorizados con coste, plazo y riesgos."),
-            ("Decisión", "Decidís qué hacer, con nosotros o con quien queráis."),
-        ],
-        "para": "Direcciones y gerencias de pymes que quieren aprovechar la IA sin tirar dinero.",
-        "faq": [
-            ("¿Y si no hay nada que compense automatizar?", "Os lo decimos. Preferimos eso a vender un proyecto que no se va a amortizar."),
-            ("¿Qué incluye el plan de automatización?", "Una sesión de diagnóstico para entender cómo trabajáis y qué datos tenéis, y un plan con los casos ordenados por impacto y esfuerzo, con estimación de coste, plazo y riesgos. Con eso decidís qué hacer, con nosotros o con quien queráis."),
-            ("¿Trabajáis solo con empresas de Bizkaia?", "Trabajamos desde Bizkaia y podemos reunirnos en persona con empresas de la zona, pero también en remoto con pymes del resto del País Vasco y de toda España."),
-        ],
-        "secciones": [
-            ("Cómo lo hacemos", "Primero el plan, después el proyecto", [
-                "Nuestro foco es el back office: facturas, albaranes, presupuestos y documentación interna. El plan sirve para decidir por cuál de esas tareas empezar, qué retorno puede tener y qué hace falta preparar antes, para no automatizar lo que menos os compensa.",
-                "Y no os quedáis solo con un documento: si queréis llevarlo adelante, el equipo que hace el plan es el que desarrolla la solución y la pone en producción. Trabajamos desde Bizkaia con empresas de toda España, en remoto o presencial cuando el proyecto lo pide.",
-            ]),
-        ],
-        "relacionado": "desarrollo-ia-a-medida",
-    },
-    {
-        "slug": "desarrollo-ia-a-medida",
-        "nav": "Desarrollo a medida",
-        "title": "Desarrollo de soluciones de IA a medida",
-        "meta": "Del prototipo al sistema en producción: interfaz, integraciones, despliegue, monitorización y mantenimiento. Cloud u on-premise.",
-        "h1": "Desarrollo de IA a medida, hasta producción",
-        "lead": "Del prototipo al sistema funcionando cada día: interfaz, integraciones con vuestras herramientas, despliegue, monitorización y mantenimiento posterior.",
-        "card": "Del prototipo al sistema en producción, integrado con vuestras herramientas.",
-        "problema": [
-            "Muchas pruebas con IA se quedan en una demo que nadie usa porque no está conectada con el ERP, el correo o las herramientas reales del equipo.",
-        ],
-        "hacemos": [
-            "Interfaz web o integración en las herramientas que ya usáis.",
-            "Conexión con ERP, CRM, correo y hojas de cálculo.",
-            "Despliegue en la nube o en vuestros servidores.",
-            "Monitorización, alertas y métricas de uso.",
-            "Mantenimiento y evolución, o documentación y formación para que lo lleve vuestro equipo.",
-        ],
-        "pasos": [
-            ("Prototipo", "Un caso funcionando con vuestros datos reales, medido contra el proceso actual."),
-            ("Integración", "Lo conectamos con vuestros sistemas y definimos permisos."),
-            ("Despliegue", "Puesta en producción con monitorización y formación a quien lo va a usar."),
-            ("Mejora", "Revisamos métricas, ajustamos y pasamos al siguiente caso."),
-        ],
-        "para": "Empresas con un proceso claro que quieren llevarlo a producción con garantías.",
-        "faq": [
-            ("¿Con qué tecnologías trabajáis?", "Elegimos según el caso: modelos comerciales o abiertos, bases de datos vectoriales, Python, APIs e integraciones, en la nube o en vuestra infraestructura."),
-            ("¿Quién lo mantiene después?", "Podemos quedarnos con el mantenimiento o dejarlo documentado y formar a vuestro equipo técnico."),
+            ("¿Tenemos que cambiar de correo o de dirección?", "No. Nos conectamos al buzón que ya usáis (Outlook, Gmail u otro) y los proveedores y clientes siguen escribiendo donde siempre."),
+            ("¿Qué pasa con los correos personales o que no son documentos?", "Se quedan como están. Solo se procesan los correos que encajan con los tipos que definamos con vosotros; el resto no se toca."),
+            ("¿Dónde se guardan los documentos?", "Donde los guardáis hoy: servidor de la oficina, Google Drive, SharePoint o vuestro ERP. Nosotros nos adaptamos a vuestra estructura de carpetas."),
+            ("¿Se puede combinar con el cruce de albaranes y facturas?", "Sí, y es lo habitual: el correo es la puerta de entrada y, una vez clasificadas, las facturas y los albaranes pasan directamente al cruce."),
         ],
         "relacionado": "automatizacion-facturas-albaranes",
     },
@@ -340,7 +242,7 @@ def pagina(path, title, meta, cuerpo, schema=None, indexar=True, og_type="websit
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 {ld}<script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}" data-domains="suxtrai.es,www.suxtrai.es"></script>
 {UMAMI_JS}</head>
 <body>
@@ -548,20 +450,48 @@ def pagina_servicios():
         for i, s in enumerate(SERVICIOS))
     cuerpo = f"""<div class="page-hero"><div class="inner">
 <div class="crumbs"><a href="/">Inicio</a> / Servicios</div>
-<h1>Servicios de inteligencia artificial para empresas</h1>
-<p class="lead">Nos especializamos en quitar papeleo administrativo: facturas, albaranes y presupuestos. Y además montamos asistentes sobre vuestra documentación, formamos equipos y desarrollamos soluciones a medida.</p>
+<h1>Automatización del back office: facturas, albaranes, presupuestos y correos</h1>
+<p class="lead">Solo hacemos una cosa: quitar papeleo administrativo. Facturas y albaranes de proveedor, presupuestos y facturación a clientes, y el correo y los documentos que entran cada día en la oficina.</p>
 </div></div>
 <section><div class="inner">
 <p class="eyebrow">Qué hacemos</p>
-<h2>Seis formas de ayudaros</h2>
-<p>Se combinan según el caso. Si no tenéis claro cuál encaja, empezad por una sesión de diagnóstico. Y si queréis ver cómo se plantea uno, tenéis un <a href="/caso-practico/facturar-servicios-de-grua/">caso práctico de facturación para una empresa de grúas</a>.</p>
+<h2>Tres servicios, un mismo objetivo</h2>
+<p>Se combinan según el caso: el correo es la puerta de entrada, las facturas y albaranes se cruzan y lo que hacéis se factura sin teclear. Si no tenéis claro por dónde empezar, empezad por una sesión de diagnóstico. Y si queréis ver cómo se plantea uno, tenéis un <a href="/caso-practico/facturar-servicios-de-grua/">caso práctico de facturación para una empresa de grúas</a>.</p>
 <div class="grid">{cards}</div>
 </div></section>
 {cta()}"""
     schema = [breadcrumbs([("Inicio", "/"), ("Servicios", path)])]
     return path, pagina(path, "Servicios de IA para el back office de pymes | SuxtrAI",
-                        "Automatización de facturas, albaranes y presupuestos, asistentes de IA sobre vuestra documentación, formación, asesoramiento y desarrollo a medida.",
+                        "Automatizamos el back office de pymes: facturas y albaranes de proveedor, presupuestos y facturación, y correos y documentos clasificados solos.",
                         cuerpo, schema)
+
+
+# Servicios retirados (diciembre 2026): la URL sigue existiendo y redirige a la página más parecida.
+REDIRECCIONES = {
+    "/servicios/asistente-ia-documentacion/": "/servicios/correos-y-documentos/",
+    "/servicios/formacion-ia-empresas/": "/servicios/",
+    "/servicios/asesoramiento-ia/": "/automatizacion-back-office/",
+    "/servicios/desarrollo-ia-a-medida/": "/servicios/",
+}
+
+
+def pagina_redireccion(origen, destino):
+    url = SITE + destino
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Esta página se ha movido | SuxtrAI</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{url}">
+<meta http-equiv="refresh" content="0; url={destino}">
+<script>location.replace({json.dumps(destino)} + location.hash);</script>
+</head>
+<body>
+<p>Esta página se ha movido a <a href="{destino}">{url}</a>.</p>
+</body>
+</html>
+"""
 
 
 def fila(k, v):
@@ -586,7 +516,7 @@ def pagina_aviso_legal():
 </table>
 <p>SuxtrAI es el nombre comercial del proyecto. Mientras se completa su constitución como sociedad, el titular del sitio es la persona indicada arriba.</p>
 <h2>2. Objeto</h2>
-<p>Este sitio web informa sobre los servicios de inteligencia artificial que ofrece SuxtrAI y permite contactar con nosotros. Acceder y navegar por él implica aceptar las condiciones de este aviso legal.</p>
+<p>Este sitio web informa sobre los servicios de automatización del back office con inteligencia artificial que ofrece SuxtrAI y permite contactar con nosotros. Acceder y navegar por él implica aceptar las condiciones de este aviso legal.</p>
 <h2>3. Condiciones de uso</h2>
 <p>Quien utiliza el sitio se compromete a hacerlo de forma lícita y a no emplearlo para actividades que dañen los derechos de terceros o el funcionamiento del sitio.</p>
 <h2>4. Propiedad intelectual e industrial</h2>
@@ -713,9 +643,22 @@ def schema_faq(faq):
             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
 
 
+def tipos_html(s):
+    return '<ul class="tags">' + "".join(f"<li>{E(t)}</li>" for t in s.get("tipos", [])) + "</ul>"
+
+
+def tarjeta_sector(s):
+    return (f'<a class="card" href="/sectores/{s["slug"]}/"><h3>{E(s["nav"])}</h3><p>{E(s["card"])}</p>'
+            f'{tipos_html(s)}<span class="more">Ver sector →</span></a>')
+
+
+def grid_sectores(excluir=None):
+    return '<div class="grid">' + "".join(tarjeta_sector(s) for s in SECTORES if s["slug"] != excluir) + "</div>"
+
+
 def pagina_backoffice():
     b = BACKOFFICE
-    cuerpo = hero([("Inicio", "/"), ("Back office con IA", None)], b["h1"], b["lead"]) + b["cuerpo"] + bloque_faq(b["faq"]) + cta()
+    cuerpo = hero([("Inicio", "/"), ("Back office con IA", None)], b["h1"], b["lead"]) + b["cuerpo"].replace("{{SECTORES}}", grid_sectores()) + bloque_faq(b["faq"]) + cta()
     schema = [
         {"@context": "https://schema.org", "@type": "Service", "name": b["title"], "description": b["meta"],
          "url": SITE + b["path"], "serviceType": "Automatización del back office", "provider": ORG,
@@ -728,31 +671,27 @@ def pagina_backoffice():
 
 def pagina_sectores():
     path = "/sectores/"
-    cards = "".join(
-        f'<a class="card" href="/sectores/{s["slug"]}/"><h3>{E(s["nav"])}</h3><p>{E(s["card"])}</p><span class="more">Ver sector →</span></a>'
-        for s in SECTORES)
     cuerpo = hero([("Inicio", "/"), ("Sectores", None)], "Automatización del back office por sectores",
-                  "El papeleo cambia según el sector, pero el problema es el mismo: horas pasando datos a mano. Así lo aplicamos en cada uno.") + f"""
+                  "El papeleo cambia según el sector, pero el problema es el mismo: horas pasando facturas, albaranes, partes y correos a mano. Así lo aplicamos en cada uno.") + f"""
 <section><div class="inner">
 <p class="eyebrow">Sectores</p>
 <h2>Elige el tuyo</h2>
-<div class="grid">{cards}</div>
+{grid_sectores()}
 <p style="margin-top:24px">¿No está tu sector? El método es el mismo para cualquier empresa con mucho papeleo. <a href="/automatizacion-back-office/">Ver cómo automatizamos el back office</a>.</p>
 </div></section>""" + cta()
     return path, pagina(path, "IA para el back office por sectores | SuxtrAI",
-                        "Cómo automatizamos facturas, albaranes, pedidos y presupuestos en construcción y reformas, transporte y grúas, talleres y distribución.",
+                        "Automatizamos facturas, albaranes, presupuestos y correos en obra y construcción, mantenimiento, grúas, logística, arquitectura e ingeniería, y limpieza.",
                         cuerpo, [breadcrumbs([("Inicio", "/"), ("Sectores", path)])])
 
 
 def pagina_sector(s):
     path = f"/sectores/{s['slug']}/"
-    otros = "".join(
-        f'<a class="card" href="/sectores/{x["slug"]}/"><h3>{E(x["nav"])}</h3><p>{E(x["card"])}</p><span class="more">Ver sector →</span></a>'
-        for x in SECTORES if x["slug"] != s["slug"])
+    para = (f'<section><div class="inner"><p class="eyebrow">Para quién</p><h2>Qué empresas entran en {E(s["nav"].lower())}</h2>'
+            f'{tipos_html(s)}<p>Y cualquier otra empresa del sector con mucho papeleo. Si la vuestra no aparece, contadnos cómo trabajáis.</p></div></section>\n')
     cuerpo = (hero([("Inicio", "/"), ("Sectores", "/sectores/"), (s["nav"], None)], s["h1"], s["lead"])
-              + s["cuerpo"] + bloque_guias(guias_de("sectores", s["slug"]), "Guías para " + s["nav"].lower())
+              + para + s["cuerpo"] + bloque_guias(guias_de("sectores", s["slug"]), "Guías para " + s["nav"].lower())
               + bloque_faq(s["faq"]) + cta()
-              + f'<section><div class="inner"><p class="eyebrow">Otros sectores</p><div class="grid">{otros}</div></div></section>')
+              + f'<section><div class="inner"><p class="eyebrow">Otros sectores</p>{grid_sectores(s["slug"])}</div></section>')
     schema = [
         {"@context": "https://schema.org", "@type": "Service", "name": s["title"], "description": s["meta"], "url": SITE + path,
          "serviceType": "Automatización del back office", "provider": ORG, "audience": {"@type": "BusinessAudience", "name": s["nav"]},
@@ -828,7 +767,7 @@ def llms_txt():
     lineas = [
         "# SuxtrAI",
         "",
-        "> Automatización del back office de pymes con inteligencia artificial: lectura de facturas y albaranes de proveedor, cruce con pedidos, presupuestos y facturación sin teclear, asistentes sobre documentación interna y formación. Con base en Bizkaia y clientes en toda España. Contacto: contact@suxtrai.es.",
+        "> Automatización del back office de pymes con inteligencia artificial: lectura de facturas y albaranes de proveedor, cruce con pedidos, presupuestos y facturación sin teclear, clasificación de correos y documentos. Para obra y construcción, mantenimiento, grúas y transporte, logística, arquitectura e ingeniería, y limpieza y servicios. Con base en Bizkaia y clientes en toda España. Contacto: contact@suxtrai.es.",
         "",
         "## Páginas principales",
         f"- [Back office con IA]({SITE}{BACKOFFICE['path']}): qué tareas administrativas automatizamos y cómo",
@@ -892,14 +831,14 @@ def sitemap(paths):
 INICIO = "<!-- PRERENDER:INICIO (generado por scripts/build.py, no editar a mano) -->"
 FIN = "<!-- PRERENDER:FIN -->"
 # ids que se conservan para que funcionen los enlaces internos (#contacto...) sin JavaScript
-ANCLAS = {"top", "servicios", "calculadora", "metodo", "porque", "equipo", "faq", "contacto"}
+ANCLAS = {"top", "servicios", "sectores", "calculadora", "metodo", "porque", "equipo", "faq", "contacto"}
 
 JS_EXTRAER = """() => {
   const root = document.getElementById('dc-root');
   const c = root.cloneNode(true);
   c.querySelectorAll('video, canvas, iframe, script').forEach(e => e.remove());
   const escrito = c.querySelector('#suxtr-hero-type');
-  if (escrito) escrito.textContent = 'Inteligencia artificial a\\u00a0medida.';
+  if (escrito) escrito.textContent = 'Facturas y albaranes sin\\u00a0teclear.';
   const cursor = c.querySelector('#suxtr-hero-cursor');
   if (cursor) cursor.remove();
   c.querySelectorAll('[id]').forEach(e => { if (!ANCLAS.includes(e.id)) e.removeAttribute('id'); });
@@ -997,6 +936,11 @@ def main():
         path, contenido = fn()
         escribir(path, contenido)
         paths.append(path)
+    for origen, destino in REDIRECCIONES.items():
+        d = ROOT / origen.strip("/") / "index.html"
+        d.parent.mkdir(parents=True, exist_ok=True)
+        d.write_text(pagina_redireccion(origen, destino), encoding="utf-8")
+        print("  ↪", origen, "→", destino)
     sitemap(paths)
     llms_txt()
     if "--sin-prerender" not in sys.argv:

@@ -109,6 +109,11 @@ INSERTAR = {
         ("Qué se puede automatizar", aviso("idea", "Si solo vais a hacer tres",
                                            "Comparad cantidades con el albarán, el precio con lo pactado y buscad duplicados. Es donde más dinero se escapa.")),
     ],
+    "factura-electronica-obligatoria-pymes-bizkaia": [
+        ("Qué es exactamente una factura electrónica", "calendario_efactura"),
+        ("Qué cambia en el día a día", aviso("cuidado", "El plazo que más va a cambiar las cosas",
+                                             "Aceptar o rechazar cada factura en pocos días obliga a tener los albaranes ordenados antes de que llegue la factura, no después.")),
+    ],
 }
 
 
