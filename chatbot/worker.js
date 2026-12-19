@@ -113,6 +113,8 @@ async function conWorkersAI(env, mensajes) {
     messages: [{ role: "system", content: INSTRUCCIONES }, ...mensajes],
     max_tokens: MAX_TOKENS,
     temperature: 0.3,
+    // Gemma 4 razona antes de responder y gasta los tokens en eso: se desactiva.
+    chat_template_kwargs: { enable_thinking: false },
   });
   return textoDe(res);
 }

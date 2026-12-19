@@ -15,7 +15,7 @@ si todo falla ──► la web usa las respuestas fijas (KB en index.html)
 | Pieza | Límite gratuito | Uso del chatbot |
 |---|---|---|
 | Cloudflare Workers | 100.000 peticiones/día | 1 por mensaje |
-| Workers AI | 10.000 neuronas/día | ~35 por mensaje → unos 250-300 mensajes/día |
+| Workers AI | 10.000 neuronas/día | ~18-25 por mensaje → unos 400-500 mensajes/día |
 | Groq (respaldo opcional) | ~100 peticiones/día en gpt-oss-120b | solo si Workers AI falla |
 
 Si se acaba el cupo diario, el Worker responde 503 y la web vuelve a las respuestas fijas: nunca se cobra nada
@@ -31,6 +31,7 @@ Si se acaba el cupo diario, el Worker responde 503 y la web vuelve a las respues
    npx wrangler deploy
    ```
    Al terminar muestra la URL, del estilo `https://suxtrai-chat.<subdominio>.workers.dev`.
+   Desplegado el 19/12/2026 en `https://suxtrai-chat.suxtrai-es.workers.dev` (cuenta de Cloudflare de contact@suxtrai.es).
    Si falla por el bloque `[[ratelimits]]`, bórralo de `wrangler.toml` y repite.
 3. Pon esa URL en `index.html`, en `const CHAT_API = "";`, y publica.
 
