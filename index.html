@@ -1848,6 +1848,10 @@ const KB = [
 ];
 
 
+// Asistente con IA (Cloudflare Worker, ver chatbot/README.md). Si está vacío
+// o no responde, el chat usa las respuestas fijas de KB.
+const CHAT_API = "";
+
 const CHAT_CHIPS = [
   { label: "Qué hacéis", q: "¿Qué servicios ofrecéis?" },
   { label: "Sectores", q: "¿Con qué sectores trabajáis?" },
@@ -1881,19 +1885,45 @@ class Component extends DCLogic {
   state = { barOpen: true, menuOpen: false, methodStep: 0, stepFlip: false, svc: 0, svcDir: 1, svcFlip: false, openFaq: -1, logLines: [], typedLine: "",
     scrollPct: 0, people: 8, hours: 6, rate: 28,
     formName: "", formEmail: "", formMsg: "", formStatus: "", formSending: false, formPrivacy: false, picked: [], heroTyped: "",
-    chatOpen: false, chatInput: "", chatMsgs: [{ who: "bot", text: "Hola. Soy el asistente de SuxtrAI: puedo contarte qué hacemos, cómo trabajamos, qué pasa con vuestros datos o cómo empezar. ¿Qué quieres saber?" }] };
+    chatOpen: false, chatInput: "", chatBusy: false, chatMsgs: [{ who: "bot", text: "Hola. Soy el asistente de SuxtrAI: puedo contarte qué hacemos, cómo trabajamos, qué pasa con vuestros datos o cómo empezar. ¿Qué quieres saber?" }] };
 
-  ask = (question) => {
+  ask = async (question) => {
     const text = (question || "").trim();
-    if (!text) return;
-    const answer = kbAnswer(text) || "Eso todavía no lo tengo recogido. Escribidnos a contact@suxtrai.es y os lo respondemos en 24 horas; también podéis contarnos el caso en el formulario de contacto.";
-    this.setState(p => ({
-      chatInput: "",
-      chatMsgs: [...p.chatMsgs, { who: "user", text }, { who: "bot", text: answer }]
-    }), () => {
+    if (!text || this.state.chatBusy) return;
+    const scroll = () => {
       const box = document.getElementById("suxtr-chat-scroll");
       if (box) box.scrollTop = box.scrollHeight;
-    });
+    };
+    const history = [...this.state.chatMsgs.slice(1), { who: "user", text }]
+      .filter(m => !m.pending)
+      .map(m => ({ role: m.who === "user" ? "user" : "assistant", content: m.text }));
+    this.setState(p => ({
+      chatInput: "", chatBusy: true,
+      chatMsgs: [...p.chatMsgs, { who: "user", text }, { who: "bot", text: "Escribiendo…", pending: true }]
+    }), scroll);
+    if (window.umami) window.umami.track("chat-pregunta");
+    let answer = null;
+    if (CHAT_API) {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 20000);
+        const res = await fetch(CHAT_API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: history }),
+          signal: ctrl.signal
+        });
+        clearTimeout(timer);
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.reply) answer = data.reply;
+        else if (res.status === 429) answer = "Vas muy rápido. Espera un momento y vuelve a preguntar.";
+      } catch (e) { /* sin conexión con el asistente: respuestas fijas */ }
+    }
+    if (!answer) answer = kbAnswer(text) || "Eso todavía no lo tengo recogido. Escribidnos a contact@suxtrai.es y os lo respondemos en 24 horas; también podéis contarnos el caso en el formulario de contacto.";
+    this.setState(p => ({
+      chatBusy: false,
+      chatMsgs: [...p.chatMsgs.filter(m => !m.pending), { who: "bot", text: answer }]
+    }), scroll);
   };
 
   initHeroVideo() {

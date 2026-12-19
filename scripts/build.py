@@ -552,6 +552,7 @@ def pagina_privacidad():
 <tr><th>Formulario de contacto</th><td>Nombre y empresa, correo electrónico, el mensaje que nos escribas y los intereses que marques. Los usamos para responder a tu consulta y, si lo pides, preparar una propuesta.</td></tr>
 <tr><th>Correo electrónico</th><td>Los datos que incluyas al escribirnos a {t["email"]}, con la misma finalidad.</td></tr>
 <tr><th>Estadísticas de visitas</th><td>Usamos Umami, una herramienta de analítica que no utiliza cookies ni guarda tu dirección IP. Solo obtenemos datos agregados y anónimos (páginas vistas, país, tipo de dispositivo, clics en botones) para mejorar la web.</td></tr>
+<tr><th>Asistente del chat</th><td>Las preguntas que escribes en el chat de la portada y la conversación en curso se envían a Cloudflare para que un modelo de IA genere la respuesta. No las guardamos ni las usamos para otra cosa. Por favor, no escribas datos personales en el chat.</td></tr>
 </table>
 <p>No tomamos decisiones automatizadas ni elaboramos perfiles con tus datos.</p>
 <h2>3. Base legal</h2>
@@ -565,6 +566,7 @@ def pagina_privacidad():
 <li><strong>Proveedor de correo electrónico</strong> de suxtrai.es: recibe y guarda los mensajes.</li>
 <li><strong>GitHub Pages</strong>: aloja la web.</li>
 <li><strong>Umami</strong>: estadísticas anónimas de visitas.</li>
+<li><strong>Cloudflare</strong>: genera las respuestas del asistente del chat con su servicio de IA (Workers AI), sin usar las conversaciones para entrenar modelos.</li>
 <li><strong>Google Fonts</strong>: sirve las tipografías de la web; al cargarlas, tu navegador se conecta con servidores de Google, que reciben tu dirección IP.</li>
 </ul>
 <p>Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo. En ese caso, la transferencia se ampara en decisiones de adecuación de la Comisión Europea (como el Marco de Privacidad de Datos UE-EE. UU.) o en cláusulas contractuales tipo.</p>
