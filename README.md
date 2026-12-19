@@ -13,6 +13,7 @@ Publicada con GitHub Pages en https://suxtrai.es
 - `vendor/` — React, ReactDOM y Babel servidos desde el propio repo
 - `assets/` — imágenes, logo, favicon e imagen para redes (og)
 - `robots.txt`, `sitemap.xml` — indexación en Google
+- `chatbot/` — Worker de Cloudflare que da respuestas con IA al chat de la portada (gratis; ver `chatbot/README.md`)
 
 ## Cómo contribuir
 1. Crea una rama: `git checkout -b mi-cambio`

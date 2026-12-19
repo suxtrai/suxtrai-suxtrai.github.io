@@ -1,0 +1,24 @@
+# Worker del chatbot de suxtrai.es (plan gratuito de Cloudflare).
+# Despliegue: ver chatbot/README.md
+name = "suxtrai-chat"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Workers AI: el modelo corre en Cloudflare, sin clave externa.
+[ai]
+binding = "AI"
+
+# Límite por IP: 10 mensajes por minuto (incluido en el plan gratuito).
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
+[vars]
+ORIGENES = "https://suxtrai.es,https://www.suxtrai.es,http://localhost:8000,http://127.0.0.1:8000"
+MODELO = "@cf/google/gemma-4-26b-a4b-it"
+MODELO_GROQ = "openai/gpt-oss-120b"
+# Opcional: si añades el secreto GROQ_API_KEY (wrangler secret put GROQ_API_KEY),
+# Groq se usa como respaldo cuando Workers AI falla o se agota el cupo diario.
