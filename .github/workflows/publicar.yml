@@ -22,6 +22,9 @@ concurrency:
   group: publicar-web
   cancel-in-progress: false
 
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
 jobs:
   publicar:
     runs-on: ubuntu-latest
