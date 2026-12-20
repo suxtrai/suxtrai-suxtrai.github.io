@@ -41,7 +41,7 @@ assert len(_slugs) == len(set(_slugs)), "Hay dos artículos con el mismo slug"
 ARTICULOS[:] = [a for a in TODOS_ARTICULOS if publicable(a, HOY)]
 # Enlace para compartir de Umami (Umami › Websites › suxtrai.es › Edit › Share URL).
 # Mientras esté vacío, la pestaña de estadísticas del panel explica cómo activarlo.
-UMAMI_SHARE = ""
+UMAMI_SHARE = "https://cloud.umami.is/share/4vbCONep1YYpbl3W"
 UMAMI_ID = "adb6b538-9ae7-48ce-9cd4-6067065a8fb9"
 
 # ---------------------------------------------------------------------------
@@ -829,7 +829,7 @@ def pagina_panel():
                   f'<td>{E(a["h1"])}</td><td class="acc">{ver} {editar}</td></tr>')
     n = {k: sum(1 for a in TODOS_ARTICULOS if estado_articulo(a)[0] == k) for k in orden}
     if UMAMI_SHARE:
-        stats = f'<iframe src="{E(UMAMI_SHARE)}" title="Estadísticas de Umami" loading="lazy" style="width:100%;height:1400px;border:1px solid #d6d6d6;background:#fff"></iframe>'
+        stats = f'<p><a href="{E(UMAMI_SHARE)}" rel="noopener" target="_blank">Abrir las estadísticas en otra pestaña</a></p><iframe src="{E(UMAMI_SHARE)}" title="Estadísticas de Umami" loading="lazy" style="width:100%;height:1400px;border:1px solid #d6d6d6;background:#fff"></iframe>'
     else:
         stats = ('<div class="callout cuidado"><p class="t">Falta activar el enlace de Umami</p>'
                  '<p>Entrad en Umami con contact@suxtrai.es › Websites › suxtrai.es › Edit › Share URL, activadlo y pasadle el enlace a Claude. '
