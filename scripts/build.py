@@ -242,7 +242,7 @@ def pagina(path, title, meta, cuerpo, schema=None, indexar=True, og_type="websit
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=5">
 {ld}<script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}" data-domains="suxtrai.es,www.suxtrai.es"></script>
 {UMAMI_JS}</head>
 <body>
@@ -722,6 +722,14 @@ def pagina_blog():
                         cuerpo, [breadcrumbs([("Inicio", "/"), ("Blog", path)])])
 
 
+def bloque_fuentes(fuentes):
+    """Lista de fuentes al final de un artículo (sobre todo en los de normativa)."""
+    if not fuentes:
+        return ""
+    items = "".join(f'<li><a href="{E(u)}" rel="noopener" target="_blank">{E(n)}</a></li>' for n, u in fuentes)
+    return f'<div class="fuentes"><p class="label">Fuentes</p><ul>{items}</ul></div>'
+
+
 def pagina_articulo(a):
     path = f"/blog/{a['slug']}/"
     # "Sigue leyendo": los tres artículos más afines (comparten servicio o sector); a igualdad, los más recientes
@@ -751,7 +759,9 @@ def pagina_articulo(a):
 <section class="article"><div class="inner">
 {resumen_html(a['slug'])}
 {cuerpo_con_figuras(a['slug'], a['cuerpo'])}
+{bloque_fuentes(a.get('fuentes'))}
 </div></section>
+{bloque_faq(a['faq']) if a.get('faq') else ''}
 {bloque_rel}
 {cta("¿Queréis automatizarlo?", "Os enseñamos cómo funcionaría con vuestros propios documentos.")}
 <section><div class="inner"><p class="eyebrow">Sigue leyendo</p><div class="grid">{otros}</div></div></section>"""
@@ -762,6 +772,8 @@ def pagina_articulo(a):
          "author": AUTOR, "publisher": {**ORG, "logo": {"@type": "ImageObject", "url": SITE + "/assets/suxtrai-logo.jpg"}}},
         breadcrumbs([("Inicio", "/"), ("Blog", "/blog/"), (a["h1"], path)]),
     ]
+    if a.get("faq"):
+        schema.append(schema_faq(a["faq"]))
     return path, pagina(path, f"{a['title']} | SuxtrAI", a["meta"], cuerpo, schema, og_type="article", og_image=portada(a["slug"]) or None)
 
 

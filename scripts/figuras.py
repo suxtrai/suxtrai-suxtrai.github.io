@@ -379,10 +379,41 @@ def factura_hotspots():
                "Los diez puntos de la lista sobre una factura inventada. Los de relleno azul (4 a 9) son mecánicos y se pueden automatizar.")
 
 
+
+# ───────────────────────── ticketbai-bizkaia-que-se-puede-automatizar ─────────────────────────
+
+def frontera_ticketbai():
+    n = "tbai"
+    s = ""
+    # izquierda: lo que controla TicketBAI
+    s += r(0, 0, 270, 250, "#fff", LINE) + r(0, 0, 270, 44, INK, INK)
+    s += t(135, 28, "LO QUE CONTROLA TICKETBAI", 14, 700, "#fff", "middle", 'letter-spacing=".06em"')
+    pasos = [["Vuestra factura", "a un cliente"], ["Programa garante:", "firma, encadena y QR"], ["Hacienda Foral", "recibe el registro"]]
+    for i, txt in enumerate(pasos):
+        y = 62 + i * 62
+        s += r(35, y, 200, 46, "#f3f6f9", INK2, 0, 1.5) + tl(135, y + 19, txt, 15, 600, INK)
+        if i < 2:
+            s += ln(135, y + 47, 135, y + 60, INK2, 2, marca="g", nombre=n)
+    # derecha: lo que se puede automatizar
+    s += r(330, 0, 270, 250, "#fff", BLUE) + r(330, 0, 270, 44, BLUE, BLUE)
+    s += t(465, 28, "LO QUE PODÉIS AUTOMATIZAR", 14, 700, "#fff", "middle", 'letter-spacing=".06em"')
+    items = ["Facturas de proveedor", "Cruce con albaranes", "Registro para el LROE", "Presupuestos y partes", "Correos y documentos"]
+    for i, txt in enumerate(items):
+        y = 76 + i * 34
+        s += f'<path d="M350 {y - 6}l6 6 12-12" fill="none" stroke="{GREEN}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+        s += t(380, y, txt, 16, 500, INK)
+    # flecha de vuelta: datos preparados -> factura en vuestro programa
+    s += f'<path d="M465 252 V272 H135 V256" fill="none" stroke="{BLUE}" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ab-{n})"/>'
+    s += t(300, 300, "Datos preparados → la factura sale de vuestro programa", 15, 600, BLUE, "middle")
+    return fig(n, 600, 310, s, "Esquema: TicketBAI controla las facturas emitidas desde el programa garante; facturas de proveedor, albaranes, presupuestos y correos se pueden automatizar sin tocarlo",
+               "TicketBAI solo mira la factura que emitís. Todo lo que pasa antes (y las facturas que recibís) se puede automatizar sin tocarlo.")
+
+
 FIGURAS = {
     "cruce_tres": cruce_tres, "albaran_vs_factura": albaran_vs_factura, "ocr_vs_ia": ocr_vs_ia, "tabla_ocr_ia": tabla_ocr_ia,
     "siete_tareas": siete_tareas, "esfuerzo_impacto": esfuerzo_impacto, "presupuesto_vs_real": presupuesto_vs_real,
     "albaran_antes_que_factura": albaran_antes_que_factura, "albaran_anotado": albaran_anotado, "decision_imputacion": decision_imputacion,
     "tabla_presupuesto": tabla_presupuesto, "flujo_presupuesto": flujo_presupuesto, "tabla_opciones": tabla_opciones, "si_entonces": si_entonces,
     "hoja_albaranes": hoja_albaranes, "kpis_plantilla": kpis_plantilla, "factura_hotspots": factura_hotspots, "calendario_efactura": calendario_efactura,
+    "frontera_ticketbai": frontera_ticketbai,
 }

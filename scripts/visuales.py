@@ -16,6 +16,11 @@ def aviso(tipo, titulo, texto):
 
 
 RESUMEN = {
+    "ticketbai-bizkaia-que-se-puede-automatizar": [
+        "TicketBAI solo controla las facturas que emitís: tienen que salir de un programa garante que las firma, las encadena y las envía a la Hacienda Foral.",
+        "Las facturas de proveedor, los albaranes, los presupuestos y los correos quedan fuera. Las recibidas, eso sí, se anotan en el LROE de Batuz.",
+        "Se puede automatizar todo lo que prepara datos, siempre que la factura se siga emitiendo desde vuestro programa TicketBAI.",
+    ],
     "cruzar-albaranes-con-facturas": [
         "El albarán prueba lo que llegó y la factura fija lo que se cobra: entre uno y otro aparecen diferencias más a menudo de lo que parece.",
         "Los fallos típicos son el precio distinto al pactado, más cantidad de la recibida, albaranes facturados dos veces y portes no acordados.",
@@ -64,6 +69,11 @@ RESUMEN = {
 }
 
 INSERTAR = {
+    "ticketbai-bizkaia-que-se-puede-automatizar": [
+        ("Lo que TicketBAI controla y lo que no", "frontera_ticketbai"),
+        ("Las multas", aviso("cuidado", "Lo que nunca hay que hacer",
+                             "Emitir facturas fuera del programa garante o «arreglar» una factura ya emitida. Si hay un error, se hace una rectificativa.")),
+    ],
     "cruzar-albaranes-con-facturas": [
         ("^", "cruce_tres"),
         ("Cómo hacerlo bien a mano", "albaran_vs_factura"),

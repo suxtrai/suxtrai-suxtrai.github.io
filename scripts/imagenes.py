@@ -24,6 +24,7 @@ META = {
     "plantilla-excel-cruce-albaranes-facturas": ("PLANTILLA GRATUITA", "hoja"),
     "comprobar-factura-proveedor-antes-de-pagar": ("FACTURAS DE PROVEEDOR", "check"),
     "factura-electronica-obligatoria-pymes-bizkaia": ("FACTURA ELECTRÓNICA", "calendario"),
+    "ticketbai-bizkaia-que-se-puede-automatizar": ("TICKETBAI · BIZKAIA", "qr"),
 }
 C = "#5fb6ea"
 DOC = f'<rect x="40" y="20" width="200" height="260" rx="6" fill="none" stroke="{C}" stroke-width="5"/>'
@@ -39,6 +40,10 @@ MOTIVOS = {
     "hoja": f'<g fill="none" stroke="{C}" stroke-width="5" stroke-linecap="round"><rect x="20" y="30" width="250" height="230" rx="6"/><path d="M20 80h250M20 130h250M20 180h250M110 30v230"/><rect x="116" y="136" width="148" height="38" fill="{C}" opacity=".35" stroke="none"/></g>',
     "calendario": f'<g fill="none" stroke="{C}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="50" width="250" height="220" rx="8"/><path d="M20 105h250M80 30v40M210 30v40"/>'
                   f'<path d="M60 150h30M125 150h30M190 150h30M60 200h30M125 200h30"/><rect x="186" y="186" width="40" height="30" fill="{C}" opacity=".5" stroke="none"/></g>',
+    "qr": f'<g fill="{C}"><rect x="20" y="20" width="90" height="90" rx="4" fill="none" stroke="{C}" stroke-width="10"/><rect x="45" y="45" width="40" height="40"/>'
+          f'<rect x="170" y="20" width="90" height="90" rx="4" fill="none" stroke="{C}" stroke-width="10"/><rect x="195" y="45" width="40" height="40"/>'
+          f'<rect x="20" y="170" width="90" height="90" rx="4" fill="none" stroke="{C}" stroke-width="10"/><rect x="45" y="195" width="40" height="40"/>'
+          f'<rect x="140" y="140" width="28" height="28"/><rect x="190" y="160" width="28" height="28"/><rect x="232" y="140" width="28" height="28"/><rect x="150" y="200" width="28" height="28"/><rect x="210" y="220" width="50" height="40"/><rect x="140" y="250" width="40" height="10"/></g>',
     "check": f'<g fill="none" stroke="{C}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="20" width="200" height="260" rx="6"/><path d="M70 90l16 16 30-34M70 160l16 16 30-34M70 230l16 16 30-34M140 92h70M140 162h70M140 232h70"/></g>',
 }
 
