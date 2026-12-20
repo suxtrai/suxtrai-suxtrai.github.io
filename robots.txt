@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /panel/
 Sitemap: https://suxtrai.es/sitemap.xml

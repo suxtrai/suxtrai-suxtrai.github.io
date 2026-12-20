@@ -215,3 +215,18 @@ a.card .thumb { display: block; width: calc(100% + 52px); max-width: none; margi
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 14px 0 0; }
 .tags li { color: var(--ink-2); font-size: 13px; line-height: 1.3; padding: 5px 10px; border: 1px solid var(--line); background: rgba(47,155,224,.06); }
 .card .tags { margin-bottom: 14px; }
+
+/* Panel del blog (/panel/) */
+.panel .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; }
+.panel .btn { background: var(--blue); color: #fff; }
+.panel .btn:hover { background: var(--blue-2); }
+.panel .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.panel .btn-ghost:hover { background: transparent; border-color: var(--blue); color: var(--blue); }
+.panel .estado { display: inline-block; font-size: 13px; font-weight: 600; padding: 3px 8px; border-radius: 2px; white-space: nowrap; }
+.panel .estado.programado { background: #eaf4fb; color: #10699f; }
+.panel .estado.borrador { background: #fff4d9; color: #9a6200; }
+.panel .estado.publicado { background: #e3f3e7; color: #1a7f3c; }
+.panel .acc { white-space: nowrap; }
+.panel .acc a, .panel .acc span { margin-right: 10px; font-size: 14px; }
+.panel .acc span { color: var(--muted); }
+.article.panel .inner { max-width: 1040px; }

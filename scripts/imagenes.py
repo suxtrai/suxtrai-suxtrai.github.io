@@ -1,8 +1,9 @@
 """Genera las portadas de los artículos (assets/blog/<slug>.jpg, 1200×630).
 
 Se usan como miniatura en el blog y como imagen al compartir el enlace (og:image).
-Es un paso manual: python3 scripts/imagenes.py  (necesita Playwright con Chromium).
-Después, ejecutad scripts/build.py para que las páginas las enlacen.
+Uso: python3 scripts/imagenes.py  (necesita Playwright con Chromium).
+Solo crea las portadas que faltan; con --todas las vuelve a generar todas.
+La acción «Publicar la web» lo ejecuta sola antes de scripts/build.py.
 """
 import sys
 from html import escape
@@ -11,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from contenido import ARTICULOS  # noqa: E402
+from blog_md import articulos_md  # noqa: E402
 
 # Etiqueta y motivo de cada artículo
 META = {
@@ -49,7 +51,7 @@ MOTIVOS = {
 
 
 def pagina(a):
-    etiqueta, motivo = META[a["slug"]]
+    etiqueta, motivo = META.get(a["slug"], (a.get("etiqueta", "BLOG"), "lista"))
     titulo = a["h1"]
     tam = 62 if len(titulo) <= 48 else 54 if len(titulo) <= 66 else 48
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
@@ -75,9 +77,11 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1200, "height": 630})
-        for a in ARTICULOS:
-            pg.set_content(pagina(a), wait_until="load")
+        for a in list(ARTICULOS) + articulos_md():
             destino = salida / f"{a['slug']}.jpg"
+            if destino.exists() and "--todas" not in sys.argv:
+                continue
+            pg.set_content(pagina(a), wait_until="load")
             pg.screenshot(path=str(destino), type="jpeg", quality=82)
             print(f"  ✓ {destino.name} ({destino.stat().st_size // 1024} KB)")
         b.close()

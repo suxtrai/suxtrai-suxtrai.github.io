@@ -30,8 +30,18 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from contenido import ARTICULOS, BACKOFFICE, SECTORES  # noqa: E402
 from visuales import resumen_html, cuerpo_con_figuras  # noqa: E402
+from blog_md import articulos_md, publicable, hoy  # noqa: E402
 SITE = "https://suxtrai.es"
-HOY = datetime.date.today().isoformat()
+HOY = hoy()  # fecha de Madrid: decide qué artículos programados ya se publican
+# Todos los artículos (los de contenido.py y los del panel). Solo se publican los que
+# tienen fecha de hoy o anterior y no son borradores; el resto se ve en /panel/.
+TODOS_ARTICULOS = list(ARTICULOS) + articulos_md()
+_slugs = [a["slug"] for a in TODOS_ARTICULOS]
+assert len(_slugs) == len(set(_slugs)), "Hay dos artículos con el mismo slug"
+ARTICULOS[:] = [a for a in TODOS_ARTICULOS if publicable(a, HOY)]
+# Enlace para compartir de Umami (Umami › Websites › suxtrai.es › Edit › Share URL).
+# Mientras esté vacío, la pestaña de estadísticas del panel explica cómo activarlo.
+UMAMI_SHARE = ""
 UMAMI_ID = "adb6b538-9ae7-48ce-9cd4-6067065a8fb9"
 
 # ---------------------------------------------------------------------------
@@ -722,6 +732,13 @@ def pagina_blog():
                         cuerpo, [breadcrumbs([("Inicio", "/"), ("Blog", path)])])
 
 
+def resumen_lista(puntos):
+    """Bloque «En resumen» de los artículos escritos desde el panel."""
+    if not puntos:
+        return ""
+    return '<div class="tldr"><p class="label">En resumen</p><ul>' + "".join(f"<li>{E(p)}</li>" for p in puntos) + "</ul></div>"
+
+
 def bloque_fuentes(fuentes):
     """Lista de fuentes al final de un artículo (sobre todo en los de normativa)."""
     if not fuentes:
@@ -757,7 +774,7 @@ def pagina_articulo(a):
 <p class="updated" style="color:#9aa3ad;margin-top:18px">Por {AUTOR["name"]} · Publicado el {fecha_es(a['fecha'])}{actualizado}</p>
 </div></div>
 <section class="article"><div class="inner">
-{resumen_html(a['slug'])}
+{resumen_html(a['slug']) or resumen_lista(a.get('en_resumen'))}
 {cuerpo_con_figuras(a['slug'], a['cuerpo'])}
 {bloque_fuentes(a.get('fuentes'))}
 </div></section>
@@ -775,6 +792,126 @@ def pagina_articulo(a):
     if a.get("faq"):
         schema.append(schema_faq(a["faq"]))
     return path, pagina(path, f"{a['title']} | SuxtrAI", a["meta"], cuerpo, schema, og_type="article", og_image=portada(a["slug"]) or None)
+
+
+# ---------------------------------------------------------------------------
+# Panel privado del blog (/panel/): calendario de artículos, editor y estadísticas.
+# No aparece en el sitemap y robots.txt lo excluye. El editor exige iniciar sesión
+# con GitHub; sin permiso de escritura en el repositorio no se puede cambiar nada.
+# ---------------------------------------------------------------------------
+REPO = "suxtrai/suxtrai-suxtrai.github.io"
+SVELTIA = "https://unpkg.com/@sveltia/cms@5.6.3/dist/sveltia-cms.js"
+
+
+def estado_articulo(a):
+    if a.get("borrador"):
+        return "borrador", "Borrador"
+    if a["fecha"] > HOY:
+        return "programado", f"Programado: sale el {fecha_es(a['fecha'])}"
+    return "publicado", f"Publicado el {fecha_es(a['fecha'])}"
+
+
+def pagina_panel():
+    path = "/panel/"
+    orden = {"programado": 0, "borrador": 1, "publicado": 2}
+    # primero lo que viene (programados por fecha), luego borradores y luego lo publicado, lo más reciente arriba
+    arts = sorted(TODOS_ARTICULOS, key=lambda a: a["fecha"], reverse=True)
+    arts = sorted(arts, key=lambda a: (orden[estado_articulo(a)[0]], a["fecha"] if estado_articulo(a)[0] == "programado" else ""))
+    filas = ""
+    for a in arts:
+        clave, texto = estado_articulo(a)
+        ver = f'<a href="/blog/{a["slug"]}/">Ver</a>' if clave == "publicado" else ""
+        if a.get("origen") == "panel":
+            editar = f'<a href="/panel/editor/#/collections/blog/entries/{a["slug"]}">Editar</a>'
+        else:
+            editar = '<span title="Este artículo está en scripts/contenido.py">En el código</span>'
+        filas += (f'<tr class="{clave}"><td><span class="estado {clave}">{E(texto)}</span></td>'
+                  f'<td>{E(a["h1"])}</td><td class="acc">{ver} {editar}</td></tr>')
+    n = {k: sum(1 for a in TODOS_ARTICULOS if estado_articulo(a)[0] == k) for k in orden}
+    if UMAMI_SHARE:
+        stats = f'<iframe src="{E(UMAMI_SHARE)}" title="Estadísticas de Umami" loading="lazy" style="width:100%;height:1400px;border:1px solid #d6d6d6;background:#fff"></iframe>'
+    else:
+        stats = ('<div class="callout cuidado"><p class="t">Falta activar el enlace de Umami</p>'
+                 '<p>Entrad en Umami con contact@suxtrai.es › Websites › suxtrai.es › Edit › Share URL, activadlo y pasadle el enlace a Claude. '
+                 'Desde ese momento las visitas de cada artículo se ven aquí.</p></div>')
+    cuerpo = hero([("Inicio", "/"), ("Panel del blog", None)], "Panel del blog",
+                  "Escribid y programad artículos, mirad qué sale cada semana y cómo funcionan.", acciones=False) + f"""
+<section class="article panel"><div class="inner">
+<div class="actions"><a class="btn" href="/panel/editor/#/collections/blog/new">Escribir un artículo</a> <a class="btn btn-ghost" href="/panel/editor/">Abrir el editor</a> <a class="btn btn-ghost" href="#estadisticas">Ver estadísticas</a></div>
+<div class="kpis"><div><b>{n['programado']}</b><span>programados</span></div><div><b>{n['borrador']}</b><span>borradores</span></div><div><b>{n['publicado']}</b><span>publicados</span></div></div>
+<h2>Calendario de artículos</h2>
+<p>Un artículo programado sale solo a primera hora del día de su fecha. Esta lista se actualiza cada vez que se publica la web (como mínimo, cada mañana).</p>
+<div class="tablewrap"><table class="cmp"><thead><tr><th>Estado</th><th>Artículo</th><th></th></tr></thead><tbody>{filas}</tbody></table></div>
+<h2 id="estadisticas">Estadísticas</h2>
+<p>Visitas de la web y de cada artículo (apartado «Pages»), de Umami. Las búsquedas en Google, en <a href="https://search.google.com/search-console?resource_id=sc-domain:suxtrai.es" rel="noopener" target="_blank">Search Console</a>.</p>
+{stats}
+<h2>Cómo se usa</h2>
+<ol>
+<li><strong>Entrar:</strong> en el editor, «Iniciar sesión con un token de acceso». El token se crea una vez en GitHub › Settings › Developer settings › Personal access tokens (acceso de lectura y escritura a «Contents» de {REPO}).</li>
+<li><strong>Escribir:</strong> rellenad título, fecha, entradilla, el «En resumen», las preguntas frecuentes y el texto. Los apartados van con «## Título».</li>
+<li><strong>Programar:</strong> poned la fecha en que tiene que salir y desmarcad «Borrador». Si la fecha es hoy o ya ha pasado, sale en unos minutos.</li>
+<li><strong>Guardar:</strong> al guardar, la web se vuelve a generar sola. La portada del artículo para redes también se crea sola.</li>
+</ol>
+</div></section>"""
+    return path, pagina(path, "Panel del blog | SuxtrAI", "Panel interno del blog de SuxtrAI.", cuerpo, indexar=False)
+
+
+def campos_editor():
+    """Campos del editor (Sveltia CMS); servicios y sectores salen de los mismos datos que la web."""
+    def opciones(lista, etiqueta):
+        return [{"label": x[etiqueta], "value": x["slug"]} for x in lista]
+    return [
+        {"name": "title", "label": "Título para Google", "widget": "string", "hint": "Menos de 60 caracteres. Es lo que sale en el buscador."},
+        {"name": "h1", "label": "Titular del artículo", "widget": "string", "required": False, "hint": "Si lo dejáis vacío se usa el título."},
+        {"name": "fecha", "label": "Fecha de publicación", "widget": "datetime", "time_format": False, "format": "YYYY-MM-DD", "date_format": "DD/MM/YYYY",
+         "hint": "El artículo sale solo ese día a primera hora."},
+        {"name": "borrador", "label": "Borrador (no publicar todavía)", "widget": "boolean", "default": True},
+        {"name": "meta", "label": "Descripción para Google", "widget": "text", "hint": "Menos de 155 caracteres."},
+        {"name": "resumen", "label": "Entradilla", "widget": "text", "hint": "Dos frases bajo el titular y en la tarjeta del blog."},
+        {"name": "en_resumen", "label": "En resumen (3 puntos)", "widget": "list", "field": {"name": "punto", "label": "Punto", "widget": "string"}, "required": False},
+        {"name": "servicios", "label": "Servicios relacionados", "widget": "select", "multiple": True, "required": False, "options": opciones(SERVICIOS, "nav")},
+        {"name": "sectores", "label": "Sectores relacionados", "widget": "select", "multiple": True, "required": False, "options": opciones(SECTORES, "nav")},
+        {"name": "etiqueta", "label": "Etiqueta de la portada", "widget": "string", "required": False, "hint": "Texto pequeño de la imagen para redes, p. ej. GRÚAS Y TRANSPORTE."},
+        {"name": "faq", "label": "Preguntas frecuentes", "widget": "list", "required": False,
+         "fields": [{"name": "pregunta", "label": "Pregunta", "widget": "string"}, {"name": "respuesta", "label": "Respuesta", "widget": "text"}]},
+        {"name": "fuentes", "label": "Fuentes", "widget": "list", "required": False,
+         "fields": [{"name": "nombre", "label": "Nombre", "widget": "string"}, {"name": "url", "label": "Enlace", "widget": "string"}]},
+        {"name": "body", "label": "Texto", "widget": "markdown"},
+    ]
+
+
+def editor_panel():
+    carpeta = ROOT / "panel" / "editor"
+    carpeta.mkdir(parents=True, exist_ok=True)
+    config = {
+        "backend": {"name": "github", "repo": REPO, "branch": "main"},
+        "site_url": SITE, "display_url": SITE, "locale": "es",
+        "media_folder": "assets/blog/subidas", "public_folder": "/assets/blog/subidas",
+        "collections": [{
+            "name": "blog", "label": "Artículos", "label_singular": "Artículo",
+            "folder": "contenido/blog", "create": True, "extension": "md", "format": "frontmatter",
+            "slug": "{{slug}}", "identifier_field": "title", "summary": "{{fecha}} · {{title}}",
+            "sortable_fields": ["fecha", "title"], "preview_path": "blog/{{slug}}/",
+            "fields": campos_editor(),
+        }],
+    }
+    import yaml
+    (carpeta / "config.yml").write_text("# Generado por scripts/build.py: no editar a mano.\n" + yaml.safe_dump(config, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    (carpeta / "index.html").write_text(f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Editor del blog | SuxtrAI</title>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+</head>
+<body>
+<script src="{SVELTIA}"></script>
+</body>
+</html>
+""", encoding="utf-8")
+    print("  ✓ /panel/editor/")
 
 
 def llms_txt():
@@ -957,6 +1094,16 @@ def main():
         print("  ↪", origen, "→", destino)
     sitemap(paths)
     llms_txt()
+    # Artículos programados o en borrador: si existe una página antigua suya, se quita
+    for a in TODOS_ARTICULOS:
+        if not publicable(a, HOY):
+            viejo = ROOT / "blog" / a["slug"] / "index.html"
+            if viejo.exists():
+                viejo.unlink()
+                viejo.parent.rmdir() if not any(viejo.parent.iterdir()) else None
+                print("  ✗ /blog/" + a["slug"] + "/ (todavía no se publica)")
+    escribir(*pagina_panel())  # fuera del sitemap
+    editor_panel()
     if "--sin-prerender" not in sys.argv:
         print("Pre-renderizando la portada…")
         prerender()

@@ -1,0 +1,56 @@
+# Publicar la web: regenera las páginas cuando cambia el contenido (por ejemplo,
+# al guardar un artículo desde /panel/editor/) y cada mañana, para que los
+# artículos programados salgan solos el día de su fecha.
+name: Publicar la web
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "contenido/**"
+      - "scripts/**"
+      - "assets/blog/subidas/**"
+  schedule:
+    - cron: "5 5 * * *"   # 06:05 en invierno y 07:05 en verano (hora de Madrid)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: publicar-web
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Dependencias
+        run: |
+          pip install markdown pyyaml playwright
+          python -m playwright install --with-deps chromium
+      - name: Portadas que falten
+        run: python scripts/imagenes.py
+      - name: Generar páginas (sin tocar la portada)
+        run: python scripts/build.py --sin-prerender
+      - name: Guardar y publicar si algo ha cambiado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nada que publicar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publicar la web (artículos programados y cambios del panel)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # Los envíos hechos desde una acción no siempre lanzan GitHub Pages: se pide a mano.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "No se pudo pedir la publicación a GitHub Pages; saldrá con el siguiente cambio."

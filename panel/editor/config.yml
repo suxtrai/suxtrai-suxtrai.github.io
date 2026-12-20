@@ -1,0 +1,122 @@
+# Generado por scripts/build.py: no editar a mano.
+backend:
+  name: github
+  repo: suxtrai/suxtrai-suxtrai.github.io
+  branch: main
+site_url: https://suxtrai.es
+display_url: https://suxtrai.es
+locale: es
+media_folder: assets/blog/subidas
+public_folder: /assets/blog/subidas
+collections:
+- name: blog
+  label: Artículos
+  label_singular: Artículo
+  folder: contenido/blog
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  identifier_field: title
+  summary: '{{fecha}} · {{title}}'
+  sortable_fields:
+  - fecha
+  - title
+  preview_path: blog/{{slug}}/
+  fields:
+  - name: title
+    label: Título para Google
+    widget: string
+    hint: Menos de 60 caracteres. Es lo que sale en el buscador.
+  - name: h1
+    label: Titular del artículo
+    widget: string
+    required: false
+    hint: Si lo dejáis vacío se usa el título.
+  - name: fecha
+    label: Fecha de publicación
+    widget: datetime
+    time_format: false
+    format: YYYY-MM-DD
+    date_format: DD/MM/YYYY
+    hint: El artículo sale solo ese día a primera hora.
+  - name: borrador
+    label: Borrador (no publicar todavía)
+    widget: boolean
+    default: true
+  - name: meta
+    label: Descripción para Google
+    widget: text
+    hint: Menos de 155 caracteres.
+  - name: resumen
+    label: Entradilla
+    widget: text
+    hint: Dos frases bajo el titular y en la tarjeta del blog.
+  - name: en_resumen
+    label: En resumen (3 puntos)
+    widget: list
+    field:
+      name: punto
+      label: Punto
+      widget: string
+    required: false
+  - name: servicios
+    label: Servicios relacionados
+    widget: select
+    multiple: true
+    required: false
+    options:
+    - label: Facturas y albaranes
+      value: automatizacion-facturas-albaranes
+    - label: Presupuestos y facturación
+      value: presupuestos-facturas-automaticos
+    - label: Correos y documentos
+      value: correos-y-documentos
+  - name: sectores
+    label: Sectores relacionados
+    widget: select
+    multiple: true
+    required: false
+    options:
+    - label: Obra y construcción
+      value: construccion-reformas
+    - label: Mantenimiento
+      value: talleres-mantenimiento
+    - label: Grúas y transporte
+      value: transporte-gruas
+    - label: Logística y distribución
+      value: distribucion-mayoristas
+    - label: Arquitectura e ingeniería
+      value: arquitectura-ingenieria
+    - label: Limpieza y servicios
+      value: limpieza-servicios
+  - name: etiqueta
+    label: Etiqueta de la portada
+    widget: string
+    required: false
+    hint: Texto pequeño de la imagen para redes, p. ej. GRÚAS Y TRANSPORTE.
+  - name: faq
+    label: Preguntas frecuentes
+    widget: list
+    required: false
+    fields:
+    - name: pregunta
+      label: Pregunta
+      widget: string
+    - name: respuesta
+      label: Respuesta
+      widget: text
+  - name: fuentes
+    label: Fuentes
+    widget: list
+    required: false
+    fields:
+    - name: nombre
+      label: Nombre
+      widget: string
+    - name: url
+      label: Enlace
+      widget: string
+  - name: body
+    label: Texto
+    widget: markdown
