@@ -1,8 +1,9 @@
 """Genera las portadas de los artículos (assets/blog/<slug>.jpg, 1200×630).
 
 Se usan como miniatura en el blog y como imagen al compartir el enlace (og:image).
-Es un paso manual: python3 scripts/imagenes.py  (necesita Playwright con Chromium).
-Después, ejecutad scripts/build.py para que las páginas las enlacen.
+Uso: python3 scripts/imagenes.py  (necesita Playwright con Chromium).
+Solo crea las portadas que faltan; con --todas las vuelve a generar todas.
+La acción «Publicar la web» lo ejecuta sola antes de scripts/build.py.
 """
 import sys
 from html import escape
@@ -11,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from contenido import ARTICULOS  # noqa: E402
+from blog_md import articulos_md  # noqa: E402
 
 # Etiqueta y motivo de cada artículo
 META = {
@@ -24,6 +26,7 @@ META = {
     "plantilla-excel-cruce-albaranes-facturas": ("PLANTILLA GRATUITA", "hoja"),
     "comprobar-factura-proveedor-antes-de-pagar": ("FACTURAS DE PROVEEDOR", "check"),
     "factura-electronica-obligatoria-pymes-bizkaia": ("FACTURA ELECTRÓNICA", "calendario"),
+    "ticketbai-bizkaia-que-se-puede-automatizar": ("TICKETBAI · BIZKAIA", "qr"),
 }
 C = "#5fb6ea"
 DOC = f'<rect x="40" y="20" width="200" height="260" rx="6" fill="none" stroke="{C}" stroke-width="5"/>'
@@ -39,12 +42,16 @@ MOTIVOS = {
     "hoja": f'<g fill="none" stroke="{C}" stroke-width="5" stroke-linecap="round"><rect x="20" y="30" width="250" height="230" rx="6"/><path d="M20 80h250M20 130h250M20 180h250M110 30v230"/><rect x="116" y="136" width="148" height="38" fill="{C}" opacity=".35" stroke="none"/></g>',
     "calendario": f'<g fill="none" stroke="{C}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="50" width="250" height="220" rx="8"/><path d="M20 105h250M80 30v40M210 30v40"/>'
                   f'<path d="M60 150h30M125 150h30M190 150h30M60 200h30M125 200h30"/><rect x="186" y="186" width="40" height="30" fill="{C}" opacity=".5" stroke="none"/></g>',
+    "qr": f'<g fill="{C}"><rect x="20" y="20" width="90" height="90" rx="4" fill="none" stroke="{C}" stroke-width="10"/><rect x="45" y="45" width="40" height="40"/>'
+          f'<rect x="170" y="20" width="90" height="90" rx="4" fill="none" stroke="{C}" stroke-width="10"/><rect x="195" y="45" width="40" height="40"/>'
+          f'<rect x="20" y="170" width="90" height="90" rx="4" fill="none" stroke="{C}" stroke-width="10"/><rect x="45" y="195" width="40" height="40"/>'
+          f'<rect x="140" y="140" width="28" height="28"/><rect x="190" y="160" width="28" height="28"/><rect x="232" y="140" width="28" height="28"/><rect x="150" y="200" width="28" height="28"/><rect x="210" y="220" width="50" height="40"/><rect x="140" y="250" width="40" height="10"/></g>',
     "check": f'<g fill="none" stroke="{C}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="20" width="200" height="260" rx="6"/><path d="M70 90l16 16 30-34M70 160l16 16 30-34M70 230l16 16 30-34M140 92h70M140 162h70M140 232h70"/></g>',
 }
 
 
 def pagina(a):
-    etiqueta, motivo = META[a["slug"]]
+    etiqueta, motivo = META.get(a["slug"], (a.get("etiqueta", "BLOG"), "lista"))
     titulo = a["h1"]
     tam = 62 if len(titulo) <= 48 else 54 if len(titulo) <= 66 else 48
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
@@ -70,9 +77,11 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1200, "height": 630})
-        for a in ARTICULOS:
-            pg.set_content(pagina(a), wait_until="load")
+        for a in list(ARTICULOS) + articulos_md():
             destino = salida / f"{a['slug']}.jpg"
+            if destino.exists() and "--todas" not in sys.argv:
+                continue
+            pg.set_content(pagina(a), wait_until="load")
             pg.screenshot(path=str(destino), type="jpeg", quality=82)
             print(f"  ✓ {destino.name} ({destino.stat().st_size // 1024} KB)")
         b.close()

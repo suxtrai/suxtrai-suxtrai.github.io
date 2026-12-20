@@ -15,12 +15,19 @@ Publicada con GitHub Pages en https://suxtrai.es
 - `robots.txt`, `sitemap.xml` — indexación en Google
 - `chatbot/` — Worker de Cloudflare que da respuestas con IA al chat de la portada (gratis; ver `chatbot/README.md`)
 
+## Blog: panel, programación y estadísticas
+- **Panel:** https://suxtrai.es/panel/ (no se indexa). Calendario de artículos (programados, borradores y publicados) y estadísticas de Umami.
+- **Editor:** https://suxtrai.es/panel/editor/ (Sveltia CMS). Se entra con un token de acceso personal de GitHub con permiso de escritura en «Contents» de este repositorio. Cada artículo se guarda como `contenido/blog/<slug>.md`.
+- **Programación:** un artículo sale si su fecha es hoy o anterior (hora de Madrid) y no es borrador. La acción `.github/workflows/publicar.yml` regenera la web al guardar desde el editor y cada mañana, crea la portada para redes y publica.
+- Los artículos antiguos siguen en `scripts/contenido.py` (con sus figuras propias) y también respetan la fecha.
+- Para la pestaña de estadísticas, poned el enlace para compartir de Umami en `UMAMI_SHARE` (`scripts/build.py`).
+
 ## Cómo contribuir
 1. Crea una rama: `git checkout -b mi-cambio`
 2. Haz tus cambios y pruébalos en local: `python3 -m http.server 8000` → http://localhost:8000
 3. Si has cambiado textos de la portada o de las páginas, regenera:
    ```
-   pip install playwright && playwright install chromium   # solo la primera vez
+   pip install playwright markdown pyyaml && playwright install chromium   # solo la primera vez
    python3 scripts/build.py
    ```
    Los textos de servicios y legales se editan en `scripts/build.py`, no en los HTML generados.
