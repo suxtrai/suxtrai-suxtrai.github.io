@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TicketBAI en Bizkaia: qué controla y qué podéis automatizar</title>
+<meta name="description" content="TicketBAI solo controla las facturas que emitís. Qué se puede automatizar sin tocarlo, en qué se diferencia de Batuz, Verifactu y la factura electrónica, y las multas.">
+<link rel="canonical" href="https://suxtrai.es/blog/ticketbai-bizkaia-que-se-puede-automatizar/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#14171a">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SuxtrAI">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://suxtrai.es/blog/ticketbai-bizkaia-que-se-puede-automatizar/">
+<meta property="og:title" content="TicketBAI en Bizkaia: qué controla y qué podéis automatizar">
+<meta property="og:description" content="TicketBAI solo controla las facturas que emitís. Qué se puede automatizar sin tocarlo, en qué se diferencia de Batuz, Verifactu y la factura electrónica, y las multas.">
+<meta property="og:image" content="https://suxtrai.es/assets/blog/ticketbai-bizkaia-que-se-puede-automatizar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=5">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "TicketBAI en Bizkaia: qué controla, qué no y qué podéis automatizar sin tocarlo", "description": "TicketBAI solo controla las facturas que emitís. Qué se puede automatizar sin tocarlo, en qué se diferencia de Batuz, Verifactu y la factura electrónica, y las multas.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "es", "mainEntityOfPage": "https://suxtrai.es/blog/ticketbai-bizkaia-que-se-puede-automatizar/", "image": "https://suxtrai.es/assets/blog/ticketbai-bizkaia-que-se-puede-automatizar.jpg", "author": {"@type": "Person", "name": "Jon Medina", "url": "https://suxtrai.es/#equipo", "worksFor": {"@id": "https://suxtrai.es/#org"}}, "publisher": {"@type": "Organization", "name": "SuxtrAI", "url": "https://suxtrai.es/", "@id": "https://suxtrai.es/#org", "logo": {"@type": "ImageObject", "url": "https://suxtrai.es/assets/suxtrai-logo.jpg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://suxtrai.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://suxtrai.es/blog/"}, {"@type": "ListItem", "position": 3, "name": "TicketBAI en Bizkaia: qué controla, qué no y qué podéis automatizar sin tocarlo", "item": "https://suxtrai.es/blog/ticketbai-bizkaia-que-se-puede-automatizar/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿TicketBAI afecta a las facturas que recibo de mis proveedores?", "acceptedAnswer": {"@type": "Answer", "text": "No. TicketBAI controla las facturas que emite cada empresa con su programa de facturación. Las facturas de proveedor las controla TicketBAI en el programa del proveedor. Eso sí, en Bizkaia las facturas recibidas se anotan en el LROE (modelo 240 para sociedades, 140 para autónomos)."}}, {"@type": "Question", "name": "Si automatizo la lectura de facturas de proveedor, ¿necesito un programa homologado para TicketBAI?", "acceptedAnswer": {"@type": "Answer", "text": "No. Leer, comprobar y ordenar facturas recibidas no es emitir facturas, así que no hace falta un software garante. El software garante solo es obligatorio para el programa con el que emitís vuestras facturas."}}, {"@type": "Question", "name": "¿Verifactu me afecta si mi empresa está en Bizkaia?", "acceptedAnswer": {"@type": "Answer", "text": "No. Verifactu es el sistema de la Agencia Tributaria para el territorio común. Si vuestro domicilio fiscal está en Bizkaia, Gipuzkoa o Álava, lo que se os aplica es TicketBAI."}}, {"@type": "Question", "name": "¿Puedo hacer las facturas en Word o en Excel?", "acceptedAnswer": {"@type": "Answer", "text": "No desde que TicketBAI es obligatorio. Cada factura tiene que salir de un programa de facturación garante, que la firma, la encadena con la anterior, le añade el código TicketBAI y el QR y envía el registro a la Hacienda Foral."}}, {"@type": "Question", "name": "Me he equivocado en una factura ya emitida. ¿La puedo borrar y hacerla de nuevo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Las facturas quedan encadenadas y borrar o modificar una deja rastro. Lo correcto es emitir una factura rectificativa desde el mismo programa."}}]}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="adb6b538-9ae7-48ce-9cd4-6067065a8fb9" data-domains="suxtrai.es,www.suxtrai.es"></script>
+<script>
+/* Eventos de Umami: dónde está el botón (zona) y clics en el correo y las redes. */
+(function () {
+  function zona(el) {
+    if (el.closest('.site-header')) return 'cabecera';
+    if (el.closest('.site-footer')) return 'pie';
+    if (el.closest('.cta-band')) return 'banda-final';
+    if (el.closest('.page-hero')) return 'inicio-pagina';
+    return 'contenido';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-umami-event]').forEach(function (a) {
+      a.setAttribute('data-umami-event-zona', zona(a));
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !window.umami) return;
+    var h = (a.getAttribute('href') || '').toLowerCase(), ev = null;
+    if (h.indexOf('mailto:') === 0) ev = 'clic-correo';
+    else if (h.indexOf('linkedin.com') > -1) ev = 'clic-red-linkedin';
+    else if (h.indexOf('instagram.com') > -1) ev = 'clic-red-instagram';
+    else if (h.indexOf('tiktok.com') > -1) ev = 'clic-red-tiktok';
+    else if (/\/\/(www\.)?(x|twitter)\.com/.test(h)) ev = 'clic-red-x';
+    if (ev) window.umami.track(ev, { zona: zona(a) });
+  }, true);
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header"><div class="bar">
+<a class="logo" href="/" aria-label="SuxtrAI, inicio"><img src="/assets/isotipo.svg" alt="" width="30" height="32"><span>suxtr<span>AI</span></span></a>
+<nav class="site-nav" aria-label="Principal">
+<a href="/automatizacion-back-office/" class="hide-sm">Back office con IA</a>
+<a href="/servicios/" class="hide-sm">Servicios</a>
+<a href="/sectores/" class="hide-sm">Sectores</a>
+<a href="/blog/" class="hide-sm">Blog</a>
+<a href="/#contacto" class="cta" data-umami-event="cta-hablemos">Hablemos</a>
+</nav>
+</div></header>
+<main id="contenido">
+<div class="page-hero"><div class="inner">
+<div class="crumbs"><a href="/">Inicio</a> / <a href="/blog/">Blog</a></div>
+<h1>TicketBAI en Bizkaia: qué controla, qué no y qué podéis automatizar sin tocarlo</h1>
+<p class="lead">TicketBAI solo afecta a las facturas que emitís. Os contamos qué controla, cómo encaja con Batuz, Verifactu y la factura electrónica, qué multas hay y qué parte del papeleo se puede automatizar sin tocarlo.</p>
+<p class="updated" style="color:#9aa3ad;margin-top:18px">Por Jon Medina · Publicado el 22 de diciembre de 2026</p>
+</div></div>
+<section class="article"><div class="inner">
+<div class="tldr"><p class="label">En resumen</p><ul><li>TicketBAI solo controla las facturas que emitís: tienen que salir de un programa garante que las firma, las encadena y las envía a la Hacienda Foral.</li><li>Las facturas de proveedor, los albaranes, los presupuestos y los correos quedan fuera. Las recibidas, eso sí, se anotan en el LROE de Batuz.</li><li>Se puede automatizar todo lo que prepara datos, siempre que la factura se siga emitiendo desde vuestro programa TicketBAI.</li></ul></div>
+
+<p>Cuando hablamos con empresas de Bizkaia sobre automatizar facturas y albaranes, casi siempre sale la misma duda: «¿Esto no nos va a dar problemas con TicketBAI?». Es lógico. TicketBAI llegó con prisas, con programas nuevos y con multas serias, y nadie quiere volver a tocar la facturación.</p>
+<p>La respuesta corta es que TicketBAI solo controla una parte del papeleo: las facturas que emitís. Todo lo demás (las facturas de proveedor, los albaranes, los presupuestos, los correos) queda fuera, y es justo donde más horas se pierden. Aquí os contamos dónde está la línea.</p>
+<h2>Qué es TicketBAI, en tres líneas</h2>
+<p>TicketBAI es el sistema de las tres Haciendas Forales vascas para controlar la facturación. Cada factura que emite una empresa o un autónomo con domicilio fiscal en Euskadi tiene que salir de un programa de facturación garante (homologado), que hace cuatro cosas:</p>
+<ul>
+<li><strong>Firma la factura</strong> electrónicamente.</li>
+<li><strong>La encadena con la anterior</strong>, de modo que no se puede borrar ni cambiar una sin dejar rastro.</li>
+<li><strong>Le añade un código TicketBAI y un QR</strong>, con el que el cliente puede comprobarla en la web de la Hacienda Foral.</li>
+<li><strong>Envía el registro a Hacienda</strong> en el momento de emitirla.</li>
+</ul>
+<p>En Bizkaia, TicketBAI forma parte de Batuz, que añade el LROE (Libro Registro de Operaciones Económicas) y los borradores de IVA, IRPF y Sociedades que prepara Hacienda. La Norma Foral 8/2023 lo implantó por tramos entre enero de 2024 y enero de 2026. Desde el 1 de enero de 2026 lo tienen que cumplir todas las empresas y autónomos de Bizkaia, salvo los pocos casos exonerados.</p>
+<figure class="fig"><svg viewBox="-10 -10 620 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema: TicketBAI controla las facturas emitidas desde el programa garante; facturas de proveedor, albaranes, presupuestos y correos se pueden automatizar sin tocarlo"><defs><marker id="ab-tbai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#10699f"/></marker><marker id="ag-tbai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5f6770"/></marker><marker id="ar-tbai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker><marker id="av-tbai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a7f3c"/></marker></defs><rect x="0" y="0" width="270" height="250" rx="0" fill="#fff" stroke="#d6d6d6" stroke-width="1"/><rect x="0" y="0" width="270" height="44" rx="0" fill="#14171a" stroke="#14171a" stroke-width="1"/><text x="135" y="28" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing=".06em">LO QUE CONTROLA TICKETBAI</text><rect x="35" y="62" width="200" height="46" rx="0" fill="#f3f6f9" stroke="#3d444c" stroke-width="1.5"/><text x="135" y="81" font-size="15" font-weight="600" fill="#14171a" text-anchor="middle" >Vuestra factura</text><text x="135" y="100" font-size="15" font-weight="600" fill="#14171a" text-anchor="middle" >a un cliente</text><line x1="135" y1="109" x2="135" y2="122" stroke="#3d444c" stroke-width="2" marker-end="url(#ag-tbai)"/><rect x="35" y="124" width="200" height="46" rx="0" fill="#f3f6f9" stroke="#3d444c" stroke-width="1.5"/><text x="135" y="143" font-size="15" font-weight="600" fill="#14171a" text-anchor="middle" >Programa garante:</text><text x="135" y="162" font-size="15" font-weight="600" fill="#14171a" text-anchor="middle" >firma, encadena y QR</text><line x1="135" y1="171" x2="135" y2="184" stroke="#3d444c" stroke-width="2" marker-end="url(#ag-tbai)"/><rect x="35" y="186" width="200" height="46" rx="0" fill="#f3f6f9" stroke="#3d444c" stroke-width="1.5"/><text x="135" y="205" font-size="15" font-weight="600" fill="#14171a" text-anchor="middle" >Hacienda Foral</text><text x="135" y="224" font-size="15" font-weight="600" fill="#14171a" text-anchor="middle" >recibe el registro</text><rect x="330" y="0" width="270" height="250" rx="0" fill="#fff" stroke="#10699f" stroke-width="1"/><rect x="330" y="0" width="270" height="44" rx="0" fill="#10699f" stroke="#10699f" stroke-width="1"/><text x="465" y="28" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing=".06em">LO QUE PODÉIS AUTOMATIZAR</text><path d="M350 70l6 6 12-12" fill="none" stroke="#1a7f3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="380" y="76" font-size="16" font-weight="500" fill="#14171a" text-anchor="start" >Facturas de proveedor</text><path d="M350 104l6 6 12-12" fill="none" stroke="#1a7f3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="380" y="110" font-size="16" font-weight="500" fill="#14171a" text-anchor="start" >Cruce con albaranes</text><path d="M350 138l6 6 12-12" fill="none" stroke="#1a7f3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="380" y="144" font-size="16" font-weight="500" fill="#14171a" text-anchor="start" >Registro para el LROE</text><path d="M350 172l6 6 12-12" fill="none" stroke="#1a7f3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="380" y="178" font-size="16" font-weight="500" fill="#14171a" text-anchor="start" >Presupuestos y partes</text><path d="M350 206l6 6 12-12" fill="none" stroke="#1a7f3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="380" y="212" font-size="16" font-weight="500" fill="#14171a" text-anchor="start" >Correos y documentos</text><path d="M465 252 V272 H135 V256" fill="none" stroke="#10699f" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ab-tbai)"/><text x="300" y="300" font-size="15" font-weight="600" fill="#10699f" text-anchor="middle" >Datos preparados → la factura sale de vuestro programa</text></svg><figcaption>TicketBAI solo mira la factura que emitís. Todo lo que pasa antes (y las facturas que recibís) se puede automatizar sin tocarlo.</figcaption></figure>
+<h2>Lo que TicketBAI controla y lo que no</h2>
+<p>TicketBAI mira <strong>las facturas que emitís</strong>: las que hacéis a vuestros clientes. No entra en cómo trabajáis por dentro.</p>
+<ul>
+<li><strong>Facturas emitidas:</strong> sí. Tienen que salir del programa garante, con su código y su QR.</li>
+<li><strong>Facturas de proveedor (recibidas):</strong> no. Esas ya pasaron por el TicketBAI del proveedor. Vosotros solo tenéis que registrarlas en el LROE.</li>
+<li><strong>Albaranes, partes de trabajo y presupuestos:</strong> no. No son facturas.</li>
+<li><strong>Correos, pedidos y documentos de obra:</strong> no.</li>
+</ul>
+<p>Hay un matiz importante: aunque TicketBAI no mire las facturas recibidas, Batuz sí. En Bizkaia las sociedades presentan el LROE con el modelo 240, que incluye un apartado de facturas y gastos recibidos, y los autónomos con el modelo 140. Los plazos habituales son el 25 de abril, julio y octubre y el 31 de enero, aunque cada empresa tiene su periodicidad. Es decir: las facturas de proveedor tienen que estar ordenadas y bien anotadas, pero cómo las leáis, las comprobéis o las archivéis es cosa vuestra.</p>
+<h2>TicketBAI, Batuz, Verifactu y factura electrónica: quién es quién</h2>
+<p>En los últimos meses han salido tantos nombres que es fácil mezclarlos. Así quedan para una pyme de Bizkaia:</p>
+<div class="tablewrap"><table class="cmp">
+<thead><tr><th>Sistema</th><th>Qué controla</th><th>¿Os afecta en Bizkaia?</th><th>Desde cuándo</th></tr></thead>
+<tbody>
+<tr><th>TicketBAI</th><td>Las facturas que emitís, a través de un programa garante</td><td class="si">Sí</td><td>Obligatorio para todos desde el 1 de enero de 2026</td></tr>
+<tr><th>Batuz (LROE)</th><td>El libro de facturas emitidas y recibidas, gastos e ingresos</td><td class="si">Sí</td><td>Con el mismo calendario que TicketBAI</td></tr>
+<tr><th>Verifactu</th><td>Lo mismo que TicketBAI, pero de la Agencia Tributaria</td><td class="no">No: es para el territorio común</td><td>Aplazado al 6 de octubre de 2028</td></tr>
+<tr><th>Factura electrónica entre empresas</th><td>Cómo se envía la factura de una empresa a otra, en formato estructurado</td><td class="si">Sí, adaptada con las Haciendas Forales</td><td>Octubre de 2027 (más de 8 M€) y octubre de 2028 (resto)</td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:#5f6770">Verifactu: fecha del Real Decreto-ley 43/2026, pendiente de convalidación. Factura electrónica: Orden HAC/1028/2026.</p>
+<p>La factura electrónica es lo que viene ahora, y la explicamos con detalle en <a href="/blog/factura-electronica-obligatoria-pymes-bizkaia/">qué cambia con la factura electrónica obligatoria para una pyme de Bizkaia</a>.</p>
+<div class="callout cuidado"><p class="t">Lo que nunca hay que hacer</p><p>Emitir facturas fuera del programa garante o «arreglar» una factura ya emitida. Si hay un error, se hace una rectificativa.</p></div>
+<h2>Las multas</h2>
+<p>El régimen sancionador de TicketBAI en Bizkaia es duro, y conviene conocerlo para no tomárselo a la ligera. Según el resumen de la Cámara de Comercio de Bilbao:</p>
+<ul>
+<li><strong>No usar un programa TicketBAI:</strong> el 20 % de la cifra de negocio del año anterior, con un mínimo de 20.000 €. Si se repite, el 30 %, con un mínimo de 30.000 €.</li>
+<li><strong>Fallos puntuales</strong> que afecten a menos del 2 % de las operaciones: 2.000 € por cada operación.</li>
+<li><strong>Manipular el programa o borrar registros:</strong> el 20 % de la cifra de negocio, con un mínimo de 40.000 €. Si se repite, el 30 %, con un mínimo de 60.000 €.</li>
+<li>Si se acepta la sanción y se paga en plazo, se reduce un 30 %.</li>
+</ul>
+<p>Todas estas multas tienen que ver con cómo emitís y registráis vuestras facturas. Ninguna depende de cómo leáis una factura de proveedor o de si apuntáis un albarán a mano o con un programa.</p>
+<h2>Qué podéis automatizar sin tocar TicketBAI</h2>
+<p>La regla es sencilla: <strong>la automatización prepara los datos y vuestro programa TicketBAI emite la factura</strong>. Mientras se respete eso, hay mucho margen:</p>
+<ol>
+<li><strong>Leer las facturas de proveedor</strong> que llegan en PDF, en papel o por correo, y sacar sus datos sin teclear.</li>
+<li><strong><a href="/blog/cruzar-albaranes-con-facturas/">Cruzarlas con los albaranes</a></strong> y con los precios pactados, y avisar solo de lo que no cuadra.</li>
+<li><strong>Dejar las facturas recibidas listas para el LROE</strong>, con proveedor, base, IVA y fecha bien anotados, para que la gestoría no tenga que perseguir papeles a final de trimestre.</li>
+<li><strong><a href="/blog/imputar-albaranes-a-obra/">Apuntar cada albarán a su obra</a></strong> o a su servicio desde el primer día.</li>
+<li><strong>Preparar presupuestos y partes de trabajo</strong> para que, cuando toque facturar, la factura se haga en vuestro programa TicketBAI con todo ya rellenado.</li>
+<li><strong>Ordenar los correos</strong> con facturas, pedidos y documentos, y archivarlos donde toca.</li>
+</ol>
+<p>Ninguna de estas tareas emite facturas ni toca el encadenamiento, así que TicketBAI no cambia nada. Y son las que más horas se comen en una oficina de obra, de grúas o de mantenimiento.</p>
+<h2>Lo que no se debe automatizar por fuera</h2>
+<ul>
+<li><strong>Generar facturas fuera de vuestro programa garante.</strong> Una factura hecha con una plantilla, con un script o con cualquier herramienta que no sea TicketBAI incumple la norma, aunque los datos estén bien.</li>
+<li><strong>Corregir o borrar facturas ya emitidas.</strong> Si hay un error, se hace una factura rectificativa en el mismo programa. Nunca se «arregla» la original.</li>
+<li><strong>Enviar datos a Hacienda por vuestra cuenta</strong> saltándoos el programa o la gestoría.</li>
+</ul>
+<h2>Cinco preguntas para cualquier proveedor de automatización</h2>
+<p>Sea quien sea (nosotros incluidos), antes de contratar nada que toque vuestros documentos preguntad esto:</p>
+<ol>
+<li>¿Vuestra herramienta emite facturas o solo prepara datos? Si las emite, ¿está dada de alta como software garante TicketBAI?</li>
+<li>¿Toca algo de lo que ya lleva nuestro programa de facturación o nuestra gestoría?</li>
+<li>¿Dónde se guardan nuestros documentos y quién puede verlos?</li>
+<li>¿Qué pasa cuando la herramienta no está segura de un dato? ¿Lo marca para revisión o lo da por bueno?</li>
+<li>¿Podemos probarlo antes con nuestros propios albaranes y facturas, incluidos los peores?</li>
+</ol>
+<h2>En SuxtrAI lo hacemos así</h2>
+<p>Lo que montamos nunca emite facturas ni toca vuestro programa TicketBAI ni lo que lleva la gestoría. Leemos los documentos que ya tenéis, los cruzamos y os enseñamos lo que no cuadra. La factura la seguís haciendo donde siempre. Lo tenéis explicado en <a href="/servicios/automatizacion-facturas-albaranes/">facturas y albaranes de proveedor</a> y en <a href="/servicios/presupuestos-facturas-automaticos/">presupuestos y facturación</a>.</p>
+<p>Si queréis verlo con vuestros documentos, <a href="/#contacto">hablamos</a>.</p>
+<p><em>Este artículo es informativo y recoge la normativa a diciembre de 2026. Para cualquier duda sobre vuestras obligaciones fiscales, consultad con vuestra gestoría.</em></p>
+
+<div class="fuentes"><p class="label">Fuentes</p><ul><li><a href="https://www.batuz.eus/" rel="noopener" target="_blank">Batuz: web oficial de la Hacienda Foral de Bizkaia</a></li><li><a href="https://www.camarabilbao.com/retail/ticketbai-bizkaia-posibles-multas-adaptarse-normativa-202505270800/" rel="noopener" target="_blank">Cámara de Comercio de Bilbao: posibles multas por no adaptarse a TicketBAI (mayo de 2025)</a></li><li><a href="https://www.euskadi.eus/contenidos/informacion/zergak70/es_def/adjuntos/Zergak_Art1_Egia_CAST.pdf" rel="noopener" target="_blank">Revista Zergak (Gobierno Vasco), n.º 70: implantación de Batuz según la Norma Foral 8/2023</a></li><li><a href="https://www.wolterskluwer.com/es-es/expert-insights/modelo-240-bizkaia-que-es-y-como-presentarlo" rel="noopener" target="_blank">Wolters Kluwer: qué es el modelo 240 de Bizkaia y qué incluye</a></li><li><a href="https://factura365.es/blog/verifactu-2028-real-decreto-ley-43-2026" rel="noopener" target="_blank">Factura365: Verifactu aplazado al 6 de octubre de 2028 (Real Decreto-ley 43/2026)</a></li></ul></div>
+</div></section>
+<section><div class="inner">
+<p class="eyebrow">Preguntas frecuentes</p>
+<h2>Dudas habituales</h2>
+<details><summary>¿TicketBAI afecta a las facturas que recibo de mis proveedores?</summary><p>No. TicketBAI controla las facturas que emite cada empresa con su programa de facturación. Las facturas de proveedor las controla TicketBAI en el programa del proveedor. Eso sí, en Bizkaia las facturas recibidas se anotan en el LROE (modelo 240 para sociedades, 140 para autónomos).</p></details><details><summary>Si automatizo la lectura de facturas de proveedor, ¿necesito un programa homologado para TicketBAI?</summary><p>No. Leer, comprobar y ordenar facturas recibidas no es emitir facturas, así que no hace falta un software garante. El software garante solo es obligatorio para el programa con el que emitís vuestras facturas.</p></details><details><summary>¿Verifactu me afecta si mi empresa está en Bizkaia?</summary><p>No. Verifactu es el sistema de la Agencia Tributaria para el territorio común. Si vuestro domicilio fiscal está en Bizkaia, Gipuzkoa o Álava, lo que se os aplica es TicketBAI.</p></details><details><summary>¿Puedo hacer las facturas en Word o en Excel?</summary><p>No desde que TicketBAI es obligatorio. Cada factura tiene que salir de un programa de facturación garante, que la firma, la encadena con la anterior, le añade el código TicketBAI y el QR y envía el registro a la Hacienda Foral.</p></details><details><summary>Me he equivocado en una factura ya emitida. ¿La puedo borrar y hacerla de nuevo?</summary><p>No. Las facturas quedan encadenadas y borrar o modificar una deja rastro. Lo correcto es emitir una factura rectificativa desde el mismo programa.</p></details>
+</div></section>
+<section><div class="inner"><p class="eyebrow">Para aplicarlo</p><div class="grid"><a class="card" href="/servicios/automatizacion-facturas-albaranes/"><span class="num">Servicio</span><h3>Programa para cruzar albaranes y facturas con IA</h3><p>Lectura automática de facturas y albaranes de proveedor y cruce entre ambos para detectar diferencias.</p><span class="more">Ver servicio →</span></a><a class="card" href="/servicios/presupuestos-facturas-automaticos/"><span class="num">Servicio</span><h3>Presupuestos y facturas automáticos</h3><p>Presupuestos y facturas creados a partir de los datos de vuestro trabajo, sin pasarlos a mano.</p><span class="more">Ver servicio →</span></a><a class="card" href="/sectores/construccion-reformas/"><span class="num">Sector</span><h3>Obra y construcción</h3><p>Albaranes por obra, cruce con facturas, certificaciones y presupuestos desde mediciones.</p><span class="more">Ver sector →</span></a><a class="card" href="/sectores/transporte-gruas/"><span class="num">Sector</span><h3>Grúas y transporte</h3><p>Partes de servicio, kilómetros y esperas convertidos en facturas sin teclear.</p><span class="more">Ver sector →</span></a><a class="card" href="/sectores/talleres-mantenimiento/"><span class="num">Sector</span><h3>Mantenimiento</h3><p>Partes, órdenes de trabajo, contratos y recambios al día.</p><span class="more">Ver sector →</span></a></div></div></section>
+<section class="cta-band"><div class="inner">
+<h2>¿Queréis automatizarlo?</h2>
+<p>Os enseñamos cómo funcionaría con vuestros propios documentos.</p>
+<p><a class="btn btn-light" href="/#contacto" data-umami-event="cta-servicio">Contadnos vuestro caso</a></p>
+</div></section>
+<section><div class="inner"><p class="eyebrow">Sigue leyendo</p><div class="grid"><a class="card" href="/blog/factura-electronica-obligatoria-pymes-bizkaia/"><img class="thumb" src="/assets/blog/factura-electronica-obligatoria-pymes-bizkaia.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"><h3>Factura electrónica obligatoria entre empresas: qué cambia para una pyme de Bizkaia y cómo prepararse</h3><p>Las fechas de la factura electrónica entre empresas, qué cambia al recibir facturas de proveedor y cinco pasos para prepararse, con lo que se sabe del encaje con TicketBAI.</p><span class="more">Leer →</span></a><a class="card" href="/blog/cruzar-albaranes-con-facturas/"><img class="thumb" src="/assets/blog/cruzar-albaranes-con-facturas.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"><h3>Cómo cruzar albaranes con facturas de proveedor sin hacerlo a mano</h3><p>Por qué conviene cruzar albaranes con facturas, qué errores se detectan, cómo organizarlo en una hoja de cálculo y cuándo compensa automatizarlo.</p><span class="more">Leer →</span></a><a class="card" href="/blog/tareas-administrativas-automatizar-pyme/"><img class="thumb" src="/assets/blog/tareas-administrativas-automatizar-pyme.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"><h3>7 tareas administrativas que una pyme puede automatizar con IA</h3><p>De la lectura de facturas a los informes semanales: dónde está el tiempo de la oficina y qué parte se puede automatizar ya.</p><span class="more">Leer →</span></a></div></div></section>
+</main>
+<footer class="site-footer">
+<div class="cols">
+<div><a class="logo" href="/" aria-label="SuxtrAI, inicio"><img src="/assets/isotipo.svg" alt="" width="30" height="32"><span>suxtr<span>AI</span></span></a><p style="margin:14px 0 0;max-width:34ch">Automatización del back office con IA: facturas, albaranes y presupuestos sin teclear. Desde Bizkaia para toda España.</p></div>
+<div><p class="fh">Servicios</p><a href="/servicios/automatizacion-facturas-albaranes/">Facturas y albaranes</a><a href="/servicios/presupuestos-facturas-automaticos/">Presupuestos y facturación</a><a href="/servicios/correos-y-documentos/">Correos y documentos</a></div>
+<div><p class="fh">Back office</p><a href="/automatizacion-back-office/">Back office con IA</a><a href="/sectores/construccion-reformas/">Obra y construcción</a><a href="/sectores/talleres-mantenimiento/">Mantenimiento</a><a href="/sectores/transporte-gruas/">Grúas y transporte</a><a href="/sectores/distribucion-mayoristas/">Logística y distribución</a><a href="/sectores/arquitectura-ingenieria/">Arquitectura e ingeniería</a><a href="/sectores/limpieza-servicios/">Limpieza y servicios</a><a href="/blog/">Blog</a></div>
+<div><p class="fh">Empresa</p><a href="/#metodo">Cómo trabajamos</a><a href="/#equipo">Equipo</a><a href="/#faq">Preguntas frecuentes</a></div>
+<div><p class="fh">Contacto</p><a href="mailto:contact@suxtrai.es">contact@suxtrai.es</a><a href="/#contacto">Formulario</a><a href="https://www.linkedin.com/company/suxtrai/" rel="noopener" target="_blank">LinkedIn</a><span>Bizkaia · España</span></div>
+</div>
+<div class="legal-bar"><span>© 2026 SuxtrAI</span><span><a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a></span></div>
+</footer>
+</body>
+</html>
