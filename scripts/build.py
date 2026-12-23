@@ -258,8 +258,7 @@ def fecha_corta(iso):
 
 
 def menu_blog():
-    """Enlaces del desplegable «Blog» de la barra superior: los artículos más recientes ya publicados.
-    Se usa en las páginas interiores y también se copia dentro de la portada (actualizar_menu_portada)."""
+    """Desplegable «Blog» de la barra superior: los artículos más recientes ya publicados."""
     recientes = sorted(ARTICULOS, key=lambda x: x["fecha"], reverse=True)[:5]
     items = "".join(
         f'<a href="/blog/{a["slug"]}/"><span class="suxtr-drop-d">{fecha_corta(a["fecha"])}</span>'
@@ -268,34 +267,50 @@ def menu_blog():
             + '<a href="/blog/" class="suxtr-drop-all">Ver todos los artículos →</a>')
 
 
+def menu_sectores():
+    """Desplegable «Sectores»: una página por sector y, para el resto, la de back office con IA."""
+    items = "".join(f'<a href="/sectores/{s["slug"]}/"><span class="suxtr-drop-t">{E(s["nav"])}</span></a>' for s in SECTORES)
+    return ('<span class="suxtr-drop-h">Por sector</span>' + items
+            + f'<a href="{BACKOFFICE["path"]}"><span class="suxtr-drop-d">¿Otro sector?</span>'
+            '<span class="suxtr-drop-t">Back office con IA para cualquier empresa</span></a>'
+            + '<a href="/sectores/" class="suxtr-drop-all">Ver todos los sectores →</a>')
+
+
+MENUS = {"blog": menu_blog, "sectores": menu_sectores}
+FLECHA = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'
+
+
 def actualizar_menu_portada():
-    """Rellena el desplegable «Blog» de la barra de la portada con los últimos artículos publicados."""
+    """Rellena los desplegables «Sectores» y «Blog» de la barra de la portada (index.html)."""
     idx = ROOT / "index.html"
     src = idx.read_text(encoding="utf-8")
-    nuevo, n = re.subn(r'(<div[^>]*class="suxtr-drop"[^>]*>).*?(</div>)',
-                       lambda m: m.group(1) + menu_blog() + m.group(2), src, flags=re.S)
+    nuevo, n = re.subn(r'(<div[^>]*data-menu="(\w+)"[^>]*>).*?(</div>)',
+                       lambda m: m.group(1) + MENUS[m.group(2)]() + m.group(3), src, flags=re.S)
     if n:
         idx.write_text(nuevo, encoding="utf-8")
-        print("  ✓ menú del blog en la portada")
+        print("  ✓ menús de la barra en la portada")
 
 
 def barra(path):
-    """Barra superior de las páginas interiores: la misma que la portada (logo, enlaces, «Hablemos»),
-    sin el menú hamburguesa. Los apartados de la portada (Método, Equipo, FAQ) llevan a la portada."""
-    def enlace(href, texto, seccion=None):
-        actual = ' aria-current="page"' if seccion and path.startswith(seccion) else ""
-        return f'<a href="{href}"{actual}>{texto}</a>'
-    blog_actual = ' aria-current="page"' if path.startswith("/blog/") else ""
+    """Barra superior de las páginas interiores: la misma que la portada, sin el menú hamburguesa.
+    Primero los apartados de la portada (en el orden en que aparecen), luego las páginas con desplegable."""
+    def desplegable(href, texto, clave, actual):
+        cur = ' aria-current="page"' if actual else ""
+        return (f'<div class="suxtr-nav-drop"><a href="{href}"{cur} aria-haspopup="true">{texto}{FLECHA}</a>'
+                f'<div class="suxtr-drop" data-menu="{clave}">{MENUS[clave]()}</div></div>')
+    en_sectores = path.startswith("/sectores/") or path == BACKOFFICE["path"]
     return f"""<div class="suxtr-progress" aria-hidden="true"><div id="suxtr-progress"></div></div>
 <header id="suxtr-nav" class="suxtr-nav" data-tint="0" data-theme="dark">
 <a href="/" class="suxtr-logo" aria-label="SuxtrAI, inicio">{LOGO_NAV}</a>
 <nav class="suxtr-nav-links" aria-label="Principal">
-{enlace("/servicios/", "Servicios", "/servicios/")}
-{enlace("/sectores/", "Sectores", "/sectores/")}
-{enlace("/#metodo", "Método")}
-{enlace("/#equipo", "Equipo")}
-<div class="suxtr-nav-drop"><a href="/blog/"{blog_actual} aria-haspopup="true">Blog<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><div class="suxtr-drop">{menu_blog()}</div></div>
-{enlace("/#faq", "FAQ")}
+<a href="/#servicios">Servicios</a>
+<a href="/#calculadora" class="suxtr-nav-opt">Ahorro</a>
+<a href="/#metodo">Método</a>
+<a href="/#equipo">Equipo</a>
+<a href="/#faq" class="suxtr-nav-opt">FAQ</a>
+<span class="suxtr-nav-div" aria-hidden="true"></span>
+{desplegable("/sectores/", "Sectores", "sectores", en_sectores)}
+{desplegable("/blog/", "Blog", "blog", path.startswith("/blog/"))}
 </nav>
 <div class="suxtr-nav-actions"><a href="/#contacto" class="suxtr-nav-cta" data-umami-event="cta-hablemos">Hablemos</a></div>
 </header>

@@ -68,7 +68,11 @@ img { max-width: 100%; height: auto; }
 .suxtr-nav[data-theme="light"] .suxtr-nav-cta { background: #14171a; border-color: #14171a; color: #ffffff; }
 .suxtr-nav[data-theme="light"] .suxtr-nav-cta:hover { background: #2f9be0; border-color: #2f9be0; color: #ffffff; }
 
-/* Desplegable «Blog» de la barra: últimos artículos (lo rellena scripts/build.py) */
+/* Separador entre los apartados de la portada y las páginas con desplegable */
+.suxtr-nav-div { width: 1px; height: 18px; background: rgba(255,255,255,.22); flex: none; }
+.suxtr-nav[data-theme="light"] .suxtr-nav-div { background: rgba(20,23,26,.18); }
+@media (max-width: 1100px) { .suxtr-nav-opt { display: none; } }
+/* Desplegables «Sectores» y «Blog» de la barra (los rellena scripts/build.py) */
 .suxtr-nav-drop { position: relative; display: flex; align-items: center; }
 .suxtr-nav-drop > a { display: inline-flex; align-items: center; gap: 5px; }
 .suxtr-nav-drop > a svg { width: 10px; height: 10px; transition: transform .25s ease; }
