@@ -187,12 +187,44 @@ LOGO = ('<a class="logo" href="/" aria-label="SuxtrAI, inicio">'
         '<img src="/assets/isotipo.svg" alt="" width="30" height="32">'
         '<span>suxtr<span>AI</span></span></a>')
 
+# Logo animado de la barra superior: el mismo SVG que usa la portada (index.html)
+LOGO_NAV = '''<svg viewBox="0 0 248 64" aria-hidden="true">
+        <g transform="translate(2 2) scale(.0802) translate(-278 -266)">
+<g fill="none" stroke="#1d99df" stroke-width="24" stroke-linejoin="round" stroke-linecap="butt">
+<path d="M629 330 L629 600" class="suxtr-edge2" pathLength="1" style="animation-delay:0.00s"/>
+<path d="M441 413 L600 596" class="suxtr-edge2" pathLength="1" style="animation-delay:0.05s"/>
+<path d="M337 573 L580 630" class="suxtr-edge2" pathLength="1" style="animation-delay:0.10s"/>
+<path d="M776 411 L695 600" class="suxtr-edge2" pathLength="1" style="animation-delay:0.15s"/>
+<path d="M901 461 L700 596" class="suxtr-edge2" pathLength="1" style="animation-delay:0.20s"/>
+<path d="M633 634 L746 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.25s"/>
+<path d="M927 643 L746 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.30s"/>
+<path d="M895 852 L746 741" class="suxtr-edge2" pathLength="1" style="animation-delay:0.35s"/>
+<path d="M752 923 L738 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.40s"/>
+<path d="M593 953 L638 781 L746 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.45s"/>
+</g>
+<circle cx="629" cy="328" r="50" fill="#1d99df" class="suxtr-node" style="animation-delay:0.00s"/>
+<circle cx="441" cy="413" r="36" fill="#1d99df" class="suxtr-node" style="animation-delay:0.04s"/>
+<circle cx="773" cy="411" r="39" fill="#ffffff" class="suxtr-node" style="animation-delay:0.08s"/>
+<circle cx="901" cy="461" r="41" fill="#1d99df" class="suxtr-node" style="animation-delay:0.12s"/>
+<circle cx="337" cy="575" r="47" fill="#ffffff" class="suxtr-node" style="animation-delay:0.16s"/>
+<circle cx="633" cy="634" r="83" fill="#1d99df" class="suxtr-node" style="animation-delay:0.20s"/>
+<circle cx="746" cy="742" r="58" fill="#1d99df" class="suxtr-node" style="animation-delay:0.24s"/>
+<circle cx="927" cy="643" r="38" fill="#1d99df" class="suxtr-node" style="animation-delay:0.28s"/>
+<circle cx="895" cy="845" r="48" fill="#1d99df" class="suxtr-node" style="animation-delay:0.32s"/>
+<circle cx="760" cy="923" r="38" fill="#ffffff" class="suxtr-node" style="animation-delay:0.36s"/>
+<circle cx="590" cy="953" r="49" fill="#1d99df" class="suxtr-node" style="animation-delay:0.40s"/>
+        </g>
+        <text class="suxtr-word" style="animation-delay:.3s" x="68" y="45" font-family="'Space Grotesk', Helvetica, sans-serif" font-size="42" font-weight="600" letter-spacing="-1.5">
+          <tspan fill="#ffffff">suxtr</tspan><tspan fill="#2f9be0">AI</tspan>
+        </text>
+</svg>'''
+
 
 UMAMI_JS = r'''<script>
 /* Eventos de Umami: dónde está el botón (zona) y clics en el correo y las redes. */
 (function () {
   function zona(el) {
-    if (el.closest('.site-header')) return 'cabecera';
+    if (el.closest('.suxtr-nav')) return 'cabecera';
     if (el.closest('.site-footer')) return 'pie';
     if (el.closest('.cta-band')) return 'banda-final';
     if (el.closest('.page-hero')) return 'inicio-pagina';
@@ -214,6 +246,94 @@ UMAMI_JS = r'''<script>
     else if (/\/\/(www\.)?(x|twitter)\.com/.test(h)) ev = 'clic-red-x';
     if (ev) window.umami.track(ev, { zona: zona(a) });
   }, true);
+})();
+</script>
+'''
+
+
+def fecha_corta(iso):
+    meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+    a, m, d = iso.split("-")
+    return f"{int(d)} {meses[int(m) - 1]} {a}"
+
+
+def menu_blog():
+    """Enlaces del desplegable «Blog» de la barra superior: los artículos más recientes ya publicados.
+    Se usa en las páginas interiores y también se copia dentro de la portada (actualizar_menu_portada)."""
+    recientes = sorted(ARTICULOS, key=lambda x: x["fecha"], reverse=True)[:5]
+    items = "".join(
+        f'<a href="/blog/{a["slug"]}/"><span class="suxtr-drop-d">{fecha_corta(a["fecha"])}</span>'
+        f'<span class="suxtr-drop-t">{E(a["title"])}</span></a>' for a in recientes)
+    return ('<span class="suxtr-drop-h">Últimos artículos</span>' + items
+            + '<a href="/blog/" class="suxtr-drop-all">Ver todos los artículos →</a>')
+
+
+def actualizar_menu_portada():
+    """Rellena el desplegable «Blog» de la barra de la portada con los últimos artículos publicados."""
+    idx = ROOT / "index.html"
+    src = idx.read_text(encoding="utf-8")
+    nuevo, n = re.subn(r'(<div[^>]*class="suxtr-drop"[^>]*>).*?(</div>)',
+                       lambda m: m.group(1) + menu_blog() + m.group(2), src, flags=re.S)
+    if n:
+        idx.write_text(nuevo, encoding="utf-8")
+        print("  ✓ menú del blog en la portada")
+
+
+def barra(path):
+    """Barra superior de las páginas interiores: la misma que la portada (logo, enlaces, «Hablemos»),
+    sin el menú hamburguesa. Los apartados de la portada (Método, Equipo, FAQ) llevan a la portada."""
+    def enlace(href, texto, seccion=None):
+        actual = ' aria-current="page"' if seccion and path.startswith(seccion) else ""
+        return f'<a href="{href}"{actual}>{texto}</a>'
+    blog_actual = ' aria-current="page"' if path.startswith("/blog/") else ""
+    return f"""<div class="suxtr-progress" aria-hidden="true"><div id="suxtr-progress"></div></div>
+<header id="suxtr-nav" class="suxtr-nav" data-tint="0" data-theme="dark">
+<a href="/" class="suxtr-logo" aria-label="SuxtrAI, inicio">{LOGO_NAV}</a>
+<nav class="suxtr-nav-links" aria-label="Principal">
+{enlace("/servicios/", "Servicios", "/servicios/")}
+{enlace("/sectores/", "Sectores", "/sectores/")}
+{enlace("/#metodo", "Método")}
+{enlace("/#equipo", "Equipo")}
+<div class="suxtr-nav-drop"><a href="/blog/"{blog_actual} aria-haspopup="true">Blog<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><div class="suxtr-drop">{menu_blog()}</div></div>
+{enlace("/#faq", "FAQ")}
+</nav>
+<div class="suxtr-nav-actions"><a href="/#contacto" class="suxtr-nav-cta" data-umami-event="cta-hablemos">Hablemos</a></div>
+</header>
+"""
+
+
+NAV_JS = r'''<script>
+/* Barra superior: transparente sobre la cabecera oscura de la página y, al bajar, teñida con el color
+   de la sección que queda detrás (igual que en la portada). También mueve la barra de progreso. */
+(function () {
+  var nav = document.getElementById('suxtr-nav'), bar = document.getElementById('suxtr-progress'), key = '', pend = false;
+  if (!nav) return;
+  function update() {
+    pend = false;
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? Math.min(100, h.scrollTop / max * 100) : 0) + '%';
+    var r = nav.getBoundingClientRect(), y = Math.max(0, r.top + r.height / 2), vw = window.innerWidth;
+    var rgb = null, sobreHero = false, hits = document.elementsFromPoint(4, y);
+    for (var i = 0; i < hits.length && !rgb; i++) {
+      if (nav.contains(hits[i])) continue;
+      if (hits[i].closest('.page-hero')) sobreHero = true;
+      for (var el = hits[i]; el && el !== h; el = el.parentElement) {
+        if (el.offsetWidth < vw * 0.9) continue;
+        var m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+        if (m && (m.length < 4 || +m[3] > 0.5)) { rgb = m.slice(0, 3).map(Number); break; }
+      }
+    }
+    nav.setAttribute('data-tint', sobreHero ? '0' : '1');
+    if (!rgb || rgb.join(',') === key) return;
+    key = rgb.join(',');
+    nav.style.setProperty('--nav-rgb', key);
+    nav.setAttribute('data-theme', (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255 < 0.5 ? 'dark' : 'light');
+  }
+  function pedir() { if (!pend) { pend = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  window.addEventListener('load', pedir);
+  update();
 })();
 </script>
 '''
@@ -251,23 +371,13 @@ def pagina(path, title, meta, cuerpo, schema=None, indexar=True, og_type="websit
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Space+Grotesk:wght@600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6">
 {ld}<script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}" data-domains="suxtrai.es,www.suxtrai.es"></script>
 {UMAMI_JS}</head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="site-header"><div class="bar">
-{LOGO}
-<nav class="site-nav" aria-label="Principal">
-<a href="/automatizacion-back-office/" class="hide-sm">Back office con IA</a>
-<a href="/servicios/" class="hide-sm">Servicios</a>
-<a href="/sectores/" class="hide-sm">Sectores</a>
-<a href="/blog/" class="hide-sm">Blog</a>
-<a href="/#contacto" class="cta" data-umami-event="cta-hablemos">Hablemos</a>
-</nav>
-</div></header>
-<main id="contenido">
+{barra(path)}<main id="contenido">
 {cuerpo}
 </main>
 <footer class="site-footer">
@@ -280,7 +390,7 @@ def pagina(path, title, meta, cuerpo, schema=None, indexar=True, og_type="websit
 </div>
 <div class="legal-bar"><span>© {datetime.date.today().year} SuxtrAI</span><span><a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a></span></div>
 </footer>
-</body>
+{NAV_JS}</body>
 </html>
 """
 
@@ -941,6 +1051,9 @@ def huella(texto):
     texto = re.sub(r"Última actualización: \d{4}-\d{2}-\d{2}", "", texto)
     texto = re.sub(r"© \d{4}", "", texto)
     texto = texto.replace(UMAMI_JS, "")  # los eventos de analítica no cuentan como cambio de contenido
+    # la barra superior tampoco: su desplegable del blog cambia con cada artículo nuevo
+    texto = re.sub(r'<div class="suxtr-drop"[^>]*>.*?</div>', "", texto, flags=re.S)
+    texto = texto.replace(NAV_JS, "")
     texto = re.sub(r"site\.css\?v=\d+", "site.css?v=2", texto)  # subir la versión del CSS no cuenta como cambio de contenido
     return hashlib.sha1(texto.encode("utf-8")).hexdigest()[:16]
 
@@ -1092,6 +1205,7 @@ def main():
         d.parent.mkdir(parents=True, exist_ok=True)
         d.write_text(pagina_redireccion(origen, destino), encoding="utf-8")
         print("  ↪", origen, "→", destino)
+    actualizar_menu_portada()
     sitemap(paths)
     llms_txt()
     # Artículos programados o en borrador: si existe una página antigua suya, se quita

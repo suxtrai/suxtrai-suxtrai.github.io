@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Space+Grotesk:wght@600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=6">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://suxtrai.es/"}, {"@type": "ListItem", "position": 2, "name": "Caso práctico", "item": "https://suxtrai.es/caso-practico/facturar-servicios-de-grua/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es un cliente real?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es una demostración con datos de ejemplo, montada para un tipo de empresa concreto: grúas y asistencia en carretera. Las cifras de esta página no son de ninguna empresa."}}, {"@type": "Question", "name": "¿Sustituye a nuestro ERP o a nuestro programa de contabilidad?", "acceptedAnswer": {"@type": "Answer", "text": "No. No tocamos vuestros sistemas: la herramienta prepara los servicios valorados y los exporta (por ejemplo en CSV o Excel) para que vuestro programa emita la factura como hasta ahora."}}, {"@type": "Question", "name": "¿Y si el conductor no avisa de un extra?", "acceptedAnswer": {"@type": "Answer", "text": "Entonces no hay nada que facturar, y es el riesgo principal de este caso. Por eso la captura tiene que costarle al conductor lo mínimo: un audio o un mensaje, no un formulario."}}]}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="adb6b538-9ae7-48ce-9cd4-6067065a8fb9" data-domains="suxtrai.es,www.suxtrai.es"></script>
@@ -30,7 +30,7 @@
 /* Eventos de Umami: dónde está el botón (zona) y clics en el correo y las redes. */
 (function () {
   function zona(el) {
-    if (el.closest('.site-header')) return 'cabecera';
+    if (el.closest('.suxtr-nav')) return 'cabecera';
     if (el.closest('.site-footer')) return 'pie';
     if (el.closest('.cta-band')) return 'banda-final';
     if (el.closest('.page-hero')) return 'inicio-pagina';
@@ -57,16 +57,48 @@
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="site-header"><div class="bar">
-<a class="logo" href="/" aria-label="SuxtrAI, inicio"><img src="/assets/isotipo.svg" alt="" width="30" height="32"><span>suxtr<span>AI</span></span></a>
-<nav class="site-nav" aria-label="Principal">
-<a href="/automatizacion-back-office/" class="hide-sm">Back office con IA</a>
-<a href="/servicios/" class="hide-sm">Servicios</a>
-<a href="/sectores/" class="hide-sm">Sectores</a>
-<a href="/blog/" class="hide-sm">Blog</a>
-<a href="/#contacto" class="cta" data-umami-event="cta-hablemos">Hablemos</a>
+<div class="suxtr-progress" aria-hidden="true"><div id="suxtr-progress"></div></div>
+<header id="suxtr-nav" class="suxtr-nav" data-tint="0" data-theme="dark">
+<a href="/" class="suxtr-logo" aria-label="SuxtrAI, inicio"><svg viewBox="0 0 248 64" aria-hidden="true">
+        <g transform="translate(2 2) scale(.0802) translate(-278 -266)">
+<g fill="none" stroke="#1d99df" stroke-width="24" stroke-linejoin="round" stroke-linecap="butt">
+<path d="M629 330 L629 600" class="suxtr-edge2" pathLength="1" style="animation-delay:0.00s"/>
+<path d="M441 413 L600 596" class="suxtr-edge2" pathLength="1" style="animation-delay:0.05s"/>
+<path d="M337 573 L580 630" class="suxtr-edge2" pathLength="1" style="animation-delay:0.10s"/>
+<path d="M776 411 L695 600" class="suxtr-edge2" pathLength="1" style="animation-delay:0.15s"/>
+<path d="M901 461 L700 596" class="suxtr-edge2" pathLength="1" style="animation-delay:0.20s"/>
+<path d="M633 634 L746 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.25s"/>
+<path d="M927 643 L746 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.30s"/>
+<path d="M895 852 L746 741" class="suxtr-edge2" pathLength="1" style="animation-delay:0.35s"/>
+<path d="M752 923 L738 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.40s"/>
+<path d="M593 953 L638 781 L746 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.45s"/>
+</g>
+<circle cx="629" cy="328" r="50" fill="#1d99df" class="suxtr-node" style="animation-delay:0.00s"/>
+<circle cx="441" cy="413" r="36" fill="#1d99df" class="suxtr-node" style="animation-delay:0.04s"/>
+<circle cx="773" cy="411" r="39" fill="#ffffff" class="suxtr-node" style="animation-delay:0.08s"/>
+<circle cx="901" cy="461" r="41" fill="#1d99df" class="suxtr-node" style="animation-delay:0.12s"/>
+<circle cx="337" cy="575" r="47" fill="#ffffff" class="suxtr-node" style="animation-delay:0.16s"/>
+<circle cx="633" cy="634" r="83" fill="#1d99df" class="suxtr-node" style="animation-delay:0.20s"/>
+<circle cx="746" cy="742" r="58" fill="#1d99df" class="suxtr-node" style="animation-delay:0.24s"/>
+<circle cx="927" cy="643" r="38" fill="#1d99df" class="suxtr-node" style="animation-delay:0.28s"/>
+<circle cx="895" cy="845" r="48" fill="#1d99df" class="suxtr-node" style="animation-delay:0.32s"/>
+<circle cx="760" cy="923" r="38" fill="#ffffff" class="suxtr-node" style="animation-delay:0.36s"/>
+<circle cx="590" cy="953" r="49" fill="#1d99df" class="suxtr-node" style="animation-delay:0.40s"/>
+        </g>
+        <text class="suxtr-word" style="animation-delay:.3s" x="68" y="45" font-family="'Space Grotesk', Helvetica, sans-serif" font-size="42" font-weight="600" letter-spacing="-1.5">
+          <tspan fill="#ffffff">suxtr</tspan><tspan fill="#2f9be0">AI</tspan>
+        </text>
+</svg></a>
+<nav class="suxtr-nav-links" aria-label="Principal">
+<a href="/servicios/">Servicios</a>
+<a href="/sectores/">Sectores</a>
+<a href="/#metodo">Método</a>
+<a href="/#equipo">Equipo</a>
+<div class="suxtr-nav-drop"><a href="/blog/" aria-haspopup="true">Blog<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><div class="suxtr-drop"><span class="suxtr-drop-h">Últimos artículos</span><a href="/blog/ticketbai-bizkaia-que-se-puede-automatizar/"><span class="suxtr-drop-d">22 dic 2026</span><span class="suxtr-drop-t">TicketBAI en Bizkaia: qué controla y qué podéis automatizar</span></a><a href="/blog/factura-electronica-obligatoria-pymes-bizkaia/"><span class="suxtr-drop-d">17 dic 2026</span><span class="suxtr-drop-t">Factura electrónica obligatoria 2027-2028: guía para pymes de Bizkaia</span></a><a href="/blog/control-costes-por-obra/"><span class="suxtr-drop-d">27 nov 2026</span><span class="suxtr-drop-t">Control de costes por obra: cómo saber lo que llevas gastado</span></a><a href="/blog/imputar-albaranes-a-obra/"><span class="suxtr-drop-d">27 nov 2026</span><span class="suxtr-drop-t">Imputar albaranes a obra: método y errores habituales</span></a><a href="/blog/presupuesto-reforma-desde-visita/"><span class="suxtr-drop-d">27 nov 2026</span><span class="suxtr-drop-t">Presupuesto de reforma: cómo hacerlo rápido tras la visita</span></a><a href="/blog/" class="suxtr-drop-all">Ver todos los artículos →</a></div></div>
+<a href="/#faq">FAQ</a>
 </nav>
-</div></header>
+<div class="suxtr-nav-actions"><a href="/#contacto" class="suxtr-nav-cta" data-umami-event="cta-hablemos">Hablemos</a></div>
+</header>
 <main id="contenido">
 <div class="page-hero"><div class="inner">
 <div class="crumbs"><a href="/">Inicio</a> / Caso práctico</div>
@@ -130,5 +162,39 @@
 </div>
 <div class="legal-bar"><span>© 2026 SuxtrAI</span><span><a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a></span></div>
 </footer>
+<script>
+/* Barra superior: transparente sobre la cabecera oscura de la página y, al bajar, teñida con el color
+   de la sección que queda detrás (igual que en la portada). También mueve la barra de progreso. */
+(function () {
+  var nav = document.getElementById('suxtr-nav'), bar = document.getElementById('suxtr-progress'), key = '', pend = false;
+  if (!nav) return;
+  function update() {
+    pend = false;
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? Math.min(100, h.scrollTop / max * 100) : 0) + '%';
+    var r = nav.getBoundingClientRect(), y = Math.max(0, r.top + r.height / 2), vw = window.innerWidth;
+    var rgb = null, sobreHero = false, hits = document.elementsFromPoint(4, y);
+    for (var i = 0; i < hits.length && !rgb; i++) {
+      if (nav.contains(hits[i])) continue;
+      if (hits[i].closest('.page-hero')) sobreHero = true;
+      for (var el = hits[i]; el && el !== h; el = el.parentElement) {
+        if (el.offsetWidth < vw * 0.9) continue;
+        var m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+        if (m && (m.length < 4 || +m[3] > 0.5)) { rgb = m.slice(0, 3).map(Number); break; }
+      }
+    }
+    nav.setAttribute('data-tint', sobreHero ? '0' : '1');
+    if (!rgb || rgb.join(',') === key) return;
+    key = rgb.join(',');
+    nav.style.setProperty('--nav-rgb', key);
+    nav.setAttribute('data-theme', (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255 < 0.5 ? 'dark' : 'light');
+  }
+  function pedir() { if (!pend) { pend = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  window.addEventListener('load', pedir);
+  update();
+})();
+</script>
 </body>
 </html>
