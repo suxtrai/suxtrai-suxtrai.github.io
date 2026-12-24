@@ -252,7 +252,7 @@ def pagina(path, title, meta, cuerpo, schema=None, indexar=True, og_type="websit
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/site.css?v=6">
 {ld}<script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}" data-domains="suxtrai.es,www.suxtrai.es"></script>
 {UMAMI_JS}</head>
 <body>
@@ -618,15 +618,16 @@ def guias_de(tipo, slug):
             if slug in a.get("relacion", {}).get(tipo, [])]
 
 
-def bloque_guias(arts, titulo="Guías relacionadas"):
+def bloque_guias(arts, titulo="Guías relacionadas", todas=None):
     if not arts:
         return ""
+    mas = f'<p style="margin-top:22px"><a href="{todas}">Ver todos los artículos del sector →</a></p>' if todas else ""
     cards = "".join(
         tarjeta_articulo(a) for a in arts)
     return f'''<section><div class="inner">
 <p class="eyebrow">Guías</p>
 <h2>{E(titulo)}</h2>
-<div class="grid">{cards}</div>
+<div class="grid">{cards}</div>{mas}
 </div></section>'''
 
 
@@ -701,7 +702,7 @@ def pagina_sector(s):
     para = (f'<section><div class="inner"><p class="eyebrow">Para quién</p><h2>Qué empresas entran en {E(s["nav"].lower())}</h2>'
             f'{tipos_html(s)}<p>Y cualquier otra empresa del sector con mucho papeleo. Si la vuestra no aparece, contadnos cómo trabajáis.</p></div></section>\n')
     cuerpo = (hero([("Inicio", "/"), ("Sectores", "/sectores/"), (s["nav"], None)], s["h1"], s["lead"])
-              + para + s["cuerpo"] + bloque_guias(guias_de("sectores", s["slug"]), "Guías para " + s["nav"].lower())
+              + para + s["cuerpo"] + bloque_guias(guias_de("sectores", s["slug"])[:6], "Guías para " + s["nav"].lower(), f"/blog/sectores/{s['slug']}/")
               + bloque_faq(s["faq"]) + cta()
               + f'<section><div class="inner"><p class="eyebrow">Otros sectores</p>{grid_sectores(s["slug"])}</div></section>')
     schema = [
@@ -720,16 +721,43 @@ def fecha_es(iso):
     return f"{int(d)} de {meses[int(m) - 1]} de {a}"
 
 
+def articulos_de_sector(slug):
+    return [a for a in sorted(ARTICULOS, key=lambda x: x["fecha"], reverse=True) if slug in a.get("relacion", {}).get("sectores", [])]
+
+
+def sectores_con_blog():
+    return [s for s in SECTORES if articulos_de_sector(s["slug"])]
+
+
+def filtro_sectores(actual=None):
+    """Fila de sectores del blog: enlaces normales (funcionan sin JavaScript y Google los sigue)."""
+    def chip(texto, url, activo, n=None):
+        num = f' <span class="n">{n}</span>' if n is not None else ""
+        cur = ' aria-current="page"' if activo else ""
+        return f'<a href="{url}"{cur}>{E(texto)}{num}</a>'
+    chips = chip("Todos", "/blog/", actual is None, len(ARTICULOS)) + "".join(
+        chip(s["nav"], f"/blog/sectores/{s['slug']}/", actual == s["slug"], len(articulos_de_sector(s["slug"])))
+        for s in sectores_con_blog())
+    return f'<nav class="chips" aria-label="Artículos por sector">{chips}</nav>'
+
+
 def pagina_blog():
     path = "/blog/"
     items = "".join(
         tarjeta_articulo(a, fecha_es(a["fecha"])) for a in sorted(ARTICULOS, key=lambda x: x["fecha"], reverse=True))
     cuerpo = hero([("Inicio", "/"), ("Blog", None)], "Blog: automatización del back office",
                   "Guías prácticas para quitar papeleo en la oficina: facturas, albaranes, presupuestos y cómo aplicar la IA sin complicaciones.", acciones=False) + f"""
-<section><div class="inner"><div class="grid">{items}</div></div></section>""" + cta()
+<section><div class="inner">{filtro_sectores()}<div class="grid">{items}</div></div></section>""" + cta()
     return path, pagina(path, "Blog de automatización del back office con IA | SuxtrAI",
                         "Guías prácticas sobre facturas, albaranes, presupuestos y automatización administrativa con IA para pymes.",
                         cuerpo, [breadcrumbs([("Inicio", "/"), ("Blog", path)])])
+
+
+def etiquetas_sector(a):
+    sl = [x for x in a.get("relacion", {}).get("sectores", []) if x in POR_SLUG_SECTOR]
+    if not sl:
+        return ""
+    return '<p class="sector-tags">' + "".join(f'<a href="/blog/sectores/{x}/">{E(POR_SLUG_SECTOR[x]["nav"])}</a>' for x in sl) + "</p>"
 
 
 def resumen_lista(puntos):
@@ -745,6 +773,23 @@ def bloque_fuentes(fuentes):
         return ""
     items = "".join(f'<li><a href="{E(u)}" rel="noopener" target="_blank">{E(n)}</a></li>' for n, u in fuentes)
     return f'<div class="fuentes"><p class="label">Fuentes</p><ul>{items}</ul></div>'
+
+
+def pagina_blog_sector(s_):
+    path = f"/blog/sectores/{s_['slug']}/"
+    arts = articulos_de_sector(s_["slug"])
+    items = "".join(tarjeta_articulo(a, fecha_es(a["fecha"])) for a in arts)
+    nombre = s_["nav"].lower()
+    cuerpo = hero([("Inicio", "/"), ("Blog", "/blog/"), (s_["nav"], None)], f"Blog para empresas de {nombre}",
+                  f"Guías para quitar papeleo en {nombre}: {s_['card'][0].lower() + s_['card'][1:]}", acciones=False) + f"""
+<section><div class="inner">{filtro_sectores(s_['slug'])}<div class="grid">{items}</div>
+<p style="margin-top:28px">¿Queréis ver cómo lo aplicamos en vuestro sector? <a href="/sectores/{s_['slug']}/">Back office con IA para {E(nombre)}</a>.</p>
+</div></section>""" + cta()
+    schema = [breadcrumbs([("Inicio", "/"), ("Blog", "/blog/"), (s_["nav"], path)]),
+              {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"Blog para empresas de {nombre}", "url": SITE + path,
+               "hasPart": [{"@type": "BlogPosting", "headline": a["h1"], "url": f"{SITE}/blog/{a['slug']}/"} for a in arts]}]
+    return path, pagina(path, f"Blog de back office para {nombre} | SuxtrAI",
+                        f"Artículos prácticos para empresas de {nombre}: facturas, albaranes, partes, presupuestos y cómo automatizarlos con IA.", cuerpo, schema)
 
 
 def pagina_articulo(a):
@@ -772,6 +817,7 @@ def pagina_articulo(a):
 <h1>{E(a['h1'])}</h1>
 <p class="lead">{E(a['resumen'])}</p>
 <p class="updated" style="color:#9aa3ad;margin-top:18px">Por {AUTOR["name"]} · Publicado el {fecha_es(a['fecha'])}{actualizado}</p>
+{etiquetas_sector(a)}
 </div></div>
 <section class="article"><div class="inner">
 {resumen_html(a['slug']) or resumen_lista(a.get('en_resumen'))}
@@ -1081,7 +1127,7 @@ def main():
     paths = ["/"]
     generadores = ([pagina_backoffice, pagina_servicios] + [partial(pagina_servicio, s) for s in SERVICIOS]
                    + [pagina_caso] + [pagina_sectores] + [partial(pagina_sector, s) for s in SECTORES]
-                   + [pagina_blog] + [partial(pagina_articulo, a) for a in ARTICULOS]
+                   + [pagina_blog] + [partial(pagina_blog_sector, s) for s in sectores_con_blog()] + [partial(pagina_articulo, a) for a in ARTICULOS]
                    + [pagina_aviso_legal, pagina_privacidad])
     for fn in generadores:
         path, contenido = fn()
