@@ -1,0 +1,10 @@
+# GitHub Pages: la web ya está generada (scripts/build.py). Esto solo evita que se publiquen
+# las fuentes: sin ello, los artículos programados de contenido/blog/*.md se podían leer
+# en suxtrai.es/contenido/blog/… antes de su fecha. Las carpetas con "_" (como _panel/) tampoco se publican.
+exclude:
+  - contenido
+  - scripts
+  - chatbot
+  - panel-worker
+  - README.md
+  - .github

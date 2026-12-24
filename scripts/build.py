@@ -39,9 +39,6 @@ TODOS_ARTICULOS = list(ARTICULOS) + articulos_md()
 _slugs = [a["slug"] for a in TODOS_ARTICULOS]
 assert len(_slugs) == len(set(_slugs)), "Hay dos artículos con el mismo slug"
 ARTICULOS[:] = [a for a in TODOS_ARTICULOS if publicable(a, HOY)]
-# Enlace para compartir de Umami (Umami › Websites › suxtrai.es › Edit › Share URL).
-# Mientras esté vacío, la pestaña de estadísticas del panel explica cómo activarlo.
-UMAMI_SHARE = "https://cloud.umami.is/share/4vbCONep1YYpbl3W"
 UMAMI_ID = "adb6b538-9ae7-48ce-9cd4-6067065a8fb9"
 
 # ---------------------------------------------------------------------------
@@ -841,12 +838,13 @@ def pagina_articulo(a):
 
 
 # ---------------------------------------------------------------------------
-# Panel privado del blog (/panel/): calendario de artículos, editor y estadísticas.
-# No aparece en el sitemap y robots.txt lo excluye. El editor exige iniciar sesión
-# con GitHub; sin permiso de escritura en el repositorio no se puede cambiar nada.
+# Panel privado del blog: calendario de artículos, editor y estadísticas.
+# Vive en el Worker de panel-worker/ (login con GitHub, solo el equipo). Aquí solo se
+# genera su contenido en _panel/, que GitHub Pages no publica (carpeta con "_").
+# suxtrai.es/panel/ solo redirige al Worker. El enlace de Umami lo pone el Worker.
 # ---------------------------------------------------------------------------
 REPO = "suxtrai/suxtrai-suxtrai.github.io"
-SVELTIA = "https://unpkg.com/@sveltia/cms@5.6.3/dist/sveltia-cms.js"
+PANEL_URL = "https://suxtrai-panel.suxtrai-es.workers.dev"
 
 
 def estado_articulo(a):
@@ -858,7 +856,7 @@ def estado_articulo(a):
 
 
 def pagina_panel():
-    path = "/panel/"
+    path = "/panel/"  # las rutas "PANEL:/…" son del Worker; el resto apunta a suxtrai.es
     orden = {"programado": 0, "borrador": 1, "publicado": 2}
     # primero lo que viene (programados por fecha), luego borradores y luego lo publicado, lo más reciente arriba
     arts = sorted(TODOS_ARTICULOS, key=lambda a: a["fecha"], reverse=True)
@@ -866,24 +864,20 @@ def pagina_panel():
     filas = ""
     for a in arts:
         clave, texto = estado_articulo(a)
-        ver = f'<a href="/blog/{a["slug"]}/">Ver</a>' if clave == "publicado" else ""
+        ver = f'<a href="/blog/{a["slug"]}/" target="_blank">Ver</a>' if clave == "publicado" else ""
         if a.get("origen") == "panel":
-            editar = f'<a href="/panel/editor/#/collections/blog/entries/{a["slug"]}">Editar</a>'
+            editar = f'<a href="PANEL:/editor/#/collections/blog/entries/{a["slug"]}">Editar</a>'
         else:
             editar = '<span title="Este artículo está en scripts/contenido.py">En el código</span>'
         filas += (f'<tr class="{clave}"><td><span class="estado {clave}">{E(texto)}</span></td>'
                   f'<td>{E(a["h1"])}</td><td class="acc">{ver} {editar}</td></tr>')
     n = {k: sum(1 for a in TODOS_ARTICULOS if estado_articulo(a)[0] == k) for k in orden}
-    if UMAMI_SHARE:
-        stats = f'<p><a href="{E(UMAMI_SHARE)}" rel="noopener" target="_blank">Abrir las estadísticas en otra pestaña</a></p><iframe src="{E(UMAMI_SHARE)}" title="Estadísticas de Umami" loading="lazy" style="width:100%;height:1400px;border:1px solid #d6d6d6;background:#fff"></iframe>'
-    else:
-        stats = ('<div class="callout cuidado"><p class="t">Falta activar el enlace de Umami</p>'
-                 '<p>Entrad en Umami con contact@suxtrai.es › Websites › suxtrai.es › Edit › Share URL, activadlo y pasadle el enlace a Claude. '
-                 'Desde ese momento las visitas de cada artículo se ven aquí.</p></div>')
+    stats = "<!--ESTADISTICAS-->"  # el Worker pone aquí el enlace de Umami
     cuerpo = hero([("Inicio", "/"), ("Panel del blog", None)], "Panel del blog",
                   "Escribid y programad artículos, mirad qué sale cada semana y cómo funcionan.", acciones=False) + f"""
 <section class="article panel"><div class="inner">
-<div class="actions"><a class="btn" href="/panel/editor/#/collections/blog/new">Escribir un artículo</a> <a class="btn btn-ghost" href="/panel/editor/">Abrir el editor</a> <a class="btn btn-ghost" href="#estadisticas">Ver estadísticas</a></div>
+<!--USUARIO-->
+<div class="actions"><a class="btn" href="PANEL:/editor/#/collections/blog/new">Escribir un artículo</a> <a class="btn btn-ghost" href="PANEL:/editor/">Abrir el editor</a> <a class="btn btn-ghost" href="#estadisticas">Ver estadísticas</a></div>
 <div class="kpis"><div><b>{n['programado']}</b><span>programados</span></div><div><b>{n['borrador']}</b><span>borradores</span></div><div><b>{n['publicado']}</b><span>publicados</span></div></div>
 <h2>Calendario de artículos</h2>
 <p>Un artículo programado sale solo a primera hora del día de su fecha. Esta lista se actualiza cada vez que se publica la web (como mínimo, cada mañana).</p>
@@ -893,13 +887,40 @@ def pagina_panel():
 {stats}
 <h2>Cómo se usa</h2>
 <ol>
-<li><strong>Entrar:</strong> en el editor, «Iniciar sesión con un token de acceso». El token se crea una vez en GitHub › Settings › Developer settings › Personal access tokens (acceso de lectura y escritura a «Contents» de {REPO}).</li>
+<li><strong>Entrar:</strong> suxtrai.es/panel lleva aquí. Se entra con «Entrar con GitHub» (hay que estar en la organización suxtrai) y la sesión dura 30 días. En el editor, «Iniciar sesión con GitHub» usa esa misma sesión.</li>
 <li><strong>Escribir:</strong> rellenad título, fecha, entradilla, el «En resumen», las preguntas frecuentes y el texto. Los apartados van con «## Título».</li>
 <li><strong>Programar:</strong> poned la fecha en que tiene que salir y desmarcad «Borrador». Si la fecha es hoy o ya ha pasado, sale en unos minutos.</li>
 <li><strong>Guardar:</strong> al guardar, la web se vuelve a generar sola. La portada del artículo para redes también se crea sola.</li>
 </ol>
 </div></section>"""
-    return path, pagina(path, "Panel del blog | SuxtrAI", "Panel interno del blog de SuxtrAI.", cuerpo, indexar=False)
+    html = pagina(path, "Panel del blog | SuxtrAI", "Panel interno del blog de SuxtrAI.", cuerpo, indexar=False)
+    html = html.replace('href="/', f'href="{SITE}/').replace('src="/', f'src="{SITE}/').replace("PANEL:/", "/")
+    html = html.replace('content="noindex, follow"', 'content="noindex, nofollow"')
+    return html
+
+
+def redireccion_panel(destino):
+    return f"""<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<title>Panel del blog | SuxtrAI</title><meta http-equiv="refresh" content="0; url={destino}">
+<link rel="canonical" href="{destino}"></head>
+<body><p>El panel del blog está en <a href="{destino}">{destino}</a>.</p></body></html>
+"""
+
+
+def panel():
+    """Contenido del panel en _panel/ (lo sirve el Worker) y redirecciones desde suxtrai.es/panel/."""
+    privado = ROOT / "_panel"
+    privado.mkdir(exist_ok=True)
+    (privado / "index.html").write_text(pagina_panel(), encoding="utf-8")
+    (privado / "config.yml").write_text(config_editor(), encoding="utf-8")
+    viejo = ROOT / "panel" / "editor" / "config.yml"
+    if viejo.exists():
+        viejo.unlink()
+    for ruta, destino in (("panel", PANEL_URL + "/"), ("panel/editor", PANEL_URL + "/editor/")):
+        (ROOT / ruta).mkdir(parents=True, exist_ok=True)
+        (ROOT / ruta / "index.html").write_text(redireccion_panel(destino), encoding="utf-8")
+    print("  ✓ _panel/ (panel privado) y /panel/ → " + PANEL_URL)
 
 
 def campos_editor():
@@ -926,11 +947,9 @@ def campos_editor():
     ]
 
 
-def editor_panel():
-    carpeta = ROOT / "panel" / "editor"
-    carpeta.mkdir(parents=True, exist_ok=True)
+def config_editor():
     config = {
-        "backend": {"name": "github", "repo": REPO, "branch": "main"},
+        "backend": {"name": "github", "repo": REPO, "branch": "main", "base_url": PANEL_URL, "auth_endpoint": "auth"},
         "site_url": SITE, "display_url": SITE, "locale": "es",
         "media_folder": "assets/blog/subidas", "public_folder": "/assets/blog/subidas",
         "collections": [{
@@ -942,22 +961,7 @@ def editor_panel():
         }],
     }
     import yaml
-    (carpeta / "config.yml").write_text("# Generado por scripts/build.py: no editar a mano.\n" + yaml.safe_dump(config, allow_unicode=True, sort_keys=False), encoding="utf-8")
-    (carpeta / "index.html").write_text(f"""<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Editor del blog | SuxtrAI</title>
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
-</head>
-<body>
-<script src="{SVELTIA}"></script>
-</body>
-</html>
-""", encoding="utf-8")
-    print("  ✓ /panel/editor/")
+    return "# Generado por scripts/build.py: no editar a mano.\n" + yaml.safe_dump(config, allow_unicode=True, sort_keys=False)
 
 
 def llms_txt():
@@ -1148,8 +1152,7 @@ def main():
                 viejo.unlink()
                 viejo.parent.rmdir() if not any(viejo.parent.iterdir()) else None
                 print("  ✗ /blog/" + a["slug"] + "/ (todavía no se publica)")
-    escribir(*pagina_panel())  # fuera del sitemap
-    editor_panel()
+    panel()  # fuera del sitemap
     if "--sin-prerender" not in sys.argv:
         print("Pre-renderizando la portada…")
         prerender()

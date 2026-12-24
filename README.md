@@ -16,8 +16,8 @@ Publicada con GitHub Pages en https://suxtrai.es
 - `chatbot/` — Worker de Cloudflare que da respuestas con IA al chat de la portada (gratis; ver `chatbot/README.md`)
 
 ## Blog: panel, programación y estadísticas
-- **Panel:** https://suxtrai.es/panel/ (no se indexa). Calendario de artículos (programados, borradores y publicados) y estadísticas de Umami.
-- **Editor:** https://suxtrai.es/panel/editor/ (Sveltia CMS). Se entra con un token de acceso personal de GitHub con permiso de escritura en «Contents» de este repositorio. Cada artículo se guarda como `contenido/blog/<slug>.md`.
+- **Panel:** https://suxtrai.es/panel/ lleva al panel privado (Worker en `panel-worker/`, login con GitHub, solo la organización suxtrai). Calendario de artículos (programados, borradores y publicados) y estadísticas de Umami.
+- **Editor:** dentro del panel (Sveltia CMS). «Iniciar sesión con GitHub» usa la sesión del panel, sin tokens. Cada artículo se guarda como `contenido/blog/<slug>.md`. El contenido del panel se genera en `_panel/`, que GitHub Pages no publica.
 - **Programación:** un artículo sale si su fecha es hoy o anterior (hora de Madrid) y no es borrador. La acción `.github/workflows/publicar.yml` regenera la web al guardar desde el editor y cada mañana, crea la portada para redes y publica.
 - Los artículos antiguos siguen en `scripts/contenido.py` (con sus figuras propias) y también respetan la fecha.
 - Para la pestaña de estadísticas, poned el enlace para compartir de Umami en `UMAMI_SHARE` (`scripts/build.py`).

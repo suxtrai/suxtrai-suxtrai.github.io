@@ -1,0 +1,11 @@
+# Panel privado del blog (plan gratuito de Cloudflare). Despliegue: ver panel-worker/README.md
+name = "suxtrai-panel"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Client ID de la aplicación OAuth "Panel SuxtrAI" de la organización suxtrai en GitHub (no es secreto).
+GITHUB_CLIENT_ID = ""
+# Usuarios de GitHub que pueden entrar aunque no estén en la organización (separados por comas).
+PERMITIDOS = ""
+# Secretos (wrangler secret put …): GITHUB_CLIENT_SECRET, SESSION_SECRET, UMAMI_SHARE
