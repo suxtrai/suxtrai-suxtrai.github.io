@@ -17,17 +17,17 @@
   </url>
   <url>
     <loc>https://suxtrai.es/servicios/automatizacion-facturas-albaranes/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://suxtrai.es/servicios/presupuestos-facturas-automaticos/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://suxtrai.es/servicios/correos-y-documentos/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -42,22 +42,22 @@
   </url>
   <url>
     <loc>https://suxtrai.es/sectores/construccion-reformas/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://suxtrai.es/sectores/talleres-mantenimiento/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://suxtrai.es/sectores/transporte-gruas/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://suxtrai.es/sectores/distribucion-mayoristas/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -67,67 +67,87 @@
   </url>
   <url>
     <loc>https://suxtrai.es/sectores/limpieza-servicios/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://suxtrai.es/blog/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://suxtrai.es/blog/sectores/construccion-reformas/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://suxtrai.es/blog/sectores/talleres-mantenimiento/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://suxtrai.es/blog/sectores/transporte-gruas/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://suxtrai.es/blog/sectores/distribucion-mayoristas/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://suxtrai.es/blog/cruzar-albaranes-con-facturas/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://suxtrai.es/blog/ocr-o-ia-para-leer-facturas/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://suxtrai.es/blog/tareas-administrativas-automatizar-pyme/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://suxtrai.es/blog/control-costes-por-obra/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://suxtrai.es/blog/imputar-albaranes-a-obra/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://suxtrai.es/blog/presupuesto-reforma-desde-visita/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://suxtrai.es/blog/software-albaranes-constructoras/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://suxtrai.es/blog/plantilla-excel-cruce-albaranes-facturas/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://suxtrai.es/blog/comprobar-factura-proveedor-antes-de-pagar/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://suxtrai.es/blog/factura-electronica-obligatoria-pymes-bizkaia/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://suxtrai.es/blog/ticketbai-bizkaia-que-se-puede-automatizar/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
