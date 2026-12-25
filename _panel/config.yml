@@ -3,6 +3,8 @@ backend:
   name: github
   repo: suxtrai/suxtrai-suxtrai.github.io
   branch: main
+  base_url: https://suxtrai-panel.suxtrai-es.workers.dev
+  auth_endpoint: auth
 site_url: https://suxtrai.es
 display_url: https://suxtrai.es
 locale: es
