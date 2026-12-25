@@ -1,1 +1,3 @@
 scripts/__pycache__/
+panel-worker/.wrangler/
+panel-worker/.dev.vars
