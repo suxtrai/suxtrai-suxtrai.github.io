@@ -7,5 +7,5 @@ compatibility_date = "2026-12-01"
 # Client ID de la aplicación OAuth "Panel SuxtrAI" de la organización suxtrai en GitHub (no es secreto).
 GITHUB_CLIENT_ID = "Ov23liF0dG2OBbsmILjc"
 # Usuarios de GitHub que pueden entrar aunque no estén en la organización (separados por comas).
-PERMITIDOS = ""
+PERMITIDOS = "jonmedina04-maker"
 # Secretos (wrangler secret put …): GITHUB_CLIENT_SECRET, SESSION_SECRET, UMAMI_SHARE
