@@ -276,3 +276,14 @@ a.card .thumb { display: block; width: calc(100% + 52px); max-width: none; margi
 .panel .acc a, .panel .acc span { margin-right: 10px; font-size: 14px; }
 .panel .acc span { color: var(--muted); }
 .article.panel .inner { max-width: 1040px; }
+
+/* Blog por sectores */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.chips a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
+.chips a:hover { border-color: var(--blue); color: var(--blue); }
+.chips a[aria-current="page"] { background: var(--dark); border-color: var(--dark); color: #fff; }
+.chips .n { font-size: 12px; color: var(--muted); }
+.chips a[aria-current="page"] .n { color: var(--blue-3); }
+.sector-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.sector-tags a { font-size: 13px; padding: 4px 10px; border: 1px solid rgba(255,255,255,.25); color: #dbeeff; text-decoration: none; }
+.sector-tags a:hover { border-color: var(--blue-3); color: #fff; }
