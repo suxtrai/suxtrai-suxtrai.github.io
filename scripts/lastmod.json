@@ -16,12 +16,12 @@
   "lastmod": "2026-12-25"
  },
  "/servicios/presupuestos-facturas-automaticos/": {
-  "huella": "1a29f42c341d5f1e",
-  "lastmod": "2026-12-25"
+  "huella": "7486cb203c1d7f4d",
+  "lastmod": "2026-12-28"
  },
  "/servicios/correos-y-documentos/": {
-  "huella": "82805df2153bd0ac",
-  "lastmod": "2026-12-25"
+  "huella": "710839c7ff03316f",
+  "lastmod": "2026-12-28"
  },
  "/caso-practico/facturar-servicios-de-grua/": {
   "huella": "bd953dfdd7364b56",
@@ -40,8 +40,8 @@
   "lastmod": "2026-12-25"
  },
  "/sectores/transporte-gruas/": {
-  "huella": "a3cf90b7685f0462",
-  "lastmod": "2026-12-25"
+  "huella": "c865c46975ea1420",
+  "lastmod": "2026-12-28"
  },
  "/sectores/distribucion-mayoristas/": {
   "huella": "6f3539ace80d143c",
@@ -56,24 +56,24 @@
   "lastmod": "2026-12-25"
  },
  "/blog/": {
-  "huella": "535f5380efd9ccd9",
-  "lastmod": "2026-12-25"
+  "huella": "b7c49006fa15f9d2",
+  "lastmod": "2026-12-28"
  },
  "/blog/sectores/construccion-reformas/": {
-  "huella": "ce13409d65be796b",
-  "lastmod": "2026-12-25"
+  "huella": "cd3f59c576d6661a",
+  "lastmod": "2026-12-28"
  },
  "/blog/sectores/talleres-mantenimiento/": {
-  "huella": "f20cb6c13ef51710",
-  "lastmod": "2026-12-25"
+  "huella": "e8d85c09eabc7419",
+  "lastmod": "2026-12-28"
  },
  "/blog/sectores/transporte-gruas/": {
-  "huella": "5dec7283833e6e5b",
-  "lastmod": "2026-12-25"
+  "huella": "c769c6ba393b7224",
+  "lastmod": "2026-12-28"
  },
  "/blog/sectores/distribucion-mayoristas/": {
-  "huella": "bacf36ddf77ff210",
-  "lastmod": "2026-12-25"
+  "huella": "3372043c48e97412",
+  "lastmod": "2026-12-28"
  },
  "/blog/cruzar-albaranes-con-facturas/": {
   "huella": "0300a5fb95484300",
@@ -96,8 +96,8 @@
   "lastmod": "2026-12-25"
  },
  "/blog/presupuesto-reforma-desde-visita/": {
-  "huella": "93fe21e3022eb98b",
-  "lastmod": "2026-12-25"
+  "huella": "2e9be9f72b1b7e82",
+  "lastmod": "2026-12-28"
  },
  "/blog/software-albaranes-constructoras/": {
   "huella": "7cb1885fa70cfb1b",
@@ -118,6 +118,10 @@
  "/blog/ticketbai-bizkaia-que-se-puede-automatizar/": {
   "huella": "86f330af3905974b",
   "lastmod": "2026-12-25"
+ },
+ "/blog/partes-de-servicio-a-factura-gruas/": {
+  "huella": "f7b90c2d85563cb1",
+  "lastmod": "2026-12-28"
  },
  "/aviso-legal/": {
   "huella": "c1b5499f87c96340",

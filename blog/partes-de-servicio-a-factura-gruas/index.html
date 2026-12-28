@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grúas: de parte de servicio a factura sin atrasos | SuxtrAI</title>
+<meta name="description" content="Por qué se atascan las facturas en una empresa de grúas y asistencia, qué datos tiene que traer cada parte y cómo convertir cada servicio en factura el mismo día.">
+<link rel="canonical" href="https://suxtrai.es/blog/partes-de-servicio-a-factura-gruas/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#14171a">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SuxtrAI">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://suxtrai.es/blog/partes-de-servicio-a-factura-gruas/">
+<meta property="og:title" content="Grúas: de parte de servicio a factura sin atrasos | SuxtrAI">
+<meta property="og:description" content="Por qué se atascan las facturas en una empresa de grúas y asistencia, qué datos tiene que traer cada parte y cómo convertir cada servicio en factura el mismo día.">
+<meta property="og:image" content="https://suxtrai.es/assets/blog/partes-de-servicio-a-factura-gruas.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Space+Grotesk:wght@600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Cómo pasar de partes de servicio a factura en una empresa de grúas sin acumular atrasos", "description": "Por qué se atascan las facturas en una empresa de grúas y asistencia, qué datos tiene que traer cada parte y cómo convertir cada servicio en factura el mismo día.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "inLanguage": "es", "mainEntityOfPage": "https://suxtrai.es/blog/partes-de-servicio-a-factura-gruas/", "image": "https://suxtrai.es/assets/blog/partes-de-servicio-a-factura-gruas.jpg", "author": {"@type": "Person", "name": "Jon Medina", "url": "https://suxtrai.es/#equipo", "worksFor": {"@id": "https://suxtrai.es/#org"}}, "publisher": {"@type": "Organization", "name": "SuxtrAI", "url": "https://suxtrai.es/", "@id": "https://suxtrai.es/#org", "logo": {"@type": "ImageObject", "url": "https://suxtrai.es/assets/suxtrai-logo.jpg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://suxtrai.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://suxtrai.es/blog/"}, {"@type": "ListItem", "position": 3, "name": "Cómo pasar de partes de servicio a factura en una empresa de grúas sin acumular atrasos", "item": "https://suxtrai.es/blog/partes-de-servicio-a-factura-gruas/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Hace falta cambiar de programa de gestión para automatizar la facturación de los servicios?", "acceptedAnswer": {"@type": "Answer", "text": "No. Lo habitual es que la automatización prepare cada servicio valorado y lo pase al programa que ya usáis (por ejemplo, en un Excel o un CSV que se importa). La factura se sigue emitiendo desde vuestro programa, con su TicketBAI."}}, {"@type": "Question", "name": "¿Qué pasa con los servicios que no tienen precio cerrado?", "acceptedAnswer": {"@type": "Answer", "text": "Se calculan al cierre con vuestro baremo: horas de espera, días de campa, kilómetros o maniobras. Lo que importa es que el gruista registre esos datos en el momento, aunque sea con un audio."}}, {"@type": "Question", "name": "¿Y los extras que tiene que autorizar la aseguradora?", "acceptedAnswer": {"@type": "Answer", "text": "Conviene guardar el número de autorización junto al extra, en el propio parte. Así la factura sale con todo lo que la compañía pide y no se devuelve."}}, {"@type": "Question", "name": "¿Cuánto se tarda en ponerlo en marcha?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del volumen y de los sistemas, pero una primera versión con vuestro baremo y vuestros servicios reales se puede probar en pocas semanas, empezando por el atraso que tengáis."}}]}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="adb6b538-9ae7-48ce-9cd4-6067065a8fb9" data-domains="suxtrai.es,www.suxtrai.es"></script>
+<script>
+/* Eventos de Umami: dónde está el botón (zona) y clics en el correo y las redes. */
+(function () {
+  function zona(el) {
+    if (el.closest('.suxtr-nav')) return 'cabecera';
+    if (el.closest('.site-footer')) return 'pie';
+    if (el.closest('.cta-band')) return 'banda-final';
+    if (el.closest('.page-hero')) return 'inicio-pagina';
+    return 'contenido';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-umami-event]').forEach(function (a) {
+      a.setAttribute('data-umami-event-zona', zona(a));
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !window.umami) return;
+    var h = (a.getAttribute('href') || '').toLowerCase(), ev = null;
+    if (h.indexOf('mailto:') === 0) ev = 'clic-correo';
+    else if (h.indexOf('linkedin.com') > -1) ev = 'clic-red-linkedin';
+    else if (h.indexOf('instagram.com') > -1) ev = 'clic-red-instagram';
+    else if (h.indexOf('tiktok.com') > -1) ev = 'clic-red-tiktok';
+    else if (/\/\/(www\.)?(x|twitter)\.com/.test(h)) ev = 'clic-red-x';
+    if (ev) window.umami.track(ev, { zona: zona(a) });
+  }, true);
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="suxtr-progress" aria-hidden="true"><div id="suxtr-progress"></div></div>
+<header id="suxtr-nav" class="suxtr-nav" data-tint="0" data-theme="dark">
+<a href="/" class="suxtr-logo" aria-label="SuxtrAI, inicio"><svg viewBox="0 0 248 64" aria-hidden="true">
+        <g transform="translate(2 2) scale(.0802) translate(-278 -266)">
+<g fill="none" stroke="#1d99df" stroke-width="24" stroke-linejoin="round" stroke-linecap="butt">
+<path d="M629 330 L629 600" class="suxtr-edge2" pathLength="1" style="animation-delay:0.00s"/>
+<path d="M441 413 L600 596" class="suxtr-edge2" pathLength="1" style="animation-delay:0.05s"/>
+<path d="M337 573 L580 630" class="suxtr-edge2" pathLength="1" style="animation-delay:0.10s"/>
+<path d="M776 411 L695 600" class="suxtr-edge2" pathLength="1" style="animation-delay:0.15s"/>
+<path d="M901 461 L700 596" class="suxtr-edge2" pathLength="1" style="animation-delay:0.20s"/>
+<path d="M633 634 L746 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.25s"/>
+<path d="M927 643 L746 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.30s"/>
+<path d="M895 852 L746 741" class="suxtr-edge2" pathLength="1" style="animation-delay:0.35s"/>
+<path d="M752 923 L738 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.40s"/>
+<path d="M593 953 L638 781 L746 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.45s"/>
+</g>
+<circle cx="629" cy="328" r="50" fill="#1d99df" class="suxtr-node" style="animation-delay:0.00s"/>
+<circle cx="441" cy="413" r="36" fill="#1d99df" class="suxtr-node" style="animation-delay:0.04s"/>
+<circle cx="773" cy="411" r="39" fill="#ffffff" class="suxtr-node" style="animation-delay:0.08s"/>
+<circle cx="901" cy="461" r="41" fill="#1d99df" class="suxtr-node" style="animation-delay:0.12s"/>
+<circle cx="337" cy="575" r="47" fill="#ffffff" class="suxtr-node" style="animation-delay:0.16s"/>
+<circle cx="633" cy="634" r="83" fill="#1d99df" class="suxtr-node" style="animation-delay:0.20s"/>
+<circle cx="746" cy="742" r="58" fill="#1d99df" class="suxtr-node" style="animation-delay:0.24s"/>
+<circle cx="927" cy="643" r="38" fill="#1d99df" class="suxtr-node" style="animation-delay:0.28s"/>
+<circle cx="895" cy="845" r="48" fill="#1d99df" class="suxtr-node" style="animation-delay:0.32s"/>
+<circle cx="760" cy="923" r="38" fill="#ffffff" class="suxtr-node" style="animation-delay:0.36s"/>
+<circle cx="590" cy="953" r="49" fill="#1d99df" class="suxtr-node" style="animation-delay:0.40s"/>
+        </g>
+        <text class="suxtr-word" style="animation-delay:.3s" x="68" y="45" font-family="'Space Grotesk', Helvetica, sans-serif" font-size="42" font-weight="600" letter-spacing="-1.5">
+          <tspan fill="#ffffff">suxtr</tspan><tspan fill="#2f9be0">AI</tspan>
+        </text>
+</svg></a>
+<nav class="suxtr-nav-links" aria-label="Principal">
+<a href="/#servicios">Servicios</a>
+<a href="/#calculadora" class="suxtr-nav-opt">Ahorro</a>
+<a href="/#metodo">Método</a>
+<a href="/#equipo">Equipo</a>
+<a href="/#faq" class="suxtr-nav-opt">FAQ</a>
+<span class="suxtr-nav-div" aria-hidden="true"></span>
+<div class="suxtr-nav-drop"><a href="/sectores/" aria-haspopup="true">Sectores<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><div class="suxtr-drop" data-menu="sectores"><span class="suxtr-drop-h">Por sector</span><a href="/sectores/construccion-reformas/"><span class="suxtr-drop-t">Obra y construcción</span></a><a href="/sectores/talleres-mantenimiento/"><span class="suxtr-drop-t">Mantenimiento</span></a><a href="/sectores/transporte-gruas/"><span class="suxtr-drop-t">Grúas y transporte</span></a><a href="/sectores/distribucion-mayoristas/"><span class="suxtr-drop-t">Logística y distribución</span></a><a href="/sectores/arquitectura-ingenieria/"><span class="suxtr-drop-t">Arquitectura e ingeniería</span></a><a href="/sectores/limpieza-servicios/"><span class="suxtr-drop-t">Limpieza y servicios</span></a><a href="/automatizacion-back-office/"><span class="suxtr-drop-d">¿Otro sector?</span><span class="suxtr-drop-t">Back office con IA para cualquier empresa</span></a><a href="/sectores/" class="suxtr-drop-all">Ver todos los sectores →</a></div></div>
+<div class="suxtr-nav-drop"><a href="/blog/" aria-current="page" aria-haspopup="true">Blog<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><div class="suxtr-drop" data-menu="blog"><span class="suxtr-drop-h">Últimos artículos</span><a href="/blog/partes-de-servicio-a-factura-gruas/"><span class="suxtr-drop-d">28 dic 2026</span><span class="suxtr-drop-t">Grúas: de parte de servicio a factura sin atrasos</span></a><a href="/blog/ticketbai-bizkaia-que-se-puede-automatizar/"><span class="suxtr-drop-d">22 dic 2026</span><span class="suxtr-drop-t">TicketBAI en Bizkaia: qué controla y qué podéis automatizar</span></a><a href="/blog/factura-electronica-obligatoria-pymes-bizkaia/"><span class="suxtr-drop-d">17 dic 2026</span><span class="suxtr-drop-t">Factura electrónica obligatoria 2027-2028: guía para pymes de Bizkaia</span></a><a href="/blog/control-costes-por-obra/"><span class="suxtr-drop-d">27 nov 2026</span><span class="suxtr-drop-t">Control de costes por obra: cómo saber lo que llevas gastado</span></a><a href="/blog/imputar-albaranes-a-obra/"><span class="suxtr-drop-d">27 nov 2026</span><span class="suxtr-drop-t">Imputar albaranes a obra: método y errores habituales</span></a><a href="/blog/" class="suxtr-drop-all">Ver todos los artículos →</a></div></div>
+</nav>
+<div class="suxtr-nav-actions"><a href="/#contacto" class="suxtr-nav-cta" data-umami-event="cta-hablemos">Hablemos</a></div>
+</header>
+<main id="contenido">
+<div class="page-hero"><div class="inner">
+<div class="crumbs"><a href="/">Inicio</a> / <a href="/blog/">Blog</a></div>
+<h1>Cómo pasar de partes de servicio a factura en una empresa de grúas sin acumular atrasos</h1>
+<p class="lead">En una empresa de grúas el problema no es calcular la factura: es que los datos del servicio lleguen completos a la oficina. Os contamos dónde se atasca y cómo dejar cada servicio facturado el mismo día.</p>
+<p class="updated" style="color:#9aa3ad;margin-top:18px">Por Jon Medina · Publicado el 28 de diciembre de 2026</p>
+<p class="sector-tags"><a href="/blog/sectores/transporte-gruas/">Grúas y transporte</a></p>
+</div></div>
+<section class="article"><div class="inner">
+<div class="tldr"><p class="label">En resumen</p><ul><li>Las facturas de grúa se atascan porque los extras (esperas, maniobras, días de campa) no llegan a la oficina cuando pasan, no porque calcularlas sea difícil.</li><li>Cada parte tiene que cerrar con cinco datos: expediente o cliente, trayecto, tiempos, extras con su autorización y una prueba (foto o firma).</li><li>Si el gruista cierra el servicio con un audio o una foto y un sistema lo convierte en líneas de factura, la oficina solo revisa y emite.</li></ul></div>
+<p>En una empresa de grúas y asistencia en carretera el día no para. Las operadoras mandan servicios a todas horas, los gruistas van de un punto a otro y, mientras tanto, en la oficina se va formando una montaña de partes sin facturar. Cuando hablamos con empresas del sector, la frase se repite: «tenemos facturas sin hacer desde hace meses».</p>
+<p>Lo curioso es que casi nunca el problema es calcular la factura. Una vez se sabe qué ha pasado en el servicio, el importe sale solo. El problema es <strong>que la información llegue completa y a tiempo</strong> a quien tiene que facturar.</p>
+<h2>Dónde se atasca la facturación de un servicio de grúa</h2>
+<p>Si se dibuja el camino de un servicio desde que entra hasta que se cobra, los atascos aparecen casi siempre en los mismos sitios:</p>
+<ul>
+<li><strong>Los extras no se apuntan cuando pasan.</strong> Una espera de dos horas en una obra cerrada, una maniobra complicada o un coche que se queda varios días en la campa. Si el gruista no lo cuenta en el momento, en la oficina nadie lo sabe.</li>
+<li><strong>El parte llega incompleto.</strong> Falta la hora de llegada, el número de expediente o la matrícula, y alguien tiene que llamar al gruista para preguntarle, a veces días después.</li>
+<li><strong>La autorización del extra no está a mano.</strong> Muchas compañías de asistencia piden haber autorizado antes el extra. Si el número de autorización no queda en el parte, la factura se devuelve o se queda sin cobrar.</li>
+<li><strong>Cada cliente quiere la factura a su manera.</strong> Cada aseguradora o compañía de asistencia tiene su baremo, sus conceptos y, a menudo, su propio portal para subir la factura.</li>
+<li><strong>Todo cae en la misma persona.</strong> Cuando la persona de administración se va de vacaciones o se pone enferma, el atraso se multiplica.</li>
+</ul>
+<h2>Qué datos tiene que traer cada parte</h2>
+<p>La regla que más ayuda es sencilla: <strong>un servicio no está cerrado hasta que tiene todo lo necesario para facturarlo</strong>. En la práctica son cinco bloques:</p>
+<div class="tablewrap"><table class="cmp">
+<thead>
+<tr>
+<th>Bloque</th>
+<th>Qué incluye</th>
+<th>Por qué importa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cliente</td>
+<td>Aseguradora o empresa, número de expediente o de pedido</td>
+<td>Sin expediente, muchas compañías no aceptan la factura</td>
+</tr>
+<tr>
+<td>Trayecto</td>
+<td>Origen, destino y kilómetros</td>
+<td>Base del precio en la mayoría de baremos</td>
+</tr>
+<tr>
+<td>Tiempos</td>
+<td>Hora de salida, llegada y fin del servicio</td>
+<td>Para cobrar esperas y horas de trabajo</td>
+</tr>
+<tr>
+<td>Extras</td>
+<td>Esperas, maniobras, días de campa, peajes, nocturnidad o festivos, con su autorización</td>
+<td>Es donde más dinero se queda sin cobrar</td>
+</tr>
+<tr>
+<td>Prueba</td>
+<td>Foto del vehículo, firma o audio del gruista</td>
+<td>Defiende el cobro si el cliente lo discute</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si un parte llega a la oficina sin alguno de estos bloques, alguien tendrá que perseguirlo. Y cada persecución retrasa esa factura y las que vienen detrás.</p>
+<h2>Cómo cerrar el servicio sin que el gruista pierda tiempo</h2>
+<p>El gruista no va a rellenar un formulario largo en la cuneta. Ni debe. Lo que funciona es que cerrar el servicio le cueste lo mismo que mandar un mensaje:</p>
+<ol>
+<li><strong>Un audio o un mensaje al terminar:</strong> «Recogido en la A-8, llevado al taller de Durango, una hora de espera hasta que llegó el cliente, autorización 4512».</li>
+<li><strong>Una o dos fotos</strong> del vehículo y, si hace falta, del documento firmado.</li>
+<li><strong>Nada más.</strong> El resto lo pone el sistema: hora, ubicación, cliente del expediente y precios del baremo.</li>
+</ol>
+<p>Con eso, un sistema con IA puede convertir lo que ha contado el gruista en líneas de factura: el servicio base, cada extra con su importe según el baremo de ese cliente y la referencia de la autorización. Si falta algo (por ejemplo, el extra no tiene autorización), lo marca para que alguien lo revise antes de facturar.</p>
+<h2>Ejemplo: un servicio con extras</h2>
+<p>Un ejemplo con datos inventados, para ver cómo se transforma el cierre del gruista en una factura:</p>
+<div class="tablewrap"><table class="cmp">
+<thead>
+<tr>
+<th>Línea</th>
+<th>Detalle</th>
+<th>Importe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servicio de arrastre</td>
+<td>Hasta 25 km según baremo de la compañía</td>
+<td>95,00 €</td>
+</tr>
+<tr>
+<td>Kilómetros extra</td>
+<td>12 km a 1,10 €/km</td>
+<td>13,20 €</td>
+</tr>
+<tr>
+<td>Espera</td>
+<td>1 hora (autorización 4512)</td>
+<td>35,00 €</td>
+</tr>
+<tr>
+<td>Campa</td>
+<td>3 días a 20 €</td>
+<td>60,00 €</td>
+</tr>
+<tr>
+<td><strong>Total sin IVA</strong></td>
+<td></td>
+<td><strong>203,20 €</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Precios ficticios, solo ilustrativos. Cada empresa y cada compañía tiene su baremo.</em></p>
+<p>Sin un cierre claro, lo normal es que esta factura salga solo con el arrastre (95 €) o que se quede parada esperando a que alguien recuerde cuántos días estuvo el coche en la campa. Multiplicado por cientos de servicios al mes, la diferencia es mucho dinero.</p>
+<h2>Cómo sacar el atraso y que no vuelva</h2>
+<p>Si ya tenéis un atraso de semanas o meses, conviene atacarlo en dos frentes a la vez:</p>
+<ul>
+<li><strong>Lo nuevo, al día desde ya.</strong> Que todos los servicios nuevos se cierren con los cinco bloques. Así el atraso deja de crecer.</li>
+<li><strong>Lo viejo, por lotes.</strong> Agrupad los servicios pendientes por cliente y empezad por los de precio cerrado, que salen casi solos. Los que tienen extras dudosos, al final y con la información que se pueda recuperar.</li>
+<li><strong>Una alerta semanal</strong> con los servicios cerrados sin facturar y los extras sin autorización. Lo que no se mide vuelve a acumularse.</li>
+</ul>
+<h2>Qué se puede automatizar y qué no</h2>
+<p><strong>Se puede automatizar:</strong> convertir el audio o el mensaje del gruista en líneas facturables, aplicar el baremo de cada cliente, detectar extras sin autorización o partes incompletos, y dejar los servicios listos para importar en vuestro programa de facturación.</p>
+<p><strong>Conviene que siga en manos de una persona:</strong> revisar los casos raros, hablar con la compañía cuando hay discrepancias y, por supuesto, emitir la factura desde vuestro programa con TicketBAI. Os lo contamos en <a href="/blog/ticketbai-bizkaia-que-se-puede-automatizar/">qué controla TicketBAI y qué se puede automatizar</a>.</p>
+<p>Si queréis verlo funcionando, tenéis el <a href="/caso-practico/facturar-servicios-de-grua/">caso práctico de facturación de servicios de grúa</a>, con datos de ejemplo. Y si queréis probarlo con vuestros servicios, en <a href="/sectores/transporte-gruas/">grúas y transporte</a> os contamos cómo lo hacemos.</p>
+
+</div></section>
+<section><div class="inner">
+<p class="eyebrow">Preguntas frecuentes</p>
+<h2>Dudas habituales</h2>
+<details><summary>¿Hace falta cambiar de programa de gestión para automatizar la facturación de los servicios?</summary><p>No. Lo habitual es que la automatización prepare cada servicio valorado y lo pase al programa que ya usáis (por ejemplo, en un Excel o un CSV que se importa). La factura se sigue emitiendo desde vuestro programa, con su TicketBAI.</p></details><details><summary>¿Qué pasa con los servicios que no tienen precio cerrado?</summary><p>Se calculan al cierre con vuestro baremo: horas de espera, días de campa, kilómetros o maniobras. Lo que importa es que el gruista registre esos datos en el momento, aunque sea con un audio.</p></details><details><summary>¿Y los extras que tiene que autorizar la aseguradora?</summary><p>Conviene guardar el número de autorización junto al extra, en el propio parte. Así la factura sale con todo lo que la compañía pide y no se devuelve.</p></details><details><summary>¿Cuánto se tarda en ponerlo en marcha?</summary><p>Depende del volumen y de los sistemas, pero una primera versión con vuestro baremo y vuestros servicios reales se puede probar en pocas semanas, empezando por el atraso que tengáis.</p></details>
+</div></section>
+<section><div class="inner"><p class="eyebrow">Para aplicarlo</p><div class="grid"><a class="card" href="/servicios/presupuestos-facturas-automaticos/"><span class="num">Servicio</span><h3>Presupuestos y facturas automáticos</h3><p>Presupuestos y facturas creados a partir de los datos de vuestro trabajo, sin pasarlos a mano.</p><span class="more">Ver servicio →</span></a><a class="card" href="/servicios/correos-y-documentos/"><span class="num">Servicio</span><h3>Correos y documentos que se clasifican solos</h3><p>Cada correo y cada adjunto leído, clasificado y archivado en su sitio, con aviso a quien le toca.</p><span class="more">Ver servicio →</span></a><a class="card" href="/sectores/transporte-gruas/"><span class="num">Sector</span><h3>Grúas y transporte</h3><p>Partes de servicio, kilómetros y esperas convertidos en facturas sin teclear.</p><span class="more">Ver sector →</span></a></div></div></section>
+<section class="cta-band"><div class="inner">
+<h2>¿Queréis automatizarlo?</h2>
+<p>Os enseñamos cómo funcionaría con vuestros propios documentos.</p>
+<p><a class="btn btn-light" href="/#contacto" data-umami-event="cta-servicio">Contadnos vuestro caso</a></p>
+</div></section>
+<section><div class="inner"><p class="eyebrow">Sigue leyendo</p><div class="grid"><a class="card" href="/blog/ticketbai-bizkaia-que-se-puede-automatizar/"><img class="thumb" src="/assets/blog/ticketbai-bizkaia-que-se-puede-automatizar.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"><h3>TicketBAI en Bizkaia: qué controla, qué no y qué podéis automatizar sin tocarlo</h3><p>TicketBAI solo afecta a las facturas que emitís. Os contamos qué controla, cómo encaja con Batuz, Verifactu y la factura electrónica, qué multas hay y qué parte del papeleo se puede automatizar sin tocarlo.</p><span class="more">Leer →</span></a><a class="card" href="/blog/factura-electronica-obligatoria-pymes-bizkaia/"><img class="thumb" src="/assets/blog/factura-electronica-obligatoria-pymes-bizkaia.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"><h3>Factura electrónica obligatoria entre empresas: qué cambia para una pyme de Bizkaia y cómo prepararse</h3><p>Las fechas de la factura electrónica entre empresas, qué cambia al recibir facturas de proveedor y cinco pasos para prepararse, con lo que se sabe del encaje con TicketBAI.</p><span class="more">Leer →</span></a><a class="card" href="/blog/presupuesto-reforma-desde-visita/"><img class="thumb" src="/assets/blog/presupuesto-reforma-desde-visita.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"><h3>Presupuesto de reforma: cómo prepararlo rápido a partir de la visita</h3><p>Qué anotar en la visita, cómo estructurar las partidas y dónde se pierde el tiempo al pasar las notas a presupuesto, y cómo acortarlo.</p><span class="more">Leer →</span></a></div></div></section>
+</main>
+<footer class="site-footer">
+<div class="cols">
+<div><a class="logo" href="/" aria-label="SuxtrAI, inicio"><img src="/assets/isotipo.svg" alt="" width="30" height="32"><span>suxtr<span>AI</span></span></a><p style="margin:14px 0 0;max-width:34ch">Automatización del back office con IA: facturas, albaranes y presupuestos sin teclear. Desde Bizkaia para toda España.</p></div>
+<div><p class="fh">Servicios</p><a href="/servicios/automatizacion-facturas-albaranes/">Facturas y albaranes</a><a href="/servicios/presupuestos-facturas-automaticos/">Presupuestos y facturación</a><a href="/servicios/correos-y-documentos/">Correos y documentos</a></div>
+<div><p class="fh">Back office</p><a href="/automatizacion-back-office/">Back office con IA</a><a href="/sectores/construccion-reformas/">Obra y construcción</a><a href="/sectores/talleres-mantenimiento/">Mantenimiento</a><a href="/sectores/transporte-gruas/">Grúas y transporte</a><a href="/sectores/distribucion-mayoristas/">Logística y distribución</a><a href="/sectores/arquitectura-ingenieria/">Arquitectura e ingeniería</a><a href="/sectores/limpieza-servicios/">Limpieza y servicios</a><a href="/blog/">Blog</a></div>
+<div><p class="fh">Empresa</p><a href="/#metodo">Cómo trabajamos</a><a href="/#equipo">Equipo</a><a href="/#faq">Preguntas frecuentes</a></div>
+<div><p class="fh">Contacto</p><a href="mailto:contact@suxtrai.es">contact@suxtrai.es</a><a href="/#contacto">Formulario</a><a href="https://www.linkedin.com/company/suxtrai/" rel="noopener" target="_blank">LinkedIn</a><span>Bizkaia · España</span></div>
+</div>
+<div class="legal-bar"><span>© 2026 SuxtrAI</span><span><a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a></span></div>
+</footer>
+<script>
+/* Barra superior: transparente sobre la cabecera oscura de la página y, al bajar, teñida con el color
+   de la sección que queda detrás (igual que en la portada). También mueve la barra de progreso. */
+(function () {
+  var nav = document.getElementById('suxtr-nav'), bar = document.getElementById('suxtr-progress'), key = '', pend = false;
+  if (!nav) return;
+  function update() {
+    pend = false;
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? Math.min(100, h.scrollTop / max * 100) : 0) + '%';
+    var r = nav.getBoundingClientRect(), y = Math.max(0, r.top + r.height / 2), vw = window.innerWidth;
+    var rgb = null, sobreHero = false, hits = document.elementsFromPoint(4, y);
+    for (var i = 0; i < hits.length && !rgb; i++) {
+      if (nav.contains(hits[i])) continue;
+      if (hits[i].closest('.page-hero')) sobreHero = true;
+      for (var el = hits[i]; el && el !== h; el = el.parentElement) {
+        if (el.offsetWidth < vw * 0.9) continue;
+        var m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+        if (m && (m.length < 4 || +m[3] > 0.5)) { rgb = m.slice(0, 3).map(Number); break; }
+      }
+    }
+    nav.setAttribute('data-tint', sobreHero ? '0' : '1');
+    if (!rgb || rgb.join(',') === key) return;
+    key = rgb.join(',');
+    nav.style.setProperty('--nav-rgb', key);
+    nav.setAttribute('data-theme', (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255 < 0.5 ? 'dark' : 'light');
+  }
+  function pedir() { if (!pend) { pend = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  window.addEventListener('load', pedir);
+  update();
+})();
+</script>
+</body>
+</html>
