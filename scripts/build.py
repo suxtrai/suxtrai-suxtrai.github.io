@@ -1222,6 +1222,7 @@ def prerender():
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1280, "height": 900})
+        pg.add_init_script("window.SUXTR_PRERENDER = true")  # sin escena 3D en la copia
         pg.route("**/cloud.umami.is/**", lambda r: r.abort())
         pg.goto(url, wait_until="networkidle")
         pg.wait_for_selector("#dc-root #contacto", timeout=20000)
