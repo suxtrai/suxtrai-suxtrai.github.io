@@ -30,8 +30,8 @@ Pymes que mueven mucho papel: obra y construcción (rehabilitación, fachadas, e
 - Tamaño: muchas automatizaciones son para empresas de 5 a 50 personas y se amortizan rápido.
 - Clientes y casos: empresa joven, todavía acumulando casos. Hay un caso práctico de facturación para una empresa de grúas: suxtrai.es/caso-practico/facturar-servicios-de-grua/.
 
-## Equipo (cuatro fundadores)
-Jon Medina (desarrollo, integraciones y producción), Ibai García (evaluación de modelos y datos), Asier Merino (diagnóstico de procesos y diseño de solución) y Javier García (contacto con las empresas y administración).
+## Equipo
+Ibai García (evaluación de modelos y datos), Asier Merino (diagnóstico de procesos y diseño de solución) y Javier García (contacto con las empresas y administración).
 
 ## Blog (suxtrai.es/blog/)
 - Cómo cruzar albaranes con facturas sin hacerlo a mano: /blog/cruzar-albaranes-con-facturas/

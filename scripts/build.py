@@ -43,11 +43,11 @@ UMAMI_ID = "adb6b538-9ae7-48ce-9cd4-6067065a8fb9"
 
 # ---------------------------------------------------------------------------
 # Datos del titular para las páginas legales.
-# Mientras no exista la SL, el titular es una persona física (un socio).
-# Cuando se constituya, cambiad estos datos por los de la sociedad.
+# Pendiente: poner aquí la razón social, el CIF y el domicilio de la SL cuando se constituya
+# (la LSSI pide identificar al titular).
 # ---------------------------------------------------------------------------
 TITULAR = {
-    "nombre": "Jon Medina",
+    "nombre": "Equipo SuxtrAI",
     "nif": "",        # pendiente: CIF de la SL cuando se constituya
     "domicilio": "",  # pendiente: domicilio social de la SL
     "email": "contact@suxtrai.es",
@@ -646,7 +646,7 @@ def pagina_aviso_legal():
 {fila("Correo electrónico", f'<a href="mailto:{t["email"]}">{t["email"]}</a>')}
 {fila("Sitio web", "suxtrai.es")}
 </table>
-<p>SuxtrAI es el nombre comercial del proyecto. Mientras se completa su constitución como sociedad, el titular del sitio es la persona indicada arriba.</p>
+<p>SuxtrAI es el nombre comercial del proyecto, que está pendiente de constituirse como sociedad. Para cualquier comunicación sobre este sitio, podéis escribir al correo indicado arriba.</p>
 <h2>2. Objeto</h2>
 <p>Este sitio web informa sobre los servicios de automatización del back office con inteligencia artificial que ofrece SuxtrAI y permite contactar con nosotros. Acceder y navegar por él implica aceptar las condiciones de este aviso legal.</p>
 <h2>3. Condiciones de uso</h2>
@@ -674,7 +674,7 @@ def pagina_privacidad():
 <p>Esta política explica qué datos personales tratamos cuando usas suxtrai.es o nos escribes, para qué los usamos y qué derechos tienes, conforme al Reglamento (UE) 2016/679 (RGPD) y a la Ley Orgánica 3/2018 (LOPDGDD).</p>
 <h2>1. Responsable del tratamiento</h2>
 <table>
-{fila("Responsable", E(t["nombre"]) + " (SuxtrAI)")}
+{fila("Responsable", E(t["nombre"]))}
 {fila("NIF", E(t["nif"]))}
 {fila("Domicilio", E(t["domicilio"]))}
 {fila("Contacto", f'<a href="mailto:{t["email"]}">{t["email"]}</a>')}
@@ -713,8 +713,8 @@ def pagina_privacidad():
 
 
 ORG = {"@type": "Organization", "name": "SuxtrAI", "url": SITE + "/", "@id": SITE + "/#org"}
-# Autor de los artículos del blog (aparece en la firma y en los datos estructurados).
-AUTOR = {"@type": "Person", "name": "Jon Medina", "url": SITE + "/#equipo", "worksFor": {"@id": SITE + "/#org"}}
+# Autor de los artículos del blog (aparece en la firma y en los datos estructurados): firma la empresa.
+AUTOR = {"@type": "Organization", "name": "Equipo SuxtrAI", "url": SITE + "/#equipo"}
 POR_SLUG_SECTOR = {s["slug"]: s for s in SECTORES}
 
 
