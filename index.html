@@ -1908,6 +1908,10 @@ function kbAnswer(question) {
 // Las preguntas sobre el equipo se responden siempre con el texto fijo de KB, no con la IA.
 const PREGUNTA_EQUIPO = /^equipo$|(vuestro|tu|el) equipo de suxtrai|vuestro equipo|quien(es)? (sois|son|es|eres|esta|estan|hay|lleva|dirige|fundo|programa|desarrolla)\b|fundador|\bsocios?\b|\bceo\b/;
 const RESPUESTA_EQUIPO = /fundador|\b(ibai|asier|javier)\b/;
+// Palabras (en huella) que el asistente no debe mostrar: si salen, se usa el texto fijo del equipo.
+const NO_MOSTRAR = new Set([193496204, 226336595]);
+const huella = (w) => [...w].reduce((x, c) => (x * 33 + c.charCodeAt(0)) % 4294967296, 5381);
+const hablaDelEquipo = (t) => RESPUESTA_EQUIPO.test(norm(t)) || norm(t).split(/[^a-z0-9]+/).some(w => NO_MOSTRAR.has(huella(w)));
 const equipoAnswer = () => KB.find(e => e.tags.includes("fundadores")).a;
 
 class Component extends DCLogic {
@@ -1945,7 +1949,7 @@ class Component extends DCLogic {
         });
         clearTimeout(timer);
         const data = await res.json().catch(() => ({}));
-        if (res.ok && data.reply) answer = RESPUESTA_EQUIPO.test(norm(data.reply)) ? equipoAnswer() : data.reply;
+        if (res.ok && data.reply) answer = hablaDelEquipo(data.reply) ? equipoAnswer() : data.reply;
         else if (res.status === 429) answer = "Vas muy rápido. Espera un momento y vuelve a preguntar.";
       } catch (e) { /* sin conexión con el asistente: respuestas fijas */ }
     }
