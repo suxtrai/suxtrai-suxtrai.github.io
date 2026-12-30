@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un buzón único para las facturas de proveedor | SuxtrAI</title>
+<meta name="description" content="Cómo montar un buzón único para facturas de proveedor: qué dirección usar, qué decir a los proveedores, reglas en Gmail u Outlook y qué se puede automatizar con IA.">
+<link rel="canonical" href="https://suxtrai.es/blog/buzon-unico-facturas-proveedor/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#14171a">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SuxtrAI">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://suxtrai.es/blog/buzon-unico-facturas-proveedor/">
+<meta property="og:title" content="Un buzón único para las facturas de proveedor | SuxtrAI">
+<meta property="og:description" content="Cómo montar un buzón único para facturas de proveedor: qué dirección usar, qué decir a los proveedores, reglas en Gmail u Outlook y qué se puede automatizar con IA.">
+<meta property="og:image" content="https://suxtrai.es/assets/blog/buzon-unico-facturas-proveedor.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Space+Grotesk:wght@600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Un único buzón para las facturas de proveedor: cómo dejar de buscarlas en el correo", "description": "Cómo montar un buzón único para facturas de proveedor: qué dirección usar, qué decir a los proveedores, reglas en Gmail u Outlook y qué se puede automatizar con IA.", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "inLanguage": "es", "mainEntityOfPage": "https://suxtrai.es/blog/buzon-unico-facturas-proveedor/", "image": "https://suxtrai.es/assets/blog/buzon-unico-facturas-proveedor.jpg", "author": {"@type": "Person", "name": "Jon Medina", "url": "https://suxtrai.es/#equipo", "worksFor": {"@id": "https://suxtrai.es/#org"}}, "publisher": {"@type": "Organization", "name": "SuxtrAI", "url": "https://suxtrai.es/", "@id": "https://suxtrai.es/#org", "logo": {"@type": "ImageObject", "url": "https://suxtrai.es/assets/suxtrai-logo.jpg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://suxtrai.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://suxtrai.es/blog/"}, {"@type": "ListItem", "position": 3, "name": "Un único buzón para las facturas de proveedor: cómo dejar de buscarlas en el correo", "item": "https://suxtrai.es/blog/buzon-unico-facturas-proveedor/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Mejor una dirección nueva o usar la de siempre?", "acceptedAnswer": {"@type": "Answer", "text": "Una dirección nueva y solo para facturas (por ejemplo, facturas@vuestraempresa.es). Así no se mezcla con publicidad ni con conversaciones, y la pueden revisar varias personas sin leer el correo de nadie."}}, {"@type": "Question", "name": "¿Qué hago con los proveedores que dejan la factura en su web y solo mandan un aviso?", "acceptedAnswer": {"@type": "Answer", "text": "Pedidles que la manden adjunta al buzón de facturas. Si no pueden (pasa con algunas eléctricas o telefónicas), apuntadlos en una lista y descargad sus facturas una vez al mes, el mismo día."}}, {"@type": "Question", "name": "¿Esto sirve cuando llegue la factura electrónica obligatoria?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La factura electrónica entre empresas llegará por plataformas y en formatos estructurados, pero durante años convivirá con los PDF y con los albaranes en papel. Tener ya un único punto de entrada facilita el cambio."}}, {"@type": "Question", "name": "¿Puede la IA leer las facturas que llegan al buzón?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Puede leer el correo y el adjunto, distinguir si es una factura, un albarán o un pedido, extraer los datos y dejarlos ordenados, marcando para revisión lo que no tenga claro."}}]}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="adb6b538-9ae7-48ce-9cd4-6067065a8fb9" data-domains="suxtrai.es,www.suxtrai.es"></script>
+<script>
+/* Eventos de Umami: dónde está el botón (zona) y clics en el correo y las redes. */
+(function () {
+  function zona(el) {
+    if (el.closest('.suxtr-nav')) return 'cabecera';
+    if (el.closest('.site-footer')) return 'pie';
+    if (el.closest('.cta-band')) return 'banda-final';
+    if (el.closest('.page-hero')) return 'inicio-pagina';
+    return 'contenido';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-umami-event]').forEach(function (a) {
+      a.setAttribute('data-umami-event-zona', zona(a));
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !window.umami) return;
+    var h = (a.getAttribute('href') || '').toLowerCase(), ev = null;
+    if (h.indexOf('mailto:') === 0) ev = 'clic-correo';
+    else if (h.indexOf('linkedin.com') > -1) ev = 'clic-red-linkedin';
+    else if (h.indexOf('instagram.com') > -1) ev = 'clic-red-instagram';
+    else if (h.indexOf('tiktok.com') > -1) ev = 'clic-red-tiktok';
+    else if (/\/\/(www\.)?(x|twitter)\.com/.test(h)) ev = 'clic-red-x';
+    if (ev) window.umami.track(ev, { zona: zona(a) });
+  }, true);
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="suxtr-progress" aria-hidden="true"><div id="suxtr-progress"></div></div>
+<header id="suxtr-nav" class="suxtr-nav" data-tint="0" data-theme="dark">
+<a href="/" class="suxtr-logo" aria-label="SuxtrAI, inicio"><svg viewBox="0 0 248 64" aria-hidden="true">
+        <g transform="translate(2 2) scale(.0802) translate(-278 -266)">
+<g fill="none" stroke="#1d99df" stroke-width="24" stroke-linejoin="round" stroke-linecap="butt">
+<path d="M629 330 L629 600" class="suxtr-edge2" pathLength="1" style="animation-delay:0.00s"/>
+<path d="M441 413 L600 596" class="suxtr-edge2" pathLength="1" style="animation-delay:0.05s"/>
+<path d="M337 573 L580 630" class="suxtr-edge2" pathLength="1" style="animation-delay:0.10s"/>
+<path d="M776 411 L695 600" class="suxtr-edge2" pathLength="1" style="animation-delay:0.15s"/>
+<path d="M901 461 L700 596" class="suxtr-edge2" pathLength="1" style="animation-delay:0.20s"/>
+<path d="M633 634 L746 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.25s"/>
+<path d="M927 643 L746 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.30s"/>
+<path d="M895 852 L746 741" class="suxtr-edge2" pathLength="1" style="animation-delay:0.35s"/>
+<path d="M752 923 L738 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.40s"/>
+<path d="M593 953 L638 781 L746 742" class="suxtr-edge2" pathLength="1" style="animation-delay:0.45s"/>
+</g>
+<circle cx="629" cy="328" r="50" fill="#1d99df" class="suxtr-node" style="animation-delay:0.00s"/>
+<circle cx="441" cy="413" r="36" fill="#1d99df" class="suxtr-node" style="animation-delay:0.04s"/>
+<circle cx="773" cy="411" r="39" fill="#ffffff" class="suxtr-node" style="animation-delay:0.08s"/>
+<circle cx="901" cy="461" r="41" fill="#1d99df" class="suxtr-node" style="animation-delay:0.12s"/>
+<circle cx="337" cy="575" r="47" fill="#ffffff" class="suxtr-node" style="animation-delay:0.16s"/>
+<circle cx="633" cy="634" r="83" fill="#1d99df" class="suxtr-node" style="animation-delay:0.20s"/>
+<circle cx="746" cy="742" r="58" fill="#1d99df" class="suxtr-node" style="animation-delay:0.24s"/>
+<circle cx="927" cy="643" r="38" fill="#1d99df" class="suxtr-node" style="animation-delay:0.28s"/>
+<circle cx="895" cy="845" r="48" fill="#1d99df" class="suxtr-node" style="animation-delay:0.32s"/>
+<circle cx="760" cy="923" r="38" fill="#ffffff" class="suxtr-node" style="animation-delay:0.36s"/>
+<circle cx="590" cy="953" r="49" fill="#1d99df" class="suxtr-node" style="animation-delay:0.40s"/>
+        </g>
+        <text class="suxtr-word" style="animation-delay:.3s" x="68" y="45" font-family="'Space Grotesk', Helvetica, sans-serif" font-size="42" font-weight="600" letter-spacing="-1.5">
+          <tspan fill="#ffffff">suxtr</tspan><tspan fill="#2f9be0">AI</tspan>
+        </text>
+</svg></a>
+<nav class="suxtr-nav-links" aria-label="Principal">
+<a href="/#servicios">Servicios</a>
+<a href="/#calculadora" class="suxtr-nav-opt">Ahorro</a>
+<a href="/#metodo">Método</a>
+<a href="/#equipo">Equipo</a>
+<a href="/#faq" class="suxtr-nav-opt">FAQ</a>
+<span class="suxtr-nav-div" aria-hidden="true"></span>
+<div class="suxtr-nav-drop"><a href="/sectores/" aria-haspopup="true">Sectores<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><div class="suxtr-drop" data-menu="sectores"><span class="suxtr-drop-h">Por sector</span><a href="/sectores/construccion-reformas/"><span class="suxtr-drop-t">Obra y construcción</span></a><a href="/sectores/talleres-mantenimiento/"><span class="suxtr-drop-t">Mantenimiento</span></a><a href="/sectores/transporte-gruas/"><span class="suxtr-drop-t">Grúas y transporte</span></a><a href="/sectores/distribucion-mayoristas/"><span class="suxtr-drop-t">Logística y distribución</span></a><a href="/sectores/arquitectura-ingenieria/"><span class="suxtr-drop-t">Arquitectura e ingeniería</span></a><a href="/sectores/limpieza-servicios/"><span class="suxtr-drop-t">Limpieza y servicios</span></a><a href="/automatizacion-back-office/"><span class="suxtr-drop-d">¿Otro sector?</span><span class="suxtr-drop-t">Back office con IA para cualquier empresa</span></a><a href="/sectores/" class="suxtr-drop-all">Ver todos los sectores →</a></div></div>
+<div class="suxtr-nav-drop"><a href="/blog/" aria-current="page" aria-haspopup="true">Blog<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><div class="suxtr-drop" data-menu="blog"><span class="suxtr-drop-h">Últimos artículos</span><a href="/blog/buzon-unico-facturas-proveedor/"><span class="suxtr-drop-d">30 dic 2026</span><span class="suxtr-drop-t">Un buzón único para las facturas de proveedor</span></a><a href="/blog/partes-de-servicio-a-factura-gruas/"><span class="suxtr-drop-d">28 dic 2026</span><span class="suxtr-drop-t">Grúas: de parte de servicio a factura sin atrasos</span></a><a href="/blog/ticketbai-bizkaia-que-se-puede-automatizar/"><span class="suxtr-drop-d">22 dic 2026</span><span class="suxtr-drop-t">TicketBAI en Bizkaia: qué controla y qué podéis automatizar</span></a><a href="/blog/factura-electronica-obligatoria-pymes-bizkaia/"><span class="suxtr-drop-d">17 dic 2026</span><span class="suxtr-drop-t">Factura electrónica obligatoria 2027-2028: guía para pymes de Bizkaia</span></a><a href="/blog/control-costes-por-obra/"><span class="suxtr-drop-d">27 nov 2026</span><span class="suxtr-drop-t">Control de costes por obra: cómo saber lo que llevas gastado</span></a><a href="/blog/" class="suxtr-drop-all">Ver todos los artículos →</a></div></div>
+</nav>
+<div class="suxtr-nav-actions"><a href="/#contacto" class="suxtr-nav-cta" data-umami-event="cta-hablemos">Hablemos</a></div>
+</header>
+<main id="contenido">
+<div class="page-hero"><div class="inner">
+<div class="crumbs"><a href="/">Inicio</a> / <a href="/blog/">Blog</a></div>
+<h1>Un único buzón para las facturas de proveedor: cómo dejar de buscarlas en el correo</h1>
+<p class="lead">Las facturas de proveedor se pierden en el correo de cinco personas distintas. Os contamos cómo centralizarlas en un solo buzón en una mañana, con el correo para avisar a los proveedores y las reglas para ordenarlas solas.</p>
+<p class="updated" style="color:#9aa3ad;margin-top:18px">Por Jon Medina · Publicado el 30 de diciembre de 2026</p>
+<p class="sector-tags"><a href="/blog/sectores/construccion-reformas/">Obra y construcción</a><a href="/blog/sectores/talleres-mantenimiento/">Mantenimiento</a><a href="/blog/sectores/distribucion-mayoristas/">Logística y distribución</a><a href="/blog/sectores/limpieza-servicios/">Limpieza y servicios</a></p>
+</div></div>
+<section class="article"><div class="inner">
+<div class="tldr"><p class="label">En resumen</p><ul><li>Si las facturas llegan al correo de varias personas, se pierden, se duplican y se pagan tarde. Una dirección única lo arregla casi todo.</li><li>Basta con crear una dirección tipo facturas@, avisar a los proveedores con un correo corto y poner unas reglas que etiqueten y archiven los adjuntos.</li><li>Con IA se puede ir más lejos: leer cada correo, separar facturas, albaranes y pedidos, sacar los datos y avisar de duplicados.</li></ul></div>
+<p>Preguntad en cualquier oficina dónde está la factura de un proveedor del mes pasado y veréis la escena: alguien busca en su correo, otro dice que se la mandaron a él, un tercero recuerda que llegó en un reenvío del encargado de obra. Al final aparece, pero se ha ido media hora. Y algunas veces no aparece hasta que el proveedor reclama el pago.</p>
+<p>No es un problema de orden personal. Es que <strong>las facturas entran por demasiadas puertas</strong>. Se arregla en una mañana.</p>
+<h2>Por qué se pierden las facturas en el correo</h2>
+<ul>
+<li><strong>Cada proveedor manda a quien conoce:</strong> al jefe, al encargado, a la persona que hizo el pedido o al correo general.</li>
+<li><strong>Las facturas llegan mezcladas</strong> con pedidos, presupuestos, publicidad y respuestas en cadena.</li>
+<li><strong>Algunos proveedores no adjuntan la factura:</strong> mandan un aviso para descargarla de su web.</li>
+<li><strong>Nadie sabe si ya ha llegado.</strong> Así se pagan facturas duplicadas o se paga tarde.</li>
+<li><strong>Cuando alguien se va de vacaciones,</strong> sus facturas se quedan dentro de su bandeja.</li>
+</ul>
+<h2>Paso 1: una dirección solo para facturas</h2>
+<p>Cread una dirección nueva, por ejemplo <strong>facturas@vuestraempresa.es</strong>, y usadla solo para facturas y abonos de proveedores. Puede ser un buzón compartido o un alias que llegue a dos personas. Lo importante es que:</p>
+<ul>
+<li>Sea <strong>siempre la misma</strong>, aunque cambie la persona que la revisa.</li>
+<li>La puedan ver <strong>al menos dos personas</strong>, para que nada dependa de una sola.</li>
+<li><strong>No se use para nada más.</strong> Ni pedidos, ni conversaciones con el proveedor.</li>
+</ul>
+<h2>Paso 2: avisar a los proveedores</h2>
+<p>Un correo corto a todos los proveedores habituales basta. Podéis copiar este:</p>
+<blockquote>
+<p><strong>Asunto:</strong> Nueva dirección para enviar vuestras facturas</p>
+<p>Hola:</p>
+<p>A partir del 1 de febrero, os pedimos que enviéis todas vuestras facturas y abonos a <strong>facturas@vuestraempresa.es</strong>, en PDF y adjuntos al correo (una factura por archivo, si puede ser).</p>
+<p>Si la factura corresponde a una obra o a un pedido, indicad su referencia en el asunto o en la factura. Así podremos tramitarla y pagarla antes.</p>
+<p>Gracias,
+[Nombre] · Administración</p>
+</blockquote>
+<p>Al mes, revisad qué proveedores siguen mandando a direcciones antiguas y recordádselo uno a uno. Con dos recordatorios casi todos cambian.</p>
+<h2>Paso 3: reglas para que el buzón se ordene solo</h2>
+<p>Tanto Gmail como Outlook permiten crear reglas que trabajan por vosotros. Las tres que más ayudan:</p>
+<div class="tablewrap"><table class="cmp">
+<thead>
+<tr>
+<th>Regla</th>
+<th>Qué hace</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Etiqueta por proveedor</td>
+<td>Si el remitente es de un proveedor, le pone su etiqueta o carpeta</td>
+<td>Encontrar cualquier factura en segundos</td>
+</tr>
+<tr>
+<td>Marcar sin adjunto</td>
+<td>Si un correo no trae PDF, lo marca como «Revisar»</td>
+<td>Detectar avisos de «descarga tu factura»</td>
+</tr>
+<tr>
+<td>Reenviar a la gestoría</td>
+<td>Si la gestoría trabaja con su propio buzón, reenvía allí las facturas</td>
+<td>Que no haya que mandarlas a mano a fin de mes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Y una costumbre: <strong>una vez por semana, el mismo día</strong>, alguien repasa el buzón, archiva lo tramitado y descarga las facturas de los proveedores que solo dejan aviso.</p>
+<h2>Paso 4: un nombre para cada archivo</h2>
+<p>Si guardáis las facturas en una carpeta, poned a cada archivo un nombre que se pueda ordenar: <strong>fecha_proveedor_número.pdf</strong>, por ejemplo <em>2026-12-14_Hormigones-Norte_F-5532.pdf</em>. Así se ordenan solas por fecha y se ven a simple vista los duplicados.</p>
+<h2>Qué se puede automatizar con IA</h2>
+<p>Las reglas de correo ordenan por remitente, pero no leen. Ahí es donde la IA aporta:</p>
+<ul>
+<li><strong>Clasificar cada correo</strong> aunque el remitente sea nuevo: factura, abono, albarán, pedido o publicidad.</li>
+<li><strong>Leer el adjunto</strong> y sacar proveedor, número, fecha, base, IVA y total, sin teclear.</li>
+<li><strong>Avisar de duplicados</strong>, por ejemplo, la misma factura recibida dos veces, o con otro número pero el mismo importe y la misma fecha.</li>
+<li><strong>Cruzar con los albaranes</strong> de esa obra o ese pedido y marcar lo que no cuadra. Lo explicamos en <a href="/blog/cruzar-albaranes-con-facturas/">cómo cruzar albaranes con facturas</a>.</li>
+<li><strong>Dejarlo todo listo para la gestoría</strong> y para el registro de facturas recibidas que en Bizkaia va al LROE.</li>
+</ul>
+<p>El buzón único es el primer paso, y el que más rápido se nota. Lo demás se construye encima. Si queréis verlo con vuestro correo, lo explicamos en <a href="/servicios/correos-y-documentos/">correos y documentos que se clasifican solos</a>, y antes de pagar tenéis la <a href="/blog/comprobar-factura-proveedor-antes-de-pagar/">lista de comprobaciones para una factura de proveedor</a>.</p>
+
+</div></section>
+<section><div class="inner">
+<p class="eyebrow">Preguntas frecuentes</p>
+<h2>Dudas habituales</h2>
+<details><summary>¿Mejor una dirección nueva o usar la de siempre?</summary><p>Una dirección nueva y solo para facturas (por ejemplo, facturas@vuestraempresa.es). Así no se mezcla con publicidad ni con conversaciones, y la pueden revisar varias personas sin leer el correo de nadie.</p></details><details><summary>¿Qué hago con los proveedores que dejan la factura en su web y solo mandan un aviso?</summary><p>Pedidles que la manden adjunta al buzón de facturas. Si no pueden (pasa con algunas eléctricas o telefónicas), apuntadlos en una lista y descargad sus facturas una vez al mes, el mismo día.</p></details><details><summary>¿Esto sirve cuando llegue la factura electrónica obligatoria?</summary><p>Sí. La factura electrónica entre empresas llegará por plataformas y en formatos estructurados, pero durante años convivirá con los PDF y con los albaranes en papel. Tener ya un único punto de entrada facilita el cambio.</p></details><details><summary>¿Puede la IA leer las facturas que llegan al buzón?</summary><p>Sí. Puede leer el correo y el adjunto, distinguir si es una factura, un albarán o un pedido, extraer los datos y dejarlos ordenados, marcando para revisión lo que no tenga claro.</p></details>
+</div></section>
+<section><div class="inner"><p class="eyebrow">Para aplicarlo</p><div class="grid"><a class="card" href="/servicios/correos-y-documentos/"><span class="num">Servicio</span><h3>Correos y documentos que se clasifican solos</h3><p>Cada correo y cada adjunto leído, clasificado y archivado en su sitio, con aviso a quien le toca.</p><span class="more">Ver servicio →</span></a><a class="card" href="/servicios/automatizacion-facturas-albaranes/"><span class="num">Servicio</span><h3>Programa para cruzar albaranes y facturas con IA</h3><p>Lectura automática de facturas y albaranes de proveedor y cruce entre ambos para detectar diferencias.</p><span class="more">Ver servicio →</span></a><a class="card" href="/sectores/construccion-reformas/"><span class="num">Sector</span><h3>Obra y construcción</h3><p>Albaranes por obra, cruce con facturas, certificaciones y presupuestos desde mediciones.</p><span class="more">Ver sector →</span></a><a class="card" href="/sectores/talleres-mantenimiento/"><span class="num">Sector</span><h3>Mantenimiento</h3><p>Partes, órdenes de trabajo, contratos y recambios al día.</p><span class="more">Ver sector →</span></a><a class="card" href="/sectores/distribucion-mayoristas/"><span class="num">Sector</span><h3>Logística y distribución</h3><p>Pedidos por correo al ERP, albaranes de entrega y facturas cruzadas con lo recibido.</p><span class="more">Ver sector →</span></a><a class="card" href="/sectores/limpieza-servicios/"><span class="num">Sector</span><h3>Limpieza y servicios</h3><p>Partes por centro, extras y facturación recurrente sin teclear.</p><span class="more">Ver sector →</span></a></div></div></section>
+<section class="cta-band"><div class="inner">
+<h2>¿Queréis automatizarlo?</h2>
+<p>Os enseñamos cómo funcionaría con vuestros propios documentos.</p>
+<p><a class="btn btn-light" href="/#contacto" data-umami-event="cta-servicio">Contadnos vuestro caso</a></p>
+</div></section>
+<section><div class="inner"><p class="eyebrow">Sigue leyendo</p><div class="grid"><a class="card" href="/blog/factura-electronica-obligatoria-pymes-bizkaia/"><img class="thumb" src="/assets/blog/factura-electronica-obligatoria-pymes-bizkaia.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"><h3>Factura electrónica obligatoria entre empresas: qué cambia para una pyme de Bizkaia y cómo prepararse</h3><p>Las fechas de la factura electrónica entre empresas, qué cambia al recibir facturas de proveedor y cinco pasos para prepararse, con lo que se sabe del encaje con TicketBAI.</p><span class="more">Leer →</span></a><a class="card" href="/blog/cruzar-albaranes-con-facturas/"><img class="thumb" src="/assets/blog/cruzar-albaranes-con-facturas.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"><h3>Cómo cruzar albaranes con facturas de proveedor sin hacerlo a mano</h3><p>Por qué conviene cruzar albaranes con facturas, qué errores se detectan, cómo organizarlo en una hoja de cálculo y cuándo compensa automatizarlo.</p><span class="more">Leer →</span></a><a class="card" href="/blog/ticketbai-bizkaia-que-se-puede-automatizar/"><img class="thumb" src="/assets/blog/ticketbai-bizkaia-que-se-puede-automatizar.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"><h3>TicketBAI en Bizkaia: qué controla, qué no y qué podéis automatizar sin tocarlo</h3><p>TicketBAI solo afecta a las facturas que emitís. Os contamos qué controla, cómo encaja con Batuz, Verifactu y la factura electrónica, qué multas hay y qué parte del papeleo se puede automatizar sin tocarlo.</p><span class="more">Leer →</span></a></div></div></section>
+</main>
+<footer class="site-footer">
+<div class="cols">
+<div><a class="logo" href="/" aria-label="SuxtrAI, inicio"><img src="/assets/isotipo.svg" alt="" width="30" height="32"><span>suxtr<span>AI</span></span></a><p style="margin:14px 0 0;max-width:34ch">Automatización del back office con IA: facturas, albaranes y presupuestos sin teclear. Desde Bizkaia para toda España.</p></div>
+<div><p class="fh">Servicios</p><a href="/servicios/automatizacion-facturas-albaranes/">Facturas y albaranes</a><a href="/servicios/presupuestos-facturas-automaticos/">Presupuestos y facturación</a><a href="/servicios/correos-y-documentos/">Correos y documentos</a></div>
+<div><p class="fh">Back office</p><a href="/automatizacion-back-office/">Back office con IA</a><a href="/sectores/construccion-reformas/">Obra y construcción</a><a href="/sectores/talleres-mantenimiento/">Mantenimiento</a><a href="/sectores/transporte-gruas/">Grúas y transporte</a><a href="/sectores/distribucion-mayoristas/">Logística y distribución</a><a href="/sectores/arquitectura-ingenieria/">Arquitectura e ingeniería</a><a href="/sectores/limpieza-servicios/">Limpieza y servicios</a><a href="/blog/">Blog</a></div>
+<div><p class="fh">Empresa</p><a href="/#metodo">Cómo trabajamos</a><a href="/#equipo">Equipo</a><a href="/#faq">Preguntas frecuentes</a></div>
+<div><p class="fh">Contacto</p><a href="mailto:contact@suxtrai.es">contact@suxtrai.es</a><a href="/#contacto">Formulario</a><a href="https://www.linkedin.com/company/suxtrai/" rel="noopener" target="_blank">LinkedIn</a><span>Bizkaia · España</span></div>
+</div>
+<div class="legal-bar"><span>© 2026 SuxtrAI</span><span><a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a></span></div>
+</footer>
+<script>
+/* Barra superior: transparente sobre la cabecera oscura de la página y, al bajar, teñida con el color
+   de la sección que queda detrás (igual que en la portada). También mueve la barra de progreso. */
+(function () {
+  var nav = document.getElementById('suxtr-nav'), bar = document.getElementById('suxtr-progress'), key = '', pend = false;
+  if (!nav) return;
+  function update() {
+    pend = false;
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? Math.min(100, h.scrollTop / max * 100) : 0) + '%';
+    var r = nav.getBoundingClientRect(), y = Math.max(0, r.top + r.height / 2), vw = window.innerWidth;
+    var rgb = null, sobreHero = false, hits = document.elementsFromPoint(4, y);
+    for (var i = 0; i < hits.length && !rgb; i++) {
+      if (nav.contains(hits[i])) continue;
+      if (hits[i].closest('.page-hero')) sobreHero = true;
+      for (var el = hits[i]; el && el !== h; el = el.parentElement) {
+        if (el.offsetWidth < vw * 0.9) continue;
+        var m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+        if (m && (m.length < 4 || +m[3] > 0.5)) { rgb = m.slice(0, 3).map(Number); break; }
+      }
+    }
+    nav.setAttribute('data-tint', sobreHero ? '0' : '1');
+    if (!rgb || rgb.join(',') === key) return;
+    key = rgb.join(',');
+    nav.style.setProperty('--nav-rgb', key);
+    nav.setAttribute('data-theme', (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255 < 0.5 ? 'dark' : 'light');
+  }
+  function pedir() { if (!pend) { pend = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  window.addEventListener('load', pedir);
+  update();
+})();
+</script>
+</body>
+</html>
