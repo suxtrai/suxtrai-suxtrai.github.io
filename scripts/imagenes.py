@@ -27,6 +27,9 @@ META = {
     "comprobar-factura-proveedor-antes-de-pagar": ("FACTURAS DE PROVEEDOR", "check"),
     "factura-electronica-obligatoria-pymes-bizkaia": ("FACTURA ELECTRÓNICA", "calendario"),
     "ticketbai-bizkaia-que-se-puede-automatizar": ("TICKETBAI · BIZKAIA", "qr"),
+    "albaranes-firmados-reclamaciones-distribucion": ("LOGÍSTICA Y DISTRIBUCIÓN", "check"),
+    "facturar-por-hitos-arquitectura-ingenieria": ("ARQUITECTURA E INGENIERÍA", "presupuesto"),
+    "facturacion-recurrente-limpieza": ("LIMPIEZA Y SERVICIOS", "calendario"),
 }
 C = "#5fb6ea"
 DOC = f'<rect x="40" y="20" width="200" height="260" rx="6" fill="none" stroke="{C}" stroke-width="5"/>'

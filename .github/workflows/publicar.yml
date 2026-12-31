@@ -11,7 +11,11 @@ on:
       - "scripts/**"
       - "assets/blog/subidas/**"
   schedule:
+    # GitHub retrasa a menudo las tareas programadas (a veces horas): se lanza varias veces
+    # y, si ya está todo publicado, la ejecución no cambia nada.
     - cron: "5 5 * * *"   # 06:05 en invierno y 07:05 en verano (hora de Madrid)
+    - cron: "35 7 * * *"
+    - cron: "35 10 * * *"
   workflow_dispatch:
 
 permissions:
