@@ -31,6 +31,7 @@
 - [TicketBAI en Bizkaia: qué controla, qué no y qué podéis automatizar sin tocarlo](https://suxtrai.es/blog/ticketbai-bizkaia-que-se-puede-automatizar/): TicketBAI solo afecta a las facturas que emitís. Os contamos qué controla, cómo encaja con Batuz, Verifactu y la factura electrónica, qué multas hay y qué parte del papeleo se puede automatizar sin tocarlo.
 - [Un único buzón para las facturas de proveedor: cómo dejar de buscarlas en el correo](https://suxtrai.es/blog/buzon-unico-facturas-proveedor/): Las facturas de proveedor se pierden en el correo de cinco personas distintas. Os contamos cómo centralizarlas en un solo buzón en una mañana, con el correo para avisar a los proveedores y las reglas para ordenarlas solas.
 - [Cómo pasar de partes de servicio a factura en una empresa de grúas sin acumular atrasos](https://suxtrai.es/blog/partes-de-servicio-a-factura-gruas/): En una empresa de grúas el problema no es calcular la factura: es que los datos del servicio lleguen completos a la oficina. Os contamos dónde se atasca y cómo dejar cada servicio facturado el mismo día.
+- [Partes de trabajo que se quedan sin facturar: cómo evitarlo en una empresa de mantenimiento](https://suxtrai.es/blog/partes-de-trabajo-sin-facturar-mantenimiento/): En mantenimiento, el dinero que más se escapa no es el que no se cobra: es el que nunca se llega a facturar. Os contamos dónde se pierden los partes, cuánto puede suponer y cómo cerrarlos todos.
 
 ## Opcional
 - [Aviso legal](https://suxtrai.es/aviso-legal/)
